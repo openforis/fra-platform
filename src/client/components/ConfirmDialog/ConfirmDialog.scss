@@ -1,0 +1,34 @@
+@use 'src/client/style/partials' as *;
+
+div.confirm-dialog {
+  display: grid;
+  padding: $spacing-xs;
+  place-items: center;
+  z-index: $z-index-confirm-dialog;
+}
+
+.confirm-dialog .modal-content {
+  margin: 0;
+  max-width: 100%;
+  width: 420px;
+}
+
+.confirm-dialog .modal-body {
+  padding: $spacing-s $spacing-s $spacing-xs;
+}
+
+.confirm-dialog__message {
+  overflow-wrap: anywhere;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.confirm-dialog .modal-footer {
+  flex-wrap: wrap;
+  padding: $spacing-xxs $spacing-s $spacing-s;
+}
+
+.confirm-dialog .button:focus {
+  outline: 2px solid $ui-accent;
+  outline-offset: $spacing-xxxxs;
+}

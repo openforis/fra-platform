@@ -24,12 +24,14 @@ const Button: React.FC<ButtonProps> = (props) => {
     onClick,
     onMouseEnter,
     onMouseLeave,
+    ref,
   } = props
 
   const className = useButtonClassName(props)
 
   return (
     <button
+      ref={ref}
       className={className}
       data-tooltip-content={dataTooltipContent}
       data-tooltip-delay-hide={dataTooltipDelayHide}
