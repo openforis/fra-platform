@@ -7,6 +7,7 @@ import { OriginalDataPoint } from 'meta/assessment/originalDataPoint'
 import { OriginalDataPointActions } from 'client/store/data/originalDataPoint/actions'
 import { useAppDispatch } from 'client/store/hooks'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
+import { useConfirm } from 'client/components/ConfirmDialog/context'
 
 type Props = {
   originalDataPoint: OriginalDataPoint
@@ -14,31 +15,36 @@ type Props = {
   selectedPreviousYear: string
 }
 
-type Returned = () => void
+type Returned = () => Promise<void>
 
 export const useOnCopyClick = (params: Props): Returned => {
   const { originalDataPoint, selectedPreviousYear, setSelectedPreviousYear } = params
-  const { assessmentName, countryIso, cycleName } = useCountryRouteParams()
+  const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
 
   const dispatch = useAppDispatch()
   const { t } = useTranslation()
+  const confirm = useConfirm()
 
-  return useCallback(() => {
-    // eslint-disable-next-line no-alert
-    if (window.confirm(t('nationalDataPoint.confirmCopyPreviousValues'))) {
-      const props = {
-        originalDataPoint,
-        assessmentName,
-        cycleName,
-        countryIso: countryIso as CountryIso,
-        year: originalDataPoint.year,
-        targetYear: Number(selectedPreviousYear),
-      }
-      dispatch(OriginalDataPointActions.copyNationalClasses(props))
-      setSelectedPreviousYear('')
+  return useCallback<Returned>(async () => {
+    const confirmed = await confirm({
+      confirmLabel: t('nationalDataPoint.prefill'),
+      message: t('nationalDataPoint.confirmCopyPreviousValues'),
+    })
+    if (!confirmed) return
+
+    const props = {
+      assessmentName,
+      countryIso,
+      cycleName,
+      originalDataPoint,
+      targetYear: Number(selectedPreviousYear),
+      year: originalDataPoint.year,
     }
+    dispatch(OriginalDataPointActions.copyNationalClasses(props))
+    setSelectedPreviousYear('')
   }, [
     assessmentName,
+    confirm,
     countryIso,
     cycleName,
     dispatch,
