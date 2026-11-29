@@ -5,14 +5,16 @@ import { CountryIso } from 'meta/area/countryIso'
 import { RepositoryItem } from 'meta/cycleData/repository/item'
 import { RepositoryItems } from 'meta/cycleData/repository/items'
 import { Translations } from 'meta/translation/translations'
+import { Objects } from 'utils/objects'
 
 import { useLanguage } from 'client/hooks/language'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
+import { useConfirm } from 'client/components/ConfirmDialog/context'
 import { useRepositoryLinkContext } from 'client/components/EditorWYSIWYG/repositoryLinkContext'
 
 import { useUpdateRepositoryItemsAccess } from './useUpdateRepositoryItemAccess'
 
-type Returned = () => void
+type Returned = () => Promise<void>
 
 export const useOnClose = (): Returned => {
   const { t } = useTranslation()
@@ -20,13 +22,17 @@ export const useOnClose = (): Returned => {
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
   const { jodit, selectedFiles, setRepositoryOpened } = useRepositoryLinkContext()
   const updateRepositoryAccess = useUpdateRepositoryItemsAccess()
+  const confirm = useConfirm()
 
-  return useCallback<Returned>(() => {
+  return useCallback<Returned>(async () => {
     setRepositoryOpened(false)
-    if (!selectedFiles.length) return
+    if (Objects.isEmpty(selectedFiles)) return
 
     if (selectedFiles.some((f) => !f.props.public)) {
-      const confirmed = window.confirm(t('nationalDataPoint.fileAddedWillBecomePublic'))
+      const confirmed = await confirm({
+        confirmLabel: t('common.continue'),
+        message: t('nationalDataPoint.fileAddedWillBecomePublic'),
+      })
       if (!confirmed) return
     }
 
@@ -40,11 +46,12 @@ export const useOnClose = (): Returned => {
 
     updateRepositoryAccess({ repositoryItems: selectedFiles, value: true })
 
-    const linksString = selectedFiles.map(mapFunction).join(' ')
+    const linksString = selectedFiles.map<string>(mapFunction).join(' ')
     jodit?.s.insertHTML(linksString)
     // setJodit(null)
   }, [
     assessmentName,
+    confirm,
     countryIso,
     cycleName,
     jodit?.s,

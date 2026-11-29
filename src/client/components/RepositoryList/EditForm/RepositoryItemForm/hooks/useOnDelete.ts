@@ -11,6 +11,7 @@ import { useAppDispatch } from 'client/store/hooks'
 import { TablePaginatedActions } from 'client/store/tablePaginated/actions'
 import { useSectionRouteParams } from 'client/hooks/routeParams'
 import { useToaster } from 'client/hooks/toaster'
+import { useConfirm } from 'client/components/ConfirmDialog/context'
 import { useRepositoryListContext } from 'client/components/RepositoryList/context'
 
 export const useOnDelete = (onClose: () => void, repositoryItem: Partial<RepositoryItem> | undefined): (() => void) => {
@@ -19,14 +20,18 @@ export const useOnDelete = (onClose: () => void, repositoryItem: Partial<Reposit
   const dispatch = useAppDispatch()
   const { t } = useTranslation()
   const { toaster } = useToaster()
+  const confirm = useConfirm()
 
   const path = `${ApiEndPoint.CycleData.Repository.many()}?global=${isGlobal}`
   const limit: number = undefined
   const page: number = undefined
 
   return useCallback(async (): Promise<void> => {
-    // eslint-disable-next-line no-alert
-    if (!window.confirm(t('common.areYouSureYouWantToDelete'))) return
+    const confirmed = await confirm({
+      confirmLabel: t('common.delete'),
+      message: t('common.areYouSureYouWantToDelete'),
+    })
+    if (!confirmed) return
 
     const url = ApiEndPoint.CycleData.Repository.one()
     const params = { assessmentName, countryIso, cycleName, sectionName, uuid: repositoryItem?.uuid }
@@ -36,6 +41,7 @@ export const useOnDelete = (onClose: () => void, repositoryItem: Partial<Reposit
     onClose()
   }, [
     assessmentName,
+    confirm,
     countryIso,
     cycleName,
     dispatch,
