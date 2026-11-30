@@ -9,7 +9,8 @@ import { Objects } from 'utils/objects'
 
 import { useLanguage } from 'client/hooks/language'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
-import { useConfirm } from 'client/components/ConfirmDialog/context'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 import { useRepositoryLinkContext } from 'client/components/EditorWYSIWYG/repositoryLinkContext'
 
 import { useUpdateRepositoryItemsAccess } from './useUpdateRepositoryItemAccess'
@@ -22,14 +23,15 @@ export const useOnClose = (): Returned => {
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
   const { jodit, selectedFiles, setRepositoryOpened } = useRepositoryLinkContext()
   const updateRepositoryAccess = useUpdateRepositoryItemsAccess()
-  const confirm = useConfirm()
+  const openConfirmDialog = useConfirmDialog()
 
   return useCallback<Returned>(async () => {
     setRepositoryOpened(false)
     if (Objects.isEmpty(selectedFiles)) return
 
     if (selectedFiles.some((f) => !f.props.public)) {
-      const confirmed = await confirm({
+      const confirmed = await openConfirmDialog({
+        confirmButtonType: ButtonType.primary,
         confirmLabel: t('common.continue'),
         message: t('nationalDataPoint.fileAddedWillBecomePublic'),
       })
@@ -51,11 +53,11 @@ export const useOnClose = (): Returned => {
     // setJodit(null)
   }, [
     assessmentName,
-    confirm,
     countryIso,
     cycleName,
     jodit?.s,
     language,
+    openConfirmDialog,
     selectedFiles,
     setRepositoryOpened,
     t,
