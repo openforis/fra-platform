@@ -1,9 +1,8 @@
-import { Objects } from 'utils/objects'
-
 import { Assessment } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
 import { Section, SubSection } from 'meta/assessment/section'
 import { Sections } from 'meta/assessment/sections'
+import { Objects } from 'utils/objects'
 
 const cloneProps = (props: { cycleSource: Cycle; cycleTarget: Cycle; subSection: SubSection }): SubSection['props'] => {
   const { cycleSource, cycleTarget, subSection } = props
@@ -13,6 +12,9 @@ const cloneProps = (props: { cycleSource: Cycle; cycleTarget: Cycle; subSection:
   const section = subSection as Section
 
   const _props: SubSection['props'] = Sections.cloneProps({ cycleSource, cycleTarget, section }) as SubSection['props']
+
+  if (!Objects.isNil(_props.dataExport?.[cycleSourceUuid]))
+    _props.dataExport[cycleTargetUuid] = Objects.cloneDeep(_props.dataExport[cycleSourceUuid])
 
   _props.descriptions ??= {}
 
@@ -65,10 +67,16 @@ const getPrevious = (props: { subSection: SubSection; sections: Array<Section> }
   return sections[parentIndex].subSections[ssIndex - 1]
 }
 
+const isDataExport = (props: { cycle: Cycle; subSection: SubSection }): boolean => {
+  const { cycle, subSection } = props
+  return Boolean(subSection.props.dataExport?.[cycle.uuid])
+}
+
 export const SubSections = {
   cloneProps,
   getAnchor,
   getAnchorLabel,
   getAnchorsByUuid,
   getPrevious,
+  isDataExport,
 }
