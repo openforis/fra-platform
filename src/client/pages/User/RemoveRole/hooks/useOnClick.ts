@@ -12,7 +12,8 @@ import { Users } from 'meta/user/users'
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
 import { useToaster } from 'client/hooks/toaster'
-import { useConfirm } from 'client/components/ConfirmDialog/context'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 
 type Props = {
   targetUser: User
@@ -25,7 +26,7 @@ export const useOnClick = (props: Props): Returned => {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { toaster } = useToaster()
-  const confirm = useConfirm()
+  const openConfirmDialog = useConfirmDialog()
   const cycle = useCycle()
   const { name: cycleName } = cycle
   const { assessmentName, countryIso } = useCountryRouteParams<CountryIso>()
@@ -37,7 +38,8 @@ export const useOnClick = (props: Props): Returned => {
     const countryRole = Users.getRole(targetUser, countryIso, cycle)
     const role = t(Users.getI18nRoleLabelKey(countryRole.role))
     const i18nParams = { name, country, role, cycleLabel }
-    const confirmed = await confirm({
+    const confirmed = await openConfirmDialog({
+      confirmButtonType: ButtonType.danger,
       confirmLabel: t('editUser.removeRole'),
       message: t('editUser.removeRoleConfirm', i18nParams),
     })
@@ -46,5 +48,5 @@ export const useOnClick = (props: Props): Returned => {
     await axios.delete(ApiEndPoint.User.role(), { params })
     toaster.success(t('editUser.removeRoleSuccess', i18nParams))
     navigate(-1)
-  }, [assessmentName, confirm, countryIso, cycle, cycleName, navigate, t, targetUser, toaster])
+  }, [assessmentName, countryIso, cycle, cycleName, navigate, openConfirmDialog, t, targetUser, toaster])
 }

@@ -8,7 +8,8 @@ import { ContactField } from 'meta/cycleData/contact/field'
 import { ContactsActions } from 'client/store/data/contacts/actions'
 import { useAppDispatch } from 'client/store/hooks'
 import { useSectionRouteParams } from 'client/hooks/routeParams'
-import { useConfirm } from 'client/components/ConfirmDialog/context'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 
 type Props = {
   contact: Contact
@@ -21,12 +22,13 @@ export const useDeleteContact = (props: Props): Returned => {
 
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
-  const confirm = useConfirm()
+  const openConfirmDialog = useConfirmDialog()
   const { assessmentName, countryIso, cycleName, sectionName } = useSectionRouteParams<CountryIso>()
 
   return useCallback<Returned>(async () => {
     const user = `${contact[ContactField.name].value.raw} ${contact[ContactField.surname].value.raw}`
-    const confirmed = await confirm({
+    const confirmed = await openConfirmDialog({
+      confirmButtonType: ButtonType.danger,
       confirmLabel: t('common.remove'),
       message: t('userManagement.confirmDelete', { user }),
     })
@@ -34,5 +36,5 @@ export const useDeleteContact = (props: Props): Returned => {
       const deleteParams = { contact, assessmentName, cycleName, countryIso, sectionName }
       dispatch(ContactsActions.deleteContact(deleteParams))
     }
-  }, [assessmentName, confirm, contact, countryIso, cycleName, dispatch, sectionName, t])
+  }, [assessmentName, contact, countryIso, cycleName, dispatch, openConfirmDialog, sectionName, t])
 }

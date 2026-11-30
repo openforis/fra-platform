@@ -7,7 +7,8 @@ import { CountryIso } from 'meta/area/countryIso'
 import { UserCountrySummaries } from 'meta/user/countrySummaries'
 
 import { useCountryRouteParams } from 'client/hooks/routeParams'
-import { useConfirm } from 'client/components/ConfirmDialog/context'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 
 import type { Props as BaseProps } from '../../../Props'
 import { useRefetchUsers } from '../../hooks/useRefetchUsers'
@@ -23,14 +24,15 @@ export const useRemoveInvitation = (props: Props): Returned => {
 
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
   const { t } = useTranslation()
-  const confirm = useConfirm()
+  const openConfirmDialog = useConfirmDialog()
   const refetchInvitations = useRefetchUsers()
 
   return useCallback<Returned>(async () => {
     const { fullName } = user
     const { invitation } = UserCountrySummaries.getCountryRoleAndInvitation(user, countryIso)
     const { uuid: invitationUuid } = invitation
-    const confirmed = await confirm({
+    const confirmed = await openConfirmDialog({
+      confirmButtonType: ButtonType.danger,
       confirmLabel: t('common.remove'),
       message: t('userManagement.confirmDelete', { user: fullName }),
     })
@@ -40,5 +42,5 @@ export const useRemoveInvitation = (props: Props): Returned => {
       refetchInvitations()
       callback()
     }
-  }, [assessmentName, callback, confirm, countryIso, cycleName, refetchInvitations, t, user])
+  }, [assessmentName, callback, countryIso, cycleName, openConfirmDialog, refetchInvitations, t, user])
 }
