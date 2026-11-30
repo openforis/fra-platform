@@ -81,6 +81,12 @@ export const buildCases = (props: Props): Array<TableValidationTestCase> => {
     },
     {
       cell: productNameCell,
+      data: [datum('currency', 'EUR')],
+      expected: columnEmpty,
+      name: `${productName}: empty product name with currency is invalid`,
+    },
+    {
+      cell: productNameCell,
       data: [datum('category', 'food')],
       expected: columnEmpty,
       name: `${productName}: empty product name with category is invalid`,
@@ -128,6 +134,12 @@ export const buildCases = (props: Props): Array<TableValidationTestCase> => {
       data: [datum('value', '1000')],
       expected: columnEmpty,
       name: `${category}: empty category with value is invalid`,
+    },
+    {
+      cell: categoryCell,
+      data: [datum('currency', 'EUR')],
+      expected: columnEmpty,
+      name: `${category}: empty category with currency is invalid`,
     },
     {
       cell: categoryCell,
