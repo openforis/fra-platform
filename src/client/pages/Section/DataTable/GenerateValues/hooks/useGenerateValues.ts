@@ -14,7 +14,8 @@ import { useRecordAssessmentDataWithOdp } from 'client/store/data/tableData/node
 import { useAppDispatch } from 'client/store/hooks'
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { useCountryIso } from 'client/hooks/country'
-import { useConfirm } from 'client/components/ConfirmDialog/context'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 import { GenerateValuesField } from 'client/pages/Section/DataTable/GenerateValues/field'
 import { Method, Methods } from 'client/pages/Section/DataTable/GenerateValues/method'
 
@@ -39,7 +40,7 @@ export const useGenerateValues = (
   const countryIso = useCountryIso()
   const cycle = useCycle()
   const { t } = useTranslation()
-  const confirm = useConfirm()
+  const openConfirmDialog = useConfirmDialog()
   const currentData = useRecordAssessmentDataWithOdp()
 
   const [method, setMethod] = useState<Method>(null)
@@ -78,7 +79,8 @@ export const useGenerateValues = (
     )
     const shouldGenerate =
       !hasValuesToOverride ||
-      (await confirm({
+      (await openConfirmDialog({
+        confirmButtonType: ButtonType.primary,
         confirmLabel: t('tableWithOdp.generateFraValues'),
         message: t('tableWithOdp.confirmGenerateFraValues'),
       }))

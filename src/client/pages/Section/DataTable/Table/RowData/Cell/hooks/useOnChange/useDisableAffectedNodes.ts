@@ -10,7 +10,8 @@ import { useAssessment } from 'client/store/meta/hooks/assessments'
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { useSection } from 'client/store/meta/hooks/sections'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
-import { useConfirm } from 'client/components/ConfirmDialog/context'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 
 import { Props } from './types'
 import useGetAffectedNodes from './useAffectedNodes'
@@ -31,7 +32,7 @@ const useDisableAffectedNodes = (props: Props): Returned => {
   const cycle = useCycle()
   const assessment = useAssessment()
   const { t } = useTranslation()
-  const confirm = useConfirm()
+  const openConfirmDialog = useConfirmDialog()
 
   const getAffectedNodes = useGetAffectedNodes(props)
 
@@ -39,7 +40,8 @@ const useDisableAffectedNodes = (props: Props): Returned => {
     async (value: NodeValue) => {
       const affected = getAffectedNodes(value)
       const fields = affected.map((a) => t(`measures.${a.variableName}`)).join('\n')
-      const confirmed = await confirm({
+      const confirmed = await openConfirmDialog({
+        confirmButtonType: ButtonType.primary,
         confirmLabel: t('common.continue'),
         message: t('common.areYouSureFollowingFieldsWillBeDisabled', { fields, interpolation: { escapeValue: false } }),
       })
@@ -73,11 +75,11 @@ const useDisableAffectedNodes = (props: Props): Returned => {
       assessment.props.name,
       assessmentSection?.props.name,
       colName,
-      confirm,
       countryIso,
       cycle.name,
       dispatch,
       getAffectedNodes,
+      openConfirmDialog,
       t,
       tableName,
       variableName,
