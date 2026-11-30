@@ -11,7 +11,7 @@
     "build:prod:server": "yarn tsc --project tsconfig.server.json && tsc-alias -p tsconfig.server.json",
     "build:prod:server:resources": "shx cp -Rf src/server/static dist/server/",
     "clean": "shx rm -rf dist/",
-    "lint": "oxlint",
+    "lint": "oxlint -D no-console --report-unused-disable-directives",
     "lint:deps": "knip --production --strict --include dependencies,unlisted,unresolved",
     "migration-steps:create": "ts-node src/tools/migrations/steps/createMigrationStep.ts",
     "migration-steps:reset": "ts-node src/tools/migrations/steps/reset.ts",
