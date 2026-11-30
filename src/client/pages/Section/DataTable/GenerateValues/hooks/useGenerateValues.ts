@@ -12,13 +12,14 @@ import { EstimationsActions } from 'client/store/data/tableData/estimations/acti
 import { useAppDispatch } from 'client/store/hooks'
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { useCountryIso } from 'client/hooks/country'
+import { useConfirm } from 'client/components/ConfirmDialog/context'
 import { GenerateValuesField } from 'client/pages/Section/DataTable/GenerateValues/field'
 import { Method, Methods } from 'client/pages/Section/DataTable/GenerateValues/method'
 
 export interface UseGenerateValues {
   method: Method
   fields: Array<GenerateValuesField>
-  generateValues: () => void
+  generateValues: () => Promise<void>
   setFields: (fields: Array<GenerateValuesField>) => void
   setMethod: (method: Method) => void
   valid: boolean
@@ -45,7 +46,8 @@ export const useGenerateValues = (
   const dispatch = useAppDispatch()
   const countryIso = useCountryIso()
   const cycle = useCycle()
-  const i18n = useTranslation()
+  const { t } = useTranslation()
+  const confirm = useConfirm()
 
   const [method, setMethod] = useState<Method>(null)
   const [fields, setFields] = useState<Array<GenerateValuesField>>(
@@ -64,11 +66,14 @@ export const useGenerateValues = (
       })
   )
 
-  const generateValues = (): void => {
-    if (
+  const generateValues = async (): Promise<void> => {
+    const shouldGenerate =
       isTableWithOdpEmpty(RecordAssessmentDatas.getCycleData({ data, assessmentName, cycleName })) ||
-      window.confirm(i18n.t('tableWithOdp.confirmGenerateFraValues'))
-    ) {
+      (await confirm({
+        confirmLabel: t('tableWithOdp.generateFraValues'),
+        message: t('tableWithOdp.confirmGenerateFraValues'),
+      }))
+    if (shouldGenerate) {
       const fieldsToUpdate = fields.filter((field) => field.selected === true)
       const changeRates =
         method === Method.annualChange
