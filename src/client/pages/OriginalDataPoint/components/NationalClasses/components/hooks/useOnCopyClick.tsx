@@ -7,7 +7,8 @@ import { OriginalDataPoint } from 'meta/assessment/originalDataPoint'
 import { OriginalDataPointActions } from 'client/store/data/originalDataPoint/actions'
 import { useAppDispatch } from 'client/store/hooks'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
-import { useConfirm } from 'client/components/ConfirmDialog/context'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 
 type Props = {
   originalDataPoint: OriginalDataPoint
@@ -23,10 +24,11 @@ export const useOnCopyClick = (params: Props): Returned => {
 
   const dispatch = useAppDispatch()
   const { t } = useTranslation()
-  const confirm = useConfirm()
+  const openConfirmDialog = useConfirmDialog()
 
   return useCallback<Returned>(async () => {
-    const confirmed = await confirm({
+    const confirmed = await openConfirmDialog({
+      confirmButtonType: ButtonType.primary,
       confirmLabel: t('nationalDataPoint.prefill'),
       message: t('nationalDataPoint.confirmCopyPreviousValues'),
     })
@@ -44,10 +46,10 @@ export const useOnCopyClick = (params: Props): Returned => {
     setSelectedPreviousYear('')
   }, [
     assessmentName,
-    confirm,
     countryIso,
     cycleName,
     dispatch,
+    openConfirmDialog,
     originalDataPoint,
     selectedPreviousYear,
     setSelectedPreviousYear,

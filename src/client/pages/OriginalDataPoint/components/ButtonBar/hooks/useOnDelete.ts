@@ -6,7 +6,8 @@ import { OriginalDataPointActions } from 'client/store/data/originalDataPoint/ac
 import { useOriginalDataPoint } from 'client/store/data/originalDataPoint/hooks/originalDataPoint'
 import { useAppDispatch } from 'client/store/hooks'
 import { useOriginalDataPointRouteParams } from 'client/hooks/routeParams'
-import { useConfirm } from 'client/components/ConfirmDialog/context'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 
 type Props = {
   sectionLink: string
@@ -20,12 +21,13 @@ export const useOnDelete = (props: Props): Returned => {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
-  const confirm = useConfirm()
+  const openConfirmDialog = useConfirmDialog()
   const { assessmentName, countryIso, cycleName } = useOriginalDataPointRouteParams()
   const originalDataPoint = useOriginalDataPoint()
 
   return useCallback<Returned>(async () => {
-    const confirmed = await confirm({
+    const confirmed = await openConfirmDialog({
+      confirmButtonType: ButtonType.danger,
       confirmLabel: t('common.delete'),
       message: t('nationalDataPoint.confirmDelete'),
     })
@@ -35,5 +37,5 @@ export const useOnDelete = (props: Props): Returned => {
       OriginalDataPointActions.deleteOriginalDataPoint({ assessmentName, countryIso, cycleName, originalDataPoint })
     )
     navigate(sectionLink)
-  }, [assessmentName, confirm, countryIso, cycleName, dispatch, navigate, originalDataPoint, sectionLink, t])
+  }, [assessmentName, countryIso, cycleName, dispatch, navigate, openConfirmDialog, originalDataPoint, sectionLink, t])
 }
