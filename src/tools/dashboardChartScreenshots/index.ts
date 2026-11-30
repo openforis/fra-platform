@@ -65,9 +65,9 @@ const _takeScreenshots = async (countryISOs: Array<CountryIso>): Promise<void> =
     }
   })
 
-  // eslint-disable-next-line no-restricted-syntax
+  // eslint-disable-next-line core/no-restricted-syntax
   for (const lang of languages) {
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line core/no-restricted-syntax
     for (const countryIso of countryISOs) {
       cluster.queue({ countryIso, lang })
     }

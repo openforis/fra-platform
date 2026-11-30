@@ -11,6 +11,7 @@
     "build:prod:server": "yarn tsc --project tsconfig.server.json && tsc-alias -p tsconfig.server.json",
     "build:prod:server:resources": "shx cp -Rf src/server/static dist/server/",
     "clean": "shx rm -rf dist/",
+    "lint": "oxlint",
     "lint:deps": "knip --production --strict --include dependencies,unlisted,unresolved",
     "migration-steps:create": "ts-node src/tools/migrations/steps/createMigrationStep.ts",
     "migration-steps:reset": "ts-node src/tools/migrations/steps/reset.ts",
@@ -103,6 +104,7 @@
     "lint-staged": "^17.0.8",
     "npm-run-all": "^4.1.5",
     "oxfmt": "0.73.0",
+    "oxlint": "1.95.0",
     "puppeteer": "^25.2.0",
     "puppeteer-cluster": "^0.25.0",
     "rolldown": "^1.1.2",
@@ -232,7 +234,7 @@
   "version": "3.20.1",
   "lint-staged": {
     "**/*.{ts,tsx}": [
-      "eslint --concurrency=auto --cache --fix --rule 'no-console:2'"
+      "oxlint --fix -D no-console"
     ],
     "**/*.{ts,tsx,js,scss}": [
       "oxfmt --no-error-on-unmatched-pattern"
