@@ -8,7 +8,8 @@ import { TableName } from 'meta/assessment/table'
 import { NodeValuesActions } from 'client/store/data/tableData/nodeValues/actions'
 import { useAppDispatch } from 'client/store/hooks'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
-import { useConfirm } from 'client/components/ConfirmDialog/context'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 
 type Props = {
   sectionName: SectionName
@@ -22,16 +23,17 @@ export const useOnClick = (props: Props): Returned => {
 
   const dispatch = useAppDispatch()
   const { t } = useTranslation()
-  const confirm = useConfirm()
+  const openConfirmDialog = useConfirmDialog()
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
 
   return useCallback<Returned>(async () => {
-    const confirmed = await confirm({
+    const confirmed = await openConfirmDialog({
+      confirmButtonType: ButtonType.danger,
       confirmLabel: t('common.clearTable'),
       message: t('common.areYouSureYouWantToDeleteAllTableData'),
     })
     if (!confirmed) return
 
     dispatch(NodeValuesActions.clearTableData({ assessmentName, countryIso, cycleName, sectionName, tableName }))
-  }, [assessmentName, confirm, countryIso, cycleName, dispatch, sectionName, t, tableName])
+  }, [assessmentName, countryIso, cycleName, dispatch, openConfirmDialog, sectionName, t, tableName])
 }

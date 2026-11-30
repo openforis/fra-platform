@@ -8,6 +8,8 @@ div.confirm-dialog {
 }
 
 .confirm-dialog .modal-content {
+  animation-name: confirm-dialog-animatetop;
+  border-radius: $spacing-xxs;
   margin: 0;
   max-width: 100%;
   width: 420px;
@@ -28,7 +30,13 @@ div.confirm-dialog {
   padding: $spacing-xxs $spacing-s $spacing-s;
 }
 
-.confirm-dialog .button:focus {
-  outline: 2px solid $ui-accent;
-  outline-offset: $spacing-xxxxs;
+@keyframes confirm-dialog-animatetop {
+  from {
+    opacity: 0;
+    top: -$spacing-l;
+  }
+  to {
+    opacity: 1;
+    top: 0;
+  }
 }

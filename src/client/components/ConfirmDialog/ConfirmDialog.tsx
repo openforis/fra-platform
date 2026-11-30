@@ -20,14 +20,14 @@ const ConfirmDialog: React.FC<PropsWithChildren> = (props) => {
   const cancelRef = useRef<HTMLButtonElement>(null)
   const confirmRef = useRef<HTMLButtonElement>(null)
 
-  const { confirm, onCancel, onConfirm, options } = useConfirmState()
+  const { onCancel, onConfirm, openConfirmDialog, options } = useConfirmState()
   const open = !Objects.isEmpty(options)
   const contentRef = useOnClose<HTMLDivElement>({ onClose: onCancel, open })
   useCancelOnHistoryChange({ onCancel, open })
   useTrapFocus({ cancelRef, confirmRef, open })
 
   return (
-    <ConfirmDialogContext.Provider value={confirm}>
+    <ConfirmDialogContext.Provider value={openConfirmDialog}>
       {children}
 
       <Modal className="confirm-dialog" isOpen={open}>
@@ -47,7 +47,7 @@ const ConfirmDialog: React.FC<PropsWithChildren> = (props) => {
               label={options?.confirmLabel}
               onClick={onConfirm}
               size={ButtonSize.l}
-              type={ButtonType.danger}
+              type={options?.confirmButtonType}
             />
           </ModalFooter>
         </div>

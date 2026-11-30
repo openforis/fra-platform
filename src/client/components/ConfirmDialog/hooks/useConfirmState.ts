@@ -3,9 +3,9 @@ import { startTransition, useCallback, useRef, useState } from 'react'
 import { ConfirmDialogContextValue, ConfirmOptions } from 'client/components/ConfirmDialog/context'
 
 type Returned = {
-  confirm: ConfirmDialogContextValue
   onCancel: () => void
   onConfirm: () => void
+  openConfirmDialog: ConfirmDialogContextValue
   options?: ConfirmOptions
 }
 
@@ -13,7 +13,7 @@ export const useConfirmState = (): Returned => {
   const [options, setOptions] = useState<ConfirmOptions>()
   const resolveRef = useRef<(confirmed: boolean) => void>(undefined)
 
-  const confirm = useCallback<ConfirmDialogContextValue>((nextOptions) => {
+  const openConfirmDialog = useCallback<ConfirmDialogContextValue>((nextOptions) => {
     startTransition(() => setOptions(nextOptions))
     return new Promise<boolean>((resolve) => {
       resolveRef.current?.(false)
@@ -31,5 +31,5 @@ export const useConfirmState = (): Returned => {
 
   const onConfirm = useCallback<() => void>(() => close(true), [close])
 
-  return { confirm, onCancel, onConfirm, options }
+  return { onCancel, onConfirm, openConfirmDialog, options }
 }
