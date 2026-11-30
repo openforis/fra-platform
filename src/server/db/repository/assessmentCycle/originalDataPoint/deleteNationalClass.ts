@@ -29,7 +29,7 @@ export const deleteNationalClass = async (props: Props, client: BaseProtocol = D
       returning country_iso, year
   `,
     [id, Number(index)],
-    // eslint-disable-next-line camelcase
+    // eslint-disable-next-line core/camelcase
     ({ country_iso, year }) => ({ countryIso: country_iso, year: String(year) })
   )
 
