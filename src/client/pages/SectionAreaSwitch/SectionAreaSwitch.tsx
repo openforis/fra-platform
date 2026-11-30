@@ -2,6 +2,7 @@ import React from 'react'
 import { Navigate } from 'react-router'
 
 import { AssessmentNames } from 'meta/assessment/assessment'
+import { CycleName } from 'meta/assessment/cycle'
 import { CycleNames } from 'meta/assessment/cycle/names'
 import { Routes } from 'meta/routes/routes'
 
@@ -14,15 +15,16 @@ import Section from 'client/pages/Section'
 import { useGetTableSections } from './hooks/useGetTableSections'
 import { DataExportView, ExplorerView } from './LazyComponents'
 
+const explorerCycleNames: Array<CycleName> = [CycleNames._2025, CycleNames.latest, CycleNames.latest2]
+
 const SectionAreaSwitch: React.FC = () => {
   useGetTableSections()
   const isDataExportView = useIsDataExportView()
   const canViewCycleData = useCanViewCycleData()
 
   const { assessmentName, cycleName } = useCycleRouteParams()
-  const isFra2025 = assessmentName === AssessmentNames.fra && CycleNames._2025
-  const isFraLatest = assessmentName === AssessmentNames.fra && cycleName === CycleNames.latest
-  const DataComponent = isFra2025 || isFraLatest ? ExplorerView : DataExportView
+  const isFraExplorerCycle = assessmentName === AssessmentNames.fra && explorerCycleNames.includes(cycleName)
+  const DataComponent = isFraExplorerCycle ? ExplorerView : DataExportView
   const Component = isDataExportView ? DataComponent : Section
 
   if (isDataExportView && !canViewCycleData) {
