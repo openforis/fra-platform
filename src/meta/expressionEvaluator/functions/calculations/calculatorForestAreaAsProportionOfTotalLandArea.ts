@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { Context } from 'meta/expressionEvaluator/context'
+import { Objects } from 'utils/objects'
 
 import { ExpressionFunction } from 'lib/expressionEvaluator/function'
 
@@ -19,7 +18,6 @@ const _getData = (
 ): { data: Data } => {
   const data = [0, 1, 2, 3, 4, 5].reduce<Data>((acc, i) => {
     const key = minYear + i
-    // eslint-disable-next-line no-param-reassign
     acc[key] = {
       extentOfForest: parseFloat(forestAreaData[i]),
       totalLandArea: parseFloat(totalLandAreaData[i]),
