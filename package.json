@@ -188,7 +188,7 @@
     "pg-promise": "^12.6.2",
     "pg-query-stream": "^4.16.0",
     "posthog-js": "^1.434.7",
-    "qs": "^6.15.2",
+    "qs": "^6.16.1",
     "react": "^19.2.7",
     "react-csv": "^2.0.3",
     "react-dom": "^19.2.7",
