@@ -200,7 +200,7 @@
     "react-redux": "^9.3.0",
     "react-responsive": "^10.0.1",
     "react-rnd": "^10.5.3",
-    "react-router": "^8.2.0",
+    "react-router": "^8.5.1",
     "react-select": "^5.10.2",
     "react-tooltip": "^6.0.8",
     "recharts": "^3.9.0",
