@@ -11,6 +11,7 @@
     "build:prod:server": "yarn tsc --project tsconfig.server.json && tsc-alias -p tsconfig.server.json",
     "build:prod:server:resources": "shx cp -Rf src/server/static dist/server/",
     "clean": "shx rm -rf dist/",
+    "lint": "oxlint -D no-console --report-unused-disable-directives",
     "lint:deps": "knip --production --strict --include dependencies,unlisted,unresolved",
     "migration-steps:create": "ts-node src/tools/migrations/steps/createMigrationStep.ts",
     "migration-steps:reset": "ts-node src/tools/migrations/steps/reset.ts",
@@ -37,8 +38,6 @@
     "pre-commit": "lint-staged"
   },
   "devDependencies": {
-    "@eslint/compat": "^2.1.0",
-    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.61.1",
     "@types/archiver": "^8.0.0",
     "@types/bcrypt": "^6.0.0",
@@ -88,21 +87,15 @@
     "@vitest/ui": "^5.0.5",
     "cross-env": "^10.1.0",
     "eslint": "^10.5.0",
-    "eslint-import-resolver-typescript": "^4.4.5",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-simple-import-sort": "^13.0.0",
     "eslint-plugin-sort-destructure-keys": "^3.0.0",
     "eslint-plugin-sort-react-dependency-arrays": "^1.0.0",
-    "eslint-plugin-unused-imports": "^4.4.1",
-    "globals": "^17.7.0",
     "husky": "^9.1.7",
     "knip": "6.45.0",
     "lint-staged": "^17.0.8",
     "npm-run-all": "^4.1.5",
     "oxfmt": "0.73.0",
+    "oxlint": "1.95.0",
     "puppeteer": "^25.2.0",
     "puppeteer-cluster": "^0.25.0",
     "rolldown": "^1.1.2",
@@ -113,7 +106,6 @@
     "ts-node-dev": "^2.0.0",
     "tsc-alias": "^1.8.17",
     "typescript": "^6.0.2",
-    "typescript-eslint": "^8.62.0",
     "vite": "^8.3.5",
     "vite-plugin-svgr": "^5.2.0",
     "vite-tsconfig-paths": "^6.1.1",
@@ -232,7 +224,7 @@
   "version": "3.21.0",
   "lint-staged": {
     "**/*.{ts,tsx}": [
-      "eslint --concurrency=auto --cache --fix --rule 'no-console:2'"
+      "oxlint --fix -D no-console"
     ],
     "**/*.{ts,tsx,js,scss}": [
       "oxfmt --no-error-on-unmatched-pattern"

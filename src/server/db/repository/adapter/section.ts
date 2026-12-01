@@ -18,13 +18,11 @@ interface SubSectionDB {
 }
 
 export const SubSectionAdapter = (subSection: SubSectionDB): SubSection => {
-  // eslint-disable-next-line camelcase
   const { parent_uuid, props, ...restSubSection } = subSection
   const { anchors, descriptions, hidden, hints, labels, ...restProps } = props
 
   return {
     ...restSubSection,
-    // eslint-disable-next-line camelcase
     parentUuid: parent_uuid,
     props: {
       ...Objects.camelize(restProps),
@@ -38,13 +36,11 @@ export const SubSectionAdapter = (subSection: SubSectionDB): SubSection => {
 }
 
 export const SectionAdapter = (section: SectionDB): Section => {
-  // eslint-disable-next-line camelcase
   const { props, sub_sections, ...restSection } = section
 
   return {
     ...Objects.camelize(restSection),
     props,
-    // eslint-disable-next-line camelcase
     subSections: sub_sections?.map(SubSectionAdapter),
   }
 }
