@@ -16,6 +16,7 @@ import { CountryEntry } from 'client/pages/Explorer/ResultGrid/types'
 import { ExplorerGridProps } from 'client/pages/Explorer/types'
 
 import { useDeferredGridData } from './hooks/useDeferredGridData'
+import { useOptionLabels } from './hooks/useOptionLabels'
 import { useRenderLabel } from './hooks/useRenderLabel'
 import { useTrackFirstColRowWidth } from './hooks/useTrackFirstColRowWidth'
 import Instructions from './Instructions/Instructions'
@@ -48,6 +49,7 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
     yCombinations,
   } = useDeferredGridData()
   const renderLabel = useRenderLabel()
+  const optionLabels = useOptionLabels()
 
   const xAxisVariableCount = xAxisSelection.length
   const yAxisVariableCount = yAxisSelection.length
@@ -175,6 +177,7 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
                     dimensionName={dimensionName}
                     lastCol={colIdx === countries.length - 1}
                     measureName={measureName}
+                    optionLabels={optionLabels[measureName]?.[dimensionName]}
                     tableName={tableName}
                   />
                 )
@@ -259,6 +262,7 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
                     dimensionName={dimensionName}
                     lastRow={lastRow}
                     measureName={measureName}
+                    optionLabels={optionLabels[measureName]?.[dimensionName]}
                     tableName={tableName}
                   />
                 )
@@ -286,6 +290,7 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
                   lastCol={colIdx === xCombinations.length - 1}
                   lastRow={lastRow}
                   measureName={measureName}
+                  optionLabels={optionLabels[measureName]?.[dimensionName]}
                   tableName={tableName}
                 />
               )

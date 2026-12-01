@@ -11,5 +11,6 @@ export type ObservationProps = {
   lastCol?: boolean
   lastRow?: boolean
   measureName: MeasureName
+  optionLabels?: Map<string, string>
   tableName: TableName
 }
