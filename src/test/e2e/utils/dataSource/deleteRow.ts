@@ -19,7 +19,6 @@ export const deleteRow = async (page: Page, text: string): Promise<void> => {
   const rowIndex = await _findRowIndex(page, text)
 
   const deleted = DOMUtils.waitForResponse(page, ApiEndPoint.CycleData.Descriptions.DataSources.one(), 'DELETE')
-  page.once('dialog', (dialog) => dialog.accept())
   await _getDeleteButtons(page).nth(rowIndex).click()
   await deleted
 }

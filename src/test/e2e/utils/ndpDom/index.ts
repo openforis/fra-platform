@@ -1,4 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test'
+import { enTranslation } from 'i18n/resources/en'
 
 import { ApiEndPoint } from 'meta/api/endpoint'
 import { DataTestId } from 'meta/dataTestId/id'
@@ -208,11 +209,10 @@ const fillNationalClassPlantationIntroducedPercent = async (
     value
   )
 
-// The Delete button on the point page, confirmed through the browser dialog
 const deleteNationalDataPoint = async (page: Page): Promise<void> => {
-  const deleted = DOMUtils.waitForResponse(page, nationalDataPointApi, 'DELETE')
-  page.once('dialog', (dialog) => dialog.accept())
-  await page.getByRole('button', { name: 'Delete' }).first().click()
+  const deleted = DOMUtils.waitForResponse(page, ApiEndPoint.CycleData.NationalDataPoint.one(), 'DELETE')
+  await page.getByRole('button', { name: enTranslation.common.delete }).first().click()
+  await page.getByRole('dialog').getByRole('button', { name: enTranslation.common.delete }).click()
   await deleted
 }
 
@@ -238,9 +238,9 @@ const prefillFromYear = async (page: Page, year: string): Promise<void> => {
   await page.locator('.odp__previous-year-selection .select__wrapper').click()
   await page.getByRole('option', { name: year }).click()
 
-  const saved = DOMUtils.waitForResponse(page, `${nationalDataPointApi}/copy-national-classes`, 'PUT')
-  page.once('dialog', (dialog) => dialog.accept())
-  await page.getByRole('button', { name: 'Prefill', exact: true }).click()
+  const saved = DOMUtils.waitForResponse(page, ApiEndPoint.CycleData.NationalDataPoint.copyNationalClasses(), 'PUT')
+  await page.getByRole('button', { name: enTranslation.nationalDataPoint.prefill, exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: enTranslation.nationalDataPoint.prefill }).click()
   await saved
 }
 

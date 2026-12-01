@@ -4,6 +4,7 @@ import { SectionNames } from 'meta/assessment/section'
 import { Timeouts } from 'test/e2e/config/timeouts'
 import { expect, test } from 'test/e2e/fixtures/ndp'
 import { DOMUtils } from 'test/e2e/utils/dom'
+import { NDPDomUtils } from 'test/e2e/utils/ndpDom'
 import { SectionUtils } from 'test/e2e/utils/section'
 import { TableDomUtils } from 'test/e2e/utils/table'
 
@@ -139,8 +140,7 @@ test.describe('National data point: propagation', () => {
       year: seededYear,
     })
 
-    page.once('dialog', (dialog) => dialog.accept())
-    await page.getByRole('button', { name: 'Delete' }).first().click()
+    await NDPDomUtils.deleteNationalDataPoint(page)
     await expect(page).toHaveURL(/\/sections\/extentOfForest$/)
 
     // == Expect 1a gone
