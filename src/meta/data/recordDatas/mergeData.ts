@@ -1,20 +1,19 @@
-/**
- * Merge new table data with existing table data
- * @param props - newTableData, tableData
- * @returns merged table data
- */
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { AssessmentName } from 'meta/assessment/assessment'
 import { CycleName } from 'meta/assessment/cycle'
 import { RecordAssessmentData } from 'meta/data/recordData'
+import { Objects } from 'utils/objects'
 
 type Props = {
   newTableData: RecordAssessmentData
   tableData: RecordAssessmentData
 }
 
+/**
+ * Merge new table data with existing table data
+ * @param props - newTableData, tableData
+ * @returns merged table data
+ */
 export const mergeData = (props: Props): RecordAssessmentData => {
   const { newTableData, tableData } = props
 
