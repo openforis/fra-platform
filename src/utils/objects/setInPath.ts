@@ -1,6 +1,6 @@
 import { isEmpty } from './isEmpty'
 
-export const setInPath = (params: { obj: any; path: string[]; value: any; excludeEmpty?: boolean }): any => {
+export const setInPath = (params: { obj: any; path: Array<string>; value: any; excludeEmpty?: boolean }): any => {
   const { excludeEmpty, obj, path, value } = params
   if (excludeEmpty && isEmpty(value)) {
     return obj

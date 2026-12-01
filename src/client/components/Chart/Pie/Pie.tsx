@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Cell, Legend, Pie as PieComponent, PieChart, ResponsiveContainer, Tooltip as TooltipRecharts } from 'recharts'
+import { Cell, Legend, PieChart, Pie as PieComponent, ResponsiveContainer, Tooltip as TooltipRecharts } from 'recharts'
 
 import { Labels } from 'meta/assessment/labels'
 import { PieChartData } from 'meta/chart/pie'

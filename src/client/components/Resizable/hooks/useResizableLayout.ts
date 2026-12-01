@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { Props as RndProps, RndDragCallback, RndResizeCallback } from 'react-rnd'
+import { RndDragCallback, Props as RndProps, RndResizeCallback } from 'react-rnd'
 
 type Props = {
   position: RndProps['position']

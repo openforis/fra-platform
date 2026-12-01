@@ -1,4 +1,4 @@
-import { type TypedAddListener, addListener, createListenerMiddleware, TypedStartListening } from '@reduxjs/toolkit'
+import { addListener, createListenerMiddleware, type TypedAddListener, TypedStartListening } from '@reduxjs/toolkit'
 
 import { AppDispatch, RootState } from 'client/store/types'
 
