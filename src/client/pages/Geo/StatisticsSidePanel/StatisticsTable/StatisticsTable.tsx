@@ -10,16 +10,16 @@ import { CSVData } from 'client/pages/Geo/ButtonCSVExport/types'
 import { StatisticsTableData } from 'client/pages/Geo/StatisticsSidePanel/StatisticsTable/types'
 
 type Props = {
-  columns: string[]
+  columns: Array<string>
   csvData?: CSVData
   fileName: string
   gridTemplateColumns?: string
   loaded: boolean
   tableData: StatisticsTableData
-  units: string[]
+  units: Array<string>
 }
 
-const StatisticsTable = (props: Props) => {
+const StatisticsTable: React.FC<Props> = (props) => {
   const { columns, csvData, fileName, gridTemplateColumns, loaded, tableData, units } = props
 
   const gridRef = useRef<HTMLDivElement>(null)

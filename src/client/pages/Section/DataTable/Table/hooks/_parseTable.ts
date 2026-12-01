@@ -1,10 +1,9 @@
-import { Arrays } from 'utils/arrays'
-
 import { Col as TypeCol } from 'meta/assessment/col'
 import { Cycle } from 'meta/assessment/cycle'
-import { Row as TypeRow, RowType } from 'meta/assessment/row'
+import { RowType, Row as TypeRow } from 'meta/assessment/row'
 import { Table } from 'meta/assessment/table'
 import { UUIDs } from 'meta/uuid/uuids'
+import { Arrays } from 'utils/arrays'
 
 import { ColHeader, ODPColHeader } from 'client/pages/Section/DataTable/Table/types'
 

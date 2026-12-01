@@ -2,7 +2,7 @@ import './Locations.scss'
 import React, { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Link as LinkType, LinkLocation } from 'meta/cycleData/links/link'
+import { LinkLocation, Link as LinkType } from 'meta/cycleData/links/link'
 import { Links } from 'meta/cycleData/links/links'
 
 import Button, { ButtonSize } from 'client/components/Buttons/Button'

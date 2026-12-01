@@ -1,5 +1,5 @@
 import React, { ReactElement, useMemo } from 'react'
-import { components as originalComponents, InputProps, MultiValueProps, Props as ReactSelectProps } from 'react-select'
+import { InputProps, MultiValueProps, components as originalComponents, Props as ReactSelectProps } from 'react-select'
 
 import { Objects } from 'utils/objects'
 

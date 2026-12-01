@@ -1,4 +1,4 @@
-import { Cookie, Page, test as base } from '@playwright/test'
+import { test as base, Cookie, Page } from '@playwright/test'
 
 import { testCredentials } from '../config/credentials'
 import { AuthUtils } from '../utils/Auth'
