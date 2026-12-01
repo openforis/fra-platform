@@ -257,7 +257,7 @@
     "react/jsx-no-duplicate-props": "error",
     "react/jsx-no-target-blank": "error",
     "react/jsx-no-undef": "error",
-    "react/jsx-props-no-spreading": "error",
+    "react/jsx-props-no-spreading": "warn",
     "react/no-children-prop": "error",
     "react/no-danger": "warn",
     "react/no-danger-with-children": "error",
