@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { Props as RndProps, Rnd, RndDragCallback, RndResizeCallback } from 'react-rnd'
+import { Rnd, RndDragCallback, Props as RndProps, RndResizeCallback } from 'react-rnd'
 
 type ResizableProps = {
   // bonds: selector for the element the box must stay inside of
