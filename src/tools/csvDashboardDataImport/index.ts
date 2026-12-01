@@ -52,7 +52,6 @@ const _readCSV = async (fileName: string): Promise<Array<CSVData>> => {
 }
 
 const _handleRow = (row: CSVData): Array<ValueType> => {
-  // eslint-disable-next-line core/camelcase
   const { country_iso, table_name: tableName, variable_name: variableName, ...yearData } = row
 
   // Filter out rows with empty country_iso
@@ -80,7 +79,6 @@ const _handleRow = (row: CSVData): Array<ValueType> => {
   }
 
   return Object.entries(yearData).map(([colName, value]) => ({
-    // eslint-disable-next-line core/camelcase
     country_iso,
     props: { colName, tableName, variableName },
     value: _getValue(value),
