@@ -4,7 +4,7 @@ import { NextFunction, Request, Response } from 'express'
 
 const geePrivateKey = JSON.parse(process.env.GEE_PRIVATE_KEY ?? '{}')
 
-const authenticateToGee = async function (): Promise<void> {
+const authenticateToGee = async function authenticateToGee(): Promise<void> {
   return new Promise((resolve, reject) => {
     data.authenticateViaPrivateKey(
       geePrivateKey,

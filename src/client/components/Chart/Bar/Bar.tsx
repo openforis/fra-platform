@@ -2,8 +2,8 @@ import './Bar.scss'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  Bar as BarComponent,
   BarChart,
+  Bar as BarComponent,
   CartesianGrid,
   Legend,
   ResponsiveContainer,
@@ -14,7 +14,7 @@ import {
 import { ImplicitLabelType } from 'recharts/types/component/Label'
 
 import { Labels } from 'meta/assessment/labels'
-import { BarChart as BarChartType, BarChartData } from 'meta/chart/bar'
+import { BarChartData, BarChart as BarChartType } from 'meta/chart/bar'
 
 import Tooltip from 'client/components/Chart/Bar/Tooltip'
 import { cursor } from 'client/components/Chart/utils/cursor'

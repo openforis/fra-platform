@@ -78,7 +78,6 @@ const getPdf = async (req: Request, fileName: string): ReturnType<Page['pdf']> =
 
   // Convert Readable to Buffer
   const chunks = []
-  // eslint-disable-next-line no-restricted-syntax
   for await (const chunk of cachedPdfInfo.file.file) {
     chunks.push(chunk)
   }

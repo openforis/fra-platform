@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 
-import { BarChart as BarChartType, BarChartData } from 'meta/chart/bar'
+import { BarChartData, BarChart as BarChartType } from 'meta/chart/bar'
 import { agreementPalette } from 'meta/geo/agreementPalette'
 import { ExtraEstimation } from 'meta/geo/extraEstimation/extraEstimation'
 import { extraEstimationsMetadata } from 'meta/geo/extraEstimation/metadata'

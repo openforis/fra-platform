@@ -1,3 +1,5 @@
+import { enTranslation } from 'i18n/resources/en'
+
 import { expect, test } from 'test/e2e/fixtures/auth'
 import { DOMUtils } from 'test/e2e/utils/dom'
 
@@ -83,8 +85,8 @@ test.describe('Repository: ', () => {
 
       await page.locator('.repository-folder button', { hasText: folderName }).click()
       await page.locator('.repository-list-item', { hasText: nestedLinkLabel }).locator('button').click()
-      page.once('dialog', (dialog) => dialog.accept())
-      await page.getByRole('button', { name: 'Delete' }).click()
+      await page.getByRole('button', { name: enTranslation.common.delete }).click()
+      await page.getByRole('dialog').getByRole('button', { name: enTranslation.common.delete }).click()
 
       await expect(page.locator('.repository-list-item__name', { hasText: nestedLinkLabel })).toHaveCount(0)
 
@@ -98,8 +100,8 @@ test.describe('Repository: ', () => {
       await DOMUtils.ensureEditingUnlocked(page)
 
       await page.locator('.repository-list-item--folder', { hasText: folderName }).locator('button').last().click()
-      page.once('dialog', (dialog) => dialog.accept())
-      await page.getByRole('button', { name: 'Delete' }).click()
+      await page.getByRole('button', { name: enTranslation.common.delete }).click()
+      await page.getByRole('dialog').getByRole('button', { name: enTranslation.common.delete }).click()
 
       await expect(page.locator('.repository-folder', { hasText: folderName })).toHaveCount(0)
 
@@ -113,8 +115,8 @@ test.describe('Repository: ', () => {
       await DOMUtils.ensureEditingUnlocked(page)
 
       await page.locator('.repository-list-item', { hasText: rootLinkLabelEdited }).locator('button').click()
-      page.once('dialog', (dialog) => dialog.accept())
-      await page.getByRole('button', { name: 'Delete' }).click()
+      await page.getByRole('button', { name: enTranslation.common.delete }).click()
+      await page.getByRole('dialog').getByRole('button', { name: enTranslation.common.delete }).click()
 
       await expect(page.locator('.repository-list-item__name', { hasText: rootLinkLabelEdited })).toHaveCount(0)
 

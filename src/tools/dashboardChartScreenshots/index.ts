@@ -2,8 +2,8 @@ import 'tsconfig-paths/register'
 import 'dotenv/config'
 
 import fs from 'fs'
-import path from 'path'
 import { setTimeout } from 'node:timers/promises'
+import path from 'path'
 import { Page } from 'puppeteer'
 import { Cluster } from 'puppeteer-cluster'
 
@@ -65,9 +65,7 @@ const _takeScreenshots = async (countryISOs: Array<CountryIso>): Promise<void> =
     }
   })
 
-  // eslint-disable-next-line no-restricted-syntax
   for (const lang of languages) {
-    // eslint-disable-next-line no-restricted-syntax
     for (const countryIso of countryISOs) {
       cluster.queue({ countryIso, lang })
     }
