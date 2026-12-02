@@ -1,7 +1,5 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { RecordAssessmentDatas } from 'meta/data/recordDatas'
 import { Dimensions } from 'meta/measurement/dimensions'
 import { Measure } from 'meta/measurement/measure'
@@ -9,6 +7,7 @@ import { Measures } from 'meta/measurement/measures'
 import { Observations } from 'meta/measurement/observations'
 import { SystemOfMeasurementName } from 'meta/measurement/systemOfMeasurement'
 import { Units } from 'meta/measurement/units'
+import { Objects } from 'utils/objects'
 
 import { useExplorerSectionMetadata } from 'client/store/explorer/metadata/hooks/metadata'
 import { useExplorerUnits } from 'client/store/explorer/selection/hooks/units'
@@ -18,7 +17,7 @@ import { ObservationProps } from 'client/pages/Explorer/ResultGrid/Observation/t
 type Returned = string
 
 export const useValue = (props: ObservationProps): Returned => {
-  const { countryIso, data, dimensionName, measureName, tableName } = props
+  const { countryIso, data, dimensionName, measureName, optionLabels, tableName } = props
 
   const { assessmentName, cycleName } = useSectionRouteParams()
 
@@ -46,6 +45,9 @@ export const useValue = (props: ObservationProps): Returned => {
 
     if (Objects.isEmpty(rawValue)) return rawValue
 
+    const optionName = String(rawValue)
+    if (optionLabels?.has(optionName)) return optionLabels.get(optionName)
+
     let valueToFormat = rawValue
     let systemName: SystemOfMeasurementName | undefined
 
@@ -72,6 +74,7 @@ export const useValue = (props: ObservationProps): Returned => {
     dimensionName,
     measure,
     measureName,
+    optionLabels,
     selectedUnits,
     systemsOfMeasurements,
     tableName,

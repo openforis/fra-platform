@@ -19,7 +19,7 @@ interface SubSectionDB {
 
 export const SubSectionAdapter = (subSection: SubSectionDB): SubSection => {
   const { parent_uuid, props, ...restSubSection } = subSection
-  const { anchors, descriptions, hidden, hints, labels, ...restProps } = props
+  const { anchors, dataExport, descriptions, hidden, hints, labels, ...restProps } = props
 
   return {
     ...restSubSection,
@@ -27,6 +27,7 @@ export const SubSectionAdapter = (subSection: SubSectionDB): SubSection => {
     props: {
       ...Objects.camelize(restProps),
       anchors,
+      dataExport,
       descriptions,
       hidden,
       hints,
