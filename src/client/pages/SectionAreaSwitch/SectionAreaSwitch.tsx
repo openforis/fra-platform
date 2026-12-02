@@ -20,7 +20,7 @@ const SectionAreaSwitch: React.FC = () => {
   const canViewCycleData = useCanViewCycleData()
 
   const { assessmentName, cycleName } = useCycleRouteParams()
-  const isFra2025 = assessmentName === AssessmentNames.fra && CycleNames._2025
+  const isFra2025 = assessmentName === AssessmentNames.fra && cycleName === CycleNames._2025
   const isFraLatest = assessmentName === AssessmentNames.fra && cycleName === CycleNames.latest
   const DataComponent = isFra2025 || isFraLatest ? ExplorerView : DataExportView
   const Component = isDataExportView ? DataComponent : Section
