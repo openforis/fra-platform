@@ -1,7 +1,7 @@
 import { Assessment } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
 import { SectionName } from 'meta/assessment/section'
-import { TableName } from 'meta/assessment/table'
+import { TableName, TableNames } from 'meta/assessment/table'
 import { ExplorerMetadata } from 'meta/explorer/metadata'
 import {
   SystemOfMeasurement,
@@ -25,7 +25,11 @@ const skipTables = [
   'growingStockAvg',
   'totalAreaWithDesignatedManagementObjective',
 ]
-const standaloneTables = ['growingStockComposition2025', 'forestPolicy']
+const standaloneTables: Array<TableName> = [
+  TableNames.forestPolicy,
+  TableNames.growingStockComposition2025,
+  TableNames.nonWoodForestProductsRemovals,
+]
 
 type Props = {
   assessment: Assessment
@@ -67,9 +71,12 @@ export const getManyMetadata = async (props: Props, client: BaseProtocol = DB): 
     const jobs = Object.entries(sectionsMetadata).map(async ([sectionName, tableSections]) => {
       const allSectionTables = tableSections.flatMap((ts) => ts.tables)
 
-      const table = allSectionTables.find(
-        (t) => allSystemsTableNames.includes(t.props.name) || standaloneTables.includes(t.props.name)
-      )
+      const table = allSectionTables.find((t) => {
+        const isSystemTable = allSystemsTableNames.includes(t.props.name)
+        const hasColumnsExport = !Objects.isEmpty(t.props.columnsExport?.[cycle.uuid])
+        const isStandaloneTable = standaloneTables.includes(t.props.name) && hasColumnsExport
+        return isSystemTable || isStandaloneTable
+      })
 
       if (!table) return
 

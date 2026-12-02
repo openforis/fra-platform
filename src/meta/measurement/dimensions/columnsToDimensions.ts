@@ -17,6 +17,16 @@ export const columnToDimensions: Record<TableName, Record<ColName, DimensionName
     common_name: 'commonName',
     scientific_name: 'scientificName',
   },
+
+  nonWoodForestProductsRemovals: {
+    category: 'nonWoodForestProductsRemovalsCategory',
+    currency: 'nonWoodForestProductsRemovalsCurrency',
+    key_species: 'nonWoodForestProductsRemovalsKeySpecies',
+    product_name: 'nonWoodForestProductsRemovalsProductName',
+    quantity: 'nonWoodForestProductsRemovalsQuantity',
+    unit: 'nonWoodForestProductsRemovalsUnit',
+    value: 'nonWoodForestProductsRemovalsValue',
+  },
 }
 
 export const dimensionToColumns: Record<DimensionName, ColName> = Object.values(columnToDimensions).reduce<

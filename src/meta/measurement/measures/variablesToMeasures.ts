@@ -115,6 +115,21 @@ export const variableToMeasures: Record<TableName, Record<VariableName, MeasureN
     unknown: 'holderOfManagementRightsUnknownArea',
   },
 
+  nonWoodForestProductsRemovals: {
+    all_other_animal_products: 'nonWoodForestProductsRemovalsAllOtherAnimalProducts',
+    all_other_plant_products: 'nonWoodForestProductsRemovalsAllOtherPlantProducts',
+    product_1: 'nonWoodForestProductsRemovalsProduct1',
+    product_10: 'nonWoodForestProductsRemovalsProduct10',
+    product_2: 'nonWoodForestProductsRemovalsProduct2',
+    product_3: 'nonWoodForestProductsRemovalsProduct3',
+    product_4: 'nonWoodForestProductsRemovalsProduct4',
+    product_5: 'nonWoodForestProductsRemovalsProduct5',
+    product_6: 'nonWoodForestProductsRemovalsProduct6',
+    product_7: 'nonWoodForestProductsRemovalsProduct7',
+    product_8: 'nonWoodForestProductsRemovalsProduct8',
+    product_9: 'nonWoodForestProductsRemovalsProduct9',
+  },
+
   otherLandWithTreeCover: {
     other: 'otherLandWithTreeCoverOtherArea',
     tree_orchards: 'treeOrchards',

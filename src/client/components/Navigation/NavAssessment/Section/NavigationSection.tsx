@@ -5,6 +5,7 @@ import { matchPath, useLocation } from 'react-router'
 
 import { Labels } from 'meta/assessment/labels'
 import { Section } from 'meta/assessment/section'
+import { SubSections } from 'meta/assessment/subSections'
 import { Routes } from 'meta/routes/routes'
 
 import { useSummarySectionHasErrors } from 'client/store/data/validations/summary/hooks/summary'
@@ -42,7 +43,7 @@ const NavigationSection: React.FC<Props> = (props) => {
   const prefix = section.props.anchors[cycle.uuid]
   let children = section.subSections
   if (isDataExport) {
-    children = children.filter((subsection) => subsection?.props?.dataExport)
+    children = children.filter((subSection) => SubSections.isDataExport({ cycle, subSection }))
     // .sort((child1, child2) => child1.anchor.localeCompare(child2.anchor, undefined, { numeric: true }))
   }
 

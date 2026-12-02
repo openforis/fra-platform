@@ -2,6 +2,7 @@ import { OpenAPIV3 } from 'openapi-types'
 
 import { Assessment } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
+import { SubSections } from 'meta/assessment/subSections'
 
 import { SectionRedisRepository } from 'server/cache/repository/section'
 
@@ -19,7 +20,7 @@ export const buildPanEuropeanDataSchemas = async (props: Props): Promise<void> =
   const sections = await SectionRedisRepository.getMany({ assessment, cycle })
   const dataExportSectionNames = sections.reduce<Array<string>>((acc, section) => {
     section.subSections?.forEach((subSection) => {
-      if (subSection?.props?.dataExport) {
+      if (SubSections.isDataExport({ cycle, subSection })) {
         acc.push(subSection.props.name)
       }
     })
