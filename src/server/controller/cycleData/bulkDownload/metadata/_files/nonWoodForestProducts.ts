@@ -1,3 +1,4 @@
+import { CycleNames } from 'meta/assessment/cycle/names'
 import { TableNames } from 'meta/assessment/table'
 
 import { BulkDownloadFileFactory } from 'server/controller/cycleData/bulkDownload/metadata/_types'
@@ -24,6 +25,10 @@ const getCSVColumn = (variableName: string, colName: string): string => {
     return `${prefix} Value`
   }
 
+  if (variableName.includes('product_') && colName === 'currency') {
+    return `${prefix} Currency`
+  }
+
   if (colName === 'category') {
     return `${prefix} Category`
   }
@@ -33,10 +38,15 @@ const getCSVColumn = (variableName: string, colName: string): string => {
 
 const datumType = BulkDownloadDatumType.string
 
-export const getNonWoodForestProducts: BulkDownloadFileFactory = (_props) => {
+export const getNonWoodForestProducts: BulkDownloadFileFactory = (props) => {
+  const { cycle } = props
+  const is2020 = cycle.name === CycleNames._2020
   const colNodes: Array<BulkDownloadColNode> = []
 
-  const colNameProducts = ['product_name', 'value', 'category', 'quantity', 'unit']
+  const currency = 'currency'
+  const colNameCurrency = is2020 ? [] : [currency]
+
+  const colNameProducts = ['product_name', 'value', ...colNameCurrency, 'category', 'quantity', 'unit']
   Array.from({ length: 10 }, (_, i) => `product_${i + 1}`).forEach((variableName) => {
     const tableName = TableNames.nonWoodForestProductsRemovals
     colNameProducts.forEach((colName) => {
@@ -46,23 +56,26 @@ export const getNonWoodForestProducts: BulkDownloadFileFactory = (_props) => {
     })
   })
 
+  const colNameOthers = ['value', ...colNameCurrency]
   const variableOthers = ['all_other_plant_products', 'all_other_animal_products']
   variableOthers.forEach((variableName) => {
-    const colName = 'value'
     const tableName = TableNames.nonWoodForestProductsRemovals
-    const csvColumn = getCSVColumn(variableName, colName)
-    const column: BulkDownloadColNode = { colName, csvColumn, datumType, tableName, variableName }
-    colNodes.push(column)
+    colNameOthers.forEach((colName) => {
+      const csvColumn = getCSVColumn(variableName, colName)
+      const column: BulkDownloadColNode = { colName, csvColumn, datumType, tableName, variableName }
+      colNodes.push(column)
+    })
   })
 
-  const currency = 'currency'
-  colNodes.push({
-    colName: currency,
-    csvColumn: `Name of currency`,
-    datumType,
-    tableName: TableNames.nonWoodForestProductsRemovalsCurrency,
-    variableName: currency,
-  })
+  if (is2020) {
+    colNodes.push({
+      colName: currency,
+      csvColumn: `Name of currency`,
+      datumType,
+      tableName: TableNames.nonWoodForestProductsRemovalsCurrency,
+      variableName: currency,
+    })
+  }
 
   const row: BulkDownloadRow = { colNodes }
 
