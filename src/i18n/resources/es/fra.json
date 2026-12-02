@@ -230,7 +230,7 @@
     "currencyColumn2025": "Moneda",
     "nameOfProduct2025": "$t(nonWoodForestProductsRemovals.nameOfProduct)",
     "nonWoodForestProductsRemovals2025": "Extracción y valor de productos forestales no madereros en 2020",
-    "rank": "# rango{{idx}}"
+    "rank": "#{{idx}} Clasificado"
   },
   "otherLandWithTreeCover": {
     "agroforestry2025": "$t(otherLandWithTreeCover.agroforestry)",

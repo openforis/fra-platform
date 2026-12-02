@@ -230,7 +230,7 @@
     "currencyColumn2025": "العملة",
     "nameOfProduct2025": "$t(nonWoodForestProductsRemovals.nameOfProduct)",
     "nonWoodForestProductsRemovals2025": "عمليات إزالة المنتجات الحرجية غير الخشبية وقيمتها ٢٠٢٠ ",
-    "rank": "#{{idx}} rank"
+    "rank": "#{{idx}} الترتيب"
   },
   "otherLandWithTreeCover": {
     "agroforestry2025": "$t(otherLandWithTreeCover.agroforestry)",

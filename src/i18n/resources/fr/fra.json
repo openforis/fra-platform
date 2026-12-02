@@ -227,10 +227,10 @@
   "nonWoodForestProductsRemovals": {
     "allOtherAnimalProducts2025": "Tout autre produit animal",
     "allOtherPlantProducts2025": "Tout autre produit végétal",
-    "currencyColumn2025": "Devise",
+    "currencyColumn2025": "Monnaie",
     "nameOfProduct2025": "Nom du produit PFNL",
     "nonWoodForestProductsRemovals2025": "Extraction et valeur des produits forestiers non ligneux en 2020",
-    "rank": "# Rang{{idx}}"
+    "rank": "Classé #{{idx}}"
   },
   "otherLandWithTreeCover": {
     "agroforestry2025": "Systèmes agroforestiers",

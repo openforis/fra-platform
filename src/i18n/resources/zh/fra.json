@@ -230,7 +230,7 @@
     "currencyColumn2025": "货币",
     "nameOfProduct2025": "$t(nonWoodForestProductsRemovals.nameOfProduct)",
     "nonWoodForestProductsRemovals2025": "非木材林产品采集和价值 2020",
-    "rank": "#{{idx}} rank"
+    "rank": "#{{idx}} 排名"
   },
   "otherLandWithTreeCover": {
     "agroforestry2025": "$t(otherLandWithTreeCover.agroforestry)",
