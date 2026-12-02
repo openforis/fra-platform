@@ -60,6 +60,7 @@
       "commented": "a commenté",
       "deleted": "a supprimé",
       "edited": "a modifié",
+      "linkNationalDataPoint": "Point de données national {{year}}",
       "linkOriginalDataPointComments": "Point de données national {{year}} : commentaires sur {{section}}",
       "removeInvitation": "a révoqué l'invitation de {{user}} en tant que {{role}}",
       "removeRole": "a supprimé {{user}} en tant que {{role}}",
@@ -76,7 +77,10 @@
     "getStarted": "Commencer",
     "linkFraProcess": "En savoir davantage sur le processus de FRA",
     "noRecentActivityBody": "Les modifications apportées dans la plateforme apparaissent ici pour vous permettre de savoir ce qui se passe quand vous n'êtes pas en ligne.",
-    "noRecentActivityTitle": "Visiblement, il n'y a pas d'activité récente"
+    "noRecentActivityTitle": "Visiblement, il n'y a pas d'activité récente",
+    "refresh": "Rafraîchir",
+    "refreshTooltip": "Rafraîchir l'activité récente",
+    "refreshed": "Activité récente actualisée"
   },
   "sections": {
     "about": "À propos de FRA",

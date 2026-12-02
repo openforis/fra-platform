@@ -227,9 +227,10 @@
   "nonWoodForestProductsRemovals": {
     "allOtherAnimalProducts2025": "$t(nonWoodForestProductsRemovals.allOtherAnimalProducts)",
     "allOtherPlantProducts2025": "$t(nonWoodForestProductsRemovals.allOtherPlantProducts)",
-    "currency2025": "$t(nonWoodForestProductsRemovals.currency)",
+    "currencyColumn2025": "货币",
     "nameOfProduct2025": "$t(nonWoodForestProductsRemovals.nameOfProduct)",
-    "nonWoodForestProductsRemovals2025": "非木材林产品采集和价值 2020"
+    "nonWoodForestProductsRemovals2025": "非木材林产品采集和价值 2020",
+    "rank": "#{{idx}} rank"
   },
   "otherLandWithTreeCover": {
     "agroforestry2025": "$t(otherLandWithTreeCover.agroforestry)",
