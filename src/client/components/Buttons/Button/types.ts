@@ -1,4 +1,4 @@
-import React, { ButtonHTMLAttributes } from 'react'
+import React, { ButtonHTMLAttributes, Ref } from 'react'
 import { PlacesType } from 'react-tooltip'
 
 import { TooltipId } from 'meta/tooltip/id'
@@ -38,6 +38,7 @@ export type ButtonProps = Pick<
   label?: React.ReactNode
   noBorder?: boolean
   noPrint?: boolean
+  ref?: Ref<HTMLButtonElement>
   size?: ButtonSize
   type?: ButtonType
 }

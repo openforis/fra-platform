@@ -13,7 +13,7 @@ export type DiffElement = { nodeName: string }
 export type DiffElementNode = DiffElement & {
   attributes?: Record<string, string>
   checked?: boolean
-  childNodes?: DiffElement[]
+  childNodes?: Array<DiffElement>
   selected?: boolean
   value?: string | number
 }

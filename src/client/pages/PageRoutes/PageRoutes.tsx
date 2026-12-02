@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 
 import { useIsAppInitialized } from 'client/store/application/hooks/init'
+import ConfirmDialog from 'client/components/ConfirmDialog'
 import Toaster from 'client/components/Toaster'
 import Tooltips from 'client/components/Tooltips'
 
@@ -23,7 +24,9 @@ const AppInitialized: React.FC = () => {
   return (
     <>
       <Toaster />
-      <RouterProvider router={createBrowserRouter(routes)} />
+      <ConfirmDialog>
+        <RouterProvider router={createBrowserRouter(routes)} />
+      </ConfirmDialog>
       <Tooltips />
       <ReconnectSocket />
     </>

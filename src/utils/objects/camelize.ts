@@ -1,6 +1,6 @@
 export const _camelCase = (str: string): string => str.replace(/[_.-](\w|$)/g, (_, x) => x.toUpperCase())
 
-export const _walk = (options: { object: any; skip?: string[] }): any => {
+export const _walk = (options: { object: any; skip?: Array<string> }): any => {
   const { object, skip = [] } = options
   if (!object || !(object instanceof Object) || object instanceof Date || object instanceof RegExp) {
     return object
@@ -26,7 +26,7 @@ export const _walk = (options: { object: any; skip?: string[] }): any => {
  * @returns {any} - The object with keys in camel case or the value in camel case.
  */
 
-export const camelize = (object: any, options: { skip?: string[] } = {}): any => {
+export const camelize = (object: any, options: { skip?: Array<string> } = {}): any => {
   if (object instanceof String || typeof object === 'string') {
     return _camelCase(object as string)
   }

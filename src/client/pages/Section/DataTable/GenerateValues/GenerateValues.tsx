@@ -76,9 +76,11 @@ const GenerateValues: React.FC<Props> = (props) => {
         <Button
           disabled={isEstimationPending || !valid || !buttonEnabled}
           label={t(buttonLabel)}
-          onClick={(): void => {
+          onClick={async (): Promise<void> => {
+            const generated = await generateValues()
+            if (!generated) return
+
             setButtonEnabled(false)
-            generateValues()
             setTimeout(() => {
               setButtonEnabled(true)
             }, 4_000)

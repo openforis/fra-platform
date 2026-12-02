@@ -6,9 +6,9 @@ declare module 'd3' {
   interface Tooltip {
     hide(): Tooltip
     show(): Tooltip
-    show<Datum>(data: Datum[]): Tooltip
+    show<Datum>(data: Array<Datum>): Tooltip
     show(target: SVGElement): Tooltip
-    show<Datum>(data: Datum[], target: SVGElement): Tooltip
+    show<Datum>(data: Array<Datum>, target: SVGElement): Tooltip
     attr(name: string): string
     attr(name: string, value: Primitive): Tooltip
     attr<Datum>(name: string, value: (datum: Datum, index: number, outerIndex: number) => Primitive): Tooltip

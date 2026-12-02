@@ -10,11 +10,13 @@ import { useAssessment } from 'client/store/meta/hooks/assessments'
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { useSection } from 'client/store/meta/hooks/sections'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
-import useGetAffectedNodes from 'client/pages/Section/DataTable/Table/RowData/Cell/hooks/useOnChange/useAffectedNodes'
+import { ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 
 import { Props } from './types'
+import useGetAffectedNodes from './useAffectedNodes'
 
-type Returned = (value: NodeValue) => void
+type Returned = (value: NodeValue) => Promise<void>
 
 const useDisableAffectedNodes = (props: Props): Returned => {
   const { col, row, sectionName, table } = props
@@ -30,16 +32,19 @@ const useDisableAffectedNodes = (props: Props): Returned => {
   const cycle = useCycle()
   const assessment = useAssessment()
   const { t } = useTranslation()
+  const openConfirmDialog = useConfirmDialog()
 
   const getAffectedNodes = useGetAffectedNodes(props)
 
-  return useCallback(
-    (value: NodeValue) => {
+  return useCallback<Returned>(
+    async (value: NodeValue) => {
       const affected = getAffectedNodes(value)
       const fields = affected.map((a) => t(`measures.${a.variableName}`)).join('\n')
-      const confirmed = window.confirm(
-        t('common.areYouSureFollowingFieldsWillBeDisabled', { fields, interpolation: { escapeValue: false } })
-      )
+      const confirmed = await openConfirmDialog({
+        confirmButtonType: ButtonType.primary,
+        confirmLabel: t('common.continue'),
+        message: t('common.areYouSureFollowingFieldsWillBeDisabled', { fields, interpolation: { escapeValue: false } }),
+      })
       if (!confirmed) return
 
       const updates = [
@@ -74,6 +79,7 @@ const useDisableAffectedNodes = (props: Props): Returned => {
       cycle.name,
       dispatch,
       getAffectedNodes,
+      openConfirmDialog,
       t,
       tableName,
       variableName,
