@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { InvitationsOrderBy } from 'meta/tablePaginated/orderBy'
 import { UserInvitationSummary } from 'meta/user/invitationSummary'
 import { Users } from 'meta/user/users'
 import { Dates } from 'utils/dates'
@@ -29,25 +30,25 @@ export const useColumns = (): Array<Column<UserInvitationSummary>> => {
         component: ({ datum }) => <span>{datum.email}</span>,
         header: t('common.email'),
         key: 'email',
-        orderByProperty: 'u.email',
+        orderByProperty: InvitationsOrderBy.userEmail,
       },
       {
         component: ({ datum }) => <span>{t(Users.getI18nRoleLabelKey(datum.role))}</span>,
         header: t('common.role'),
         key: 'role',
-        orderByProperty: 'role',
+        orderByProperty: InvitationsOrderBy.role,
       },
       {
         component: ({ datum }) => <span>{formatDateTime(datum.invitedAt)}</span>,
         header: t('common.invited'),
         key: 'invited_at',
-        orderByProperty: 'invited_at',
+        orderByProperty: InvitationsOrderBy.invitedAt,
       },
       {
         component: ({ datum }) => <span>{formatDateTime(datum.acceptedAt)}</span>,
         header: t('common.accepted'),
         key: 'accepted_at',
-        orderByProperty: 'accepted_at',
+        orderByProperty: InvitationsOrderBy.acceptedAt,
       },
       {
         component: ({ datum }) => <Expired userInvitation={datum} />,

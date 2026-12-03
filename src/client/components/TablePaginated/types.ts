@@ -3,6 +3,7 @@ import React from 'react'
 import { TablePaginatedCompareFn } from 'meta/tablePaginated/compareFn'
 import { TablePaginatedCount } from 'meta/tablePaginated/count'
 import { TablePaginatedFilterType } from 'meta/tablePaginated/filters/filter'
+import { TablePaginatedOrderByProperty } from 'meta/tablePaginated/orderBy'
 
 export type ColumnComponentProps<Datum> = {
   datum: Datum
@@ -13,7 +14,7 @@ export type Column<Datum> = {
   component: React.FC<ColumnComponentProps<Datum>>
   header?: string | React.FC
   key: string
-  orderByProperty?: string
+  orderByProperty?: TablePaginatedOrderByProperty
 }
 
 export type Props<Datum extends object> = {
