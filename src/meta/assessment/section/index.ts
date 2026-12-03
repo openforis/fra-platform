@@ -16,6 +16,7 @@ export enum SectionNames {
   growingStock = 'growingStock',
   messageBoard = 'messageBoard', // country message board
   nationalDataPoint = 'nationalDataPoint',
+  nonWoodForestProductsRemovals = 'nonWoodForestProductsRemovals',
 }
 
 export interface SectionProps {
@@ -31,7 +32,7 @@ export type SubSectionHints = {
 }
 
 export interface SubSectionProps extends SectionProps {
-  dataExport?: boolean
+  dataExport?: Record<CycleUuid, boolean>
   descriptions: Descriptions
   hidden?: Record<CycleUuid, boolean>
   hints?: Record<CycleUuid, SubSectionHints>
