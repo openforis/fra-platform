@@ -4,7 +4,7 @@ import { AssessmentNames } from 'meta/assessment/assessment'
 import { CycleNames } from 'meta/assessment/cycle/names'
 import { Lang, LanguageCodes } from 'meta/lang'
 import { MessageTopicType } from 'meta/messageCenter/messageTopic'
-import { TablePaginatedOrderByDirection } from 'meta/tablePaginated/orderBy'
+import { TablePaginatedOrderByDirection, TablePaginatedOrderByProperty } from 'meta/tablePaginated/orderBy'
 import { UUIDs } from 'meta/uuid/uuids'
 import { Numbers } from 'utils/numbers'
 
@@ -22,6 +22,7 @@ const assessmentNames = Object.values(AssessmentNames)
 const cycleNames = Object.values(CycleNames)
 const messageTopicTypes = Object.values(MessageTopicType)
 const orderByDirections = Object.values(TablePaginatedOrderByDirection)
+const orderByProperties = Object.values(TablePaginatedOrderByProperty)
 
 export const validators: Record<string, Validate> = {
   // assessmentName and cycleName
@@ -69,5 +70,6 @@ export const validators: Record<string, Validate> = {
   global: (value) => _isBoolean(value as string),
   // small fixed-set enums
   type: (value) => messageTopicTypes.includes(value as MessageTopicType),
+  orderBy: (value) => orderByProperties.includes(value as TablePaginatedOrderByProperty),
   orderByDirection: (value) => orderByDirections.includes(value as TablePaginatedOrderByDirection),
 }
