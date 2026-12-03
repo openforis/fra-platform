@@ -4,7 +4,15 @@ import { AssessmentNames } from 'meta/assessment/assessment'
 import { CycleNames } from 'meta/assessment/cycle/names'
 import { Lang, LanguageCodes } from 'meta/lang'
 import { MessageTopicType } from 'meta/messageCenter/messageTopic'
-import { TablePaginatedOrderByDirection, TablePaginatedOrderByProperty } from 'meta/tablePaginated/orderBy'
+import {
+  CountriesOrderBy,
+  InvitationsOrderBy,
+  LinksOrderBy,
+  RepositoryOrderBy,
+  TablePaginatedOrderByDirection,
+  TablePaginatedOrderByProperty,
+  UsersOrderBy,
+} from 'meta/tablePaginated/orderBy'
 import { UUIDs } from 'meta/uuid/uuids'
 import { Numbers } from 'utils/numbers'
 
@@ -22,7 +30,13 @@ const assessmentNames = Object.values(AssessmentNames)
 const cycleNames = Object.values(CycleNames)
 const messageTopicTypes = Object.values(MessageTopicType)
 const orderByDirections = Object.values(TablePaginatedOrderByDirection)
-const orderByProperties = Object.values(TablePaginatedOrderByProperty)
+const orderByProperties: Array<TablePaginatedOrderByProperty> = [
+  ...Object.values(CountriesOrderBy),
+  ...Object.values(InvitationsOrderBy),
+  ...Object.values(LinksOrderBy),
+  ...Object.values(RepositoryOrderBy),
+  ...Object.values(UsersOrderBy),
+]
 
 export const validators: Record<string, Validate> = {
   // assessmentName and cycleName

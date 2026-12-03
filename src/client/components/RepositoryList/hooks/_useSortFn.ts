@@ -1,7 +1,7 @@
 import { RepositoryItemTree } from 'meta/cycleData/repository/item'
 import { RepositoryItems } from 'meta/cycleData/repository/items'
 import { Lang } from 'meta/lang'
-import { TablePaginatedOrderByDirection, TablePaginatedOrderByProperty } from 'meta/tablePaginated/orderBy'
+import { RepositoryOrderBy, TablePaginatedOrderByDirection } from 'meta/tablePaginated/orderBy'
 import { Objects } from 'utils/objects'
 
 import { useTablePaginatedOrderBy } from 'client/store/tablePaginated/hooks/tablePaginated'
@@ -12,19 +12,15 @@ import { _getNameTranslation, ItemsFn } from './_utils'
 type CompareFN = (a: RepositoryItemTree, b: RepositoryItemTree) => number
 
 // Helper to get repository item value per property
-const _getValue = (
-  item: RepositoryItemTree,
-  property: TablePaginatedOrderByProperty,
-  language: Lang
-): string | number => {
+const _getValue = (item: RepositoryItemTree, property: RepositoryOrderBy, language: Lang): string | number => {
   switch (property) {
-    case TablePaginatedOrderByProperty.name:
+    case RepositoryOrderBy.name:
       return item.folderName ?? _getNameTranslation(item, language)
-    case TablePaginatedOrderByProperty.createdAt:
+    case RepositoryOrderBy.createdAt:
       return item.createdAt ?? ''
-    case TablePaginatedOrderByProperty.linked:
+    case RepositoryOrderBy.linked:
       return Objects.isEmpty(item.usages) ? 0 : 1
-    case TablePaginatedOrderByProperty.access:
+    case RepositoryOrderBy.access:
       return item.props?.public ? 1 : 0
     default:
       return ''
@@ -32,7 +28,7 @@ const _getValue = (
 }
 
 const _compareFn =
-  (property: TablePaginatedOrderByProperty, direction: TablePaginatedOrderByDirection, language: Lang): CompareFN =>
+  (property: RepositoryOrderBy, direction: TablePaginatedOrderByDirection, language: Lang): CompareFN =>
   (a: RepositoryItemTree, b: RepositoryItemTree): number => {
     // Folders first
     if (RepositoryItems.isFolder(a) && !RepositoryItems.isFolder(b)) return -1
@@ -49,7 +45,7 @@ const _compareFn =
 
 const _sortItems = (
   items: Array<RepositoryItemTree>,
-  property: TablePaginatedOrderByProperty,
+  property: RepositoryOrderBy,
   direction: TablePaginatedOrderByDirection,
   language: Lang
 ): Array<RepositoryItemTree> =>
@@ -65,5 +61,5 @@ export const useSortFn = (path: string): ItemsFn => {
   const orderBy = useTablePaginatedOrderBy(path)
   const language = useLanguage()
   if (!orderBy?.property || !orderBy?.direction) return (items) => items
-  return (items) => _sortItems(items, orderBy.property as TablePaginatedOrderByProperty, orderBy.direction, language)
+  return (items) => _sortItems(items, orderBy.property as RepositoryOrderBy, orderBy.direction, language)
 }

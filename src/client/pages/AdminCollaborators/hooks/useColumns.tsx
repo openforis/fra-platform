@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { TablePaginatedOrderByProperty } from 'meta/tablePaginated/orderBy'
+import { UsersOrderBy } from 'meta/tablePaginated/orderBy'
 import { UserCountrySummary } from 'meta/user/countrySummary'
 import { RoleName } from 'meta/user/role/name'
 import { Users } from 'meta/user/users'
@@ -38,7 +38,7 @@ export const useColumns = (): Returned => {
         component: ({ datum }) => <NameField userSummary={datum} />,
         header: t('common.name'),
         key: 'full_name',
-        orderByProperty: TablePaginatedOrderByProperty.fullName,
+        orderByProperty: UsersOrderBy.fullName,
       },
       ...roleColumns,
     ]
