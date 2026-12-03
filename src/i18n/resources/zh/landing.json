@@ -60,6 +60,7 @@
       "commented": "已评论",
       "deleted": "已删除",
       "edited": "已编辑",
+      "linkNationalDataPoint": "National data point {{year}}",
       "linkOriginalDataPointComments": "国家数据点 {{year}}：{{section}} 评论",
       "removeInvitation": "删除有关请 {{user}} 成为 {{role}}的邀请",
       "removeRole": "已将{{user}}从{{role}}中移除",
@@ -76,7 +77,10 @@
     "getStarted": "开始",
     "linkFraProcess": "了解有关FRA进程的更多信息",
     "noRecentActivityBody": "平台上所做的更改将在此处显示，以便您快速了解您离开时所发生的事情。",
-    "noRecentActivityTitle": "似乎没有近期活动"
+    "noRecentActivityTitle": "似乎没有近期活动",
+    "refresh": "刷新",
+    "refreshTooltip": "刷新最近活动",
+    "refreshed": "最近的活动已刷新"
   },
   "sections": {
     "about": "关于FRA",

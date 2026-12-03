@@ -227,9 +227,10 @@
   "nonWoodForestProductsRemovals": {
     "allOtherAnimalProducts2025": "$t(nonWoodForestProductsRemovals.allOtherAnimalProducts)",
     "allOtherPlantProducts2025": "$t(nonWoodForestProductsRemovals.allOtherPlantProducts)",
-    "currency2025": "$t(nonWoodForestProductsRemovals.currency)",
+    "currencyColumn2025": "العملة",
     "nameOfProduct2025": "$t(nonWoodForestProductsRemovals.nameOfProduct)",
-    "nonWoodForestProductsRemovals2025": "عمليات إزالة المنتجات الحرجية غير الخشبية وقيمتها ٢٠٢٠ "
+    "nonWoodForestProductsRemovals2025": "عمليات إزالة المنتجات الحرجية غير الخشبية وقيمتها ٢٠٢٠ ",
+    "rank": "#{{idx}} الترتيب"
   },
   "otherLandWithTreeCover": {
     "agroforestry2025": "$t(otherLandWithTreeCover.agroforestry)",

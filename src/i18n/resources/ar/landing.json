@@ -60,6 +60,7 @@
       "commented": "تم التعليق عليه",
       "deleted": "محذوف",
       "edited": "منقح",
+      "linkNationalDataPoint": "نقطة البيانات الوطنية {{year}}",
       "linkOriginalDataPointComments": "نقطة البيانات الوطنية {{year}}: تعليقات {{section}}",
       "removeInvitation": "إلغاء دعوة {{user}} بصفته {{role}}",
       "removeRole": "أزال {{user}} ك {{role}}",
@@ -76,7 +77,10 @@
     "getStarted": "ابدأ",
     "linkFraProcess": "اقرأ المزيد عن تقييم الموارد الحرجية",
     "noRecentActivityBody": "تظهر هنا التغيرات التي تطرأ على المنصة، وهو ما يمكنك من التعرف بعجالة على ما حدث أثناء غيابك.",
-    "noRecentActivityTitle": "لا يوجد نشاط مؤخراً على ما يبدو"
+    "noRecentActivityTitle": "لا يوجد نشاط مؤخراً على ما يبدو",
+    "refresh": "تحديث",
+    "refreshTooltip": "تحديث النشاط الأخير",
+    "refreshed": "تم تحديث النشاط الأخير"
   },
   "sections": {
     "about": "نبذة عن تقييم الموارد الحرجية",

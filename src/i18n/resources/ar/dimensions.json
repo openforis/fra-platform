@@ -6,5 +6,12 @@
   "growingStockMillionCubicMeter": "$t(growingStockComposition.millionCubicMeter)",
   "growingStockPercent": "$t(growingStockComposition.growingStockPercent)",
   "mostRecentYear": "$t(growingStockComposition.mostRecentYear)",
+  "nonWoodForestProductsRemovalsCategory": "$t(nonWoodForestProductsRemovals.category)",
+  "nonWoodForestProductsRemovalsCurrency": "$t(fra.nonWoodForestProductsRemovals.currencyColumn2025)",
+  "nonWoodForestProductsRemovalsKeySpecies": "$t(nonWoodForestProductsRemovals.keySpecies)",
+  "nonWoodForestProductsRemovalsProductName": "$t(fra.nonWoodForestProductsRemovals.nameOfProduct2025)",
+  "nonWoodForestProductsRemovalsQuantity": "$t(nonWoodForestProductsRemovals.quantity)",
+  "nonWoodForestProductsRemovalsUnit": "$t(nonWoodForestProductsRemovals.unit)",
+  "nonWoodForestProductsRemovalsValue": "$t(nonWoodForestProductsRemovals.value)",
   "scientificName": "$t(growingStockComposition.scientificName)"
 }
