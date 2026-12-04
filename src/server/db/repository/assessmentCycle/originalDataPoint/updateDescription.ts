@@ -1,6 +1,7 @@
 import { Assessment } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
 import { OriginalDataPoint, OriginalDataPointCommentKey } from 'meta/assessment/originalDataPoint'
+import { Htmls } from 'utils/htmls'
 
 import { BaseProtocol, DB } from 'server/db/db'
 import { ODPCommentColumns } from 'server/db/repository/assessmentCycle/originalDataPoint/commentColumns'
@@ -27,7 +28,8 @@ export const updateDescription = async (
   const { name: cycleName } = cycle
   const schemaName = Schemas.getSchemaAssessmentCycle({ assessmentName, cycleName })
   const columnName = ODPCommentColumns[field]
-  const value = comments?.[field] ?? ''
+
+  const value = Htmls.sanitize(comments?.[field] ?? '')
 
   await client.one<OriginalDataPoint>(
     `

@@ -4,7 +4,7 @@ import { Objects } from 'utils/objects'
 
 import { useRepositoryLinkContext } from 'client/components/EditorWYSIWYG/repositoryLinkContext'
 
-import { processor } from './_sanitizer'
+import { _sanitizeEditorValue } from './_sanitizeEditorValue'
 
 type OnChange = (value?: string) => void
 
@@ -25,14 +25,14 @@ export const useOnBlur = (props: Props): OnChange => {
   }, [value])
 
   useEffect(() => {
-    if (Objects.isEmpty(jodit)) return () => undefined
+    if (Objects.isEmpty(jodit)) return (): void => undefined
 
-    const onBeforeOpenPasteDialog = () => {
+    const onBeforeOpenPasteDialog = (): void => {
       pastedHtmlRef.current = true
     }
     jodit.events?.on('beforeOpenPasteDialog', onBeforeOpenPasteDialog)
 
-    return () => {
+    return (): void => {
       jodit.events?.off('beforeOpenPasteDialog', onBeforeOpenPasteDialog)
     }
   }, [jodit])
@@ -49,7 +49,7 @@ export const useOnBlur = (props: Props): OnChange => {
       if (newValue === valueRef.current) return
 
       // Sanitize user input before saving and remove initial empty rows
-      const sanitizedValue = (await processor.process(newValue)).toString().replace(/(<div><br><\/div>)*/, '')
+      const sanitizedValue = _sanitizeEditorValue(newValue)
 
       valueRef.current = sanitizedValue
       jodit.setEditorValue(sanitizedValue)

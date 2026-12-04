@@ -2,18 +2,17 @@ import serialize from 'dom-serializer'
 import { DomUtils, parseDocument } from 'htmlparser2'
 import type { IJodit } from 'jodit/esm/types/jodit'
 
-import { processor, tableTags } from './_sanitizer'
+import { Htmls } from 'utils/htmls'
+
+import { _sanitizeEditorValue } from './_sanitizeEditorValue'
 
 export const _processCustomPaste = (_: IJodit, html: string): string => {
-  const sanitizedHtml = processor
-    .processSync(html)
-    .toString()
-    .replace(/(<div><br><\/div>)*/, '')
+  const sanitizedHtml = _sanitizeEditorValue(html)
 
   const dom = parseDocument(sanitizedHtml, { lowerCaseAttributeNames: true, lowerCaseTags: true })
 
   const styledTableNodes = DomUtils.findAll((node) => {
-    return node.type === 'tag' && tableTags.includes(node.name) && typeof node.attribs.style === 'string'
+    return node.type === 'tag' && Htmls.tableTags.includes(node.name) && typeof node.attribs.style === 'string'
   }, dom.children)
 
   const lengthRE = /^\d+(?:\.\d+)?[a-zA-Z%]+$/
