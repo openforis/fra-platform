@@ -13,6 +13,7 @@ import { TableDataApi } from 'server/api/cycleData/table'
 import { ValidationsApi } from 'server/api/cycleData/validations'
 import { ExtDataApi } from 'server/api/extData'
 import { ApiContextMiddleware } from 'server/middleware/apiContext'
+import { validators } from 'server/middleware/apiContext/validateQueryParams/validators'
 
 import { AdminApi } from './admin'
 import { AreaApi } from './area'
@@ -35,6 +36,9 @@ import { UserApi } from './user'
 
 export const Api = {
   init: (express: Express): void => {
+    // validate params
+    express.use('/api/*path', ApiContextMiddleware.validateQueryParams)
+    Object.keys(validators).forEach((paramName) => express.param(paramName, ApiContextMiddleware.validateRouteParam))
     // context middleware applied to all api endpoints
     express.use('/api/*path', ApiContextMiddleware.initContext)
 
