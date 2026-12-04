@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react'
 
-import { Htmls } from 'utils/htmls'
 import { Objects } from 'utils/objects'
 
 import { useRepositoryLinkContext } from 'client/components/EditorWYSIWYG/repositoryLinkContext'
+
+import { _sanitizeEditorValue } from './_sanitizeEditorValue'
 
 type OnChange = (value?: string) => void
 
@@ -48,7 +49,7 @@ export const useOnBlur = (props: Props): OnChange => {
       if (newValue === valueRef.current) return
 
       // Sanitize user input before saving and remove initial empty rows
-      const sanitizedValue = Htmls.sanitize(newValue).replace(/(<div><br><\/div>)*/, '')
+      const sanitizedValue = _sanitizeEditorValue(newValue)
 
       valueRef.current = sanitizedValue
       jodit.setEditorValue(sanitizedValue)

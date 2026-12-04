@@ -4,8 +4,10 @@ import type { IJodit } from 'jodit/esm/types/jodit'
 
 import { Htmls } from 'utils/htmls'
 
+import { _sanitizeEditorValue } from './_sanitizeEditorValue'
+
 export const _processCustomPaste = (_: IJodit, html: string): string => {
-  const sanitizedHtml = Htmls.sanitize(html).replace(/(<div><br><\/div>)*/, '')
+  const sanitizedHtml = _sanitizeEditorValue(html)
 
   const dom = parseDocument(sanitizedHtml, { lowerCaseAttributeNames: true, lowerCaseTags: true })
 
