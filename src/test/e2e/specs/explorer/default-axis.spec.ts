@@ -21,6 +21,7 @@ test.describe('Explorer: default axis selection', () => {
       await expect(grid.locator('.primary-x-header', { hasText: 'Key species' })).toBeVisible()
       await expect(grid.locator('.secondary-x-header')).toHaveCount(0)
       await expect(grid.locator('.secondary-y-header', { hasText: '#1 rank' })).toBeVisible()
+      await expect(grid.getByText('Mushrooms')).toBeVisible()
 
       await ExplorerUtils.openOptions(page)
       await expect(ExplorerUtils.axisButton(page, { axis: 'Y', label: 'Country' })).toBeDisabled()

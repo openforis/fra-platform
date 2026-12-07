@@ -5,9 +5,9 @@ import { AssessmentNames } from 'meta/assessment/assessment'
 import { CycleNames } from 'meta/assessment/cycle/names'
 import { type SectionName } from 'meta/assessment/section'
 
-// e.g. /assessments/fra/2025/WO/sections/nonWoodForestProductsRemovals
+// e.g. /assessments/fra/latest/WO/sections/nonWoodForestProductsRemovals
 const path = (sectionName: SectionName): string =>
-  `/assessments/${AssessmentNames.fra}/${CycleNames._2025}/${Global.WO}/sections/${sectionName}`
+  `/assessments/${AssessmentNames.fra}/${CycleNames.latest}/${Global.WO}/sections/${sectionName}`
 
 const _openMenu = async (page: Page, select: Locator): Promise<void> => {
   await select.locator('input').focus()

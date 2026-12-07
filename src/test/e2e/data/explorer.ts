@@ -1,13 +1,16 @@
+import { CycleNames } from 'meta/assessment/cycle/names'
 import { SectionNames } from 'meta/assessment/section'
 import { TableNames } from 'meta/assessment/table'
 
 import { buildSeedValues, type TableLocation, type TableSeedValue } from 'test/e2e/api/table'
 
 const nwfp = {
+  cycleName: CycleNames.latest,
   sectionName: SectionNames.nonWoodForestProductsRemovals,
   tableName: TableNames.nonWoodForestProductsRemovals,
 } as const
 const otherLandWithTreeCover = {
+  cycleName: CycleNames.latest,
   sectionName: 'otherLandWithTreeCover',
   tableName: TableNames.otherLandWithTreeCover,
 } as const
