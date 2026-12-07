@@ -75,7 +75,5 @@ $footer-height: 108px;
 
   .header.corner-cell {
     @include sticky-header($z-index-results-grid-sticky-corner-header-cell);
-    top: 0;
-    left: 0;
   }
 }

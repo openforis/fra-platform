@@ -1,5 +1,6 @@
 import './ResultGrid.scss'
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
 import { CountryIso } from 'meta/area/countryIso'
@@ -22,6 +23,12 @@ import { useRenderLabel } from './hooks/useRenderLabel'
 import { useTrackFirstColRowWidth } from './hooks/useTrackFirstColRowWidth'
 import Instructions from './Instructions/Instructions'
 
+const yTitleKeys: Record<AxisType, string> = {
+  [AxisType.countries]: 'common.countriesAreas',
+  [AxisType.dimensions]: 'common.column',
+  [AxisType.measures]: 'common.variable',
+}
+
 const _getCombinationStringValue = <T extends string = string>(value: string | CountryEntry): T => {
   if (typeof value === 'string') return value as T
   if (!Objects.isEmpty(value?.countryIso)) return value.countryIso as T
@@ -30,6 +37,7 @@ const _getCombinationStringValue = <T extends string = string>(value: string | C
 
 export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps) => {
   const { gridRef } = props
+  const { t } = useTranslation()
   const date = new Date()
 
   const { tableName } = useExplorerSectionMetadata() ?? {}
@@ -53,6 +61,7 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
   const optionLabels = useOptionLabels()
 
   const xAxisVariableCount = xAxisSelection.length
+  const hasSecondaryXVariable = xAxisVariableCount === 2
   const yAxisVariableCount = yAxisSelection.length
   const hasSecondaryYVariable = yAxisVariableCount === 2
 
@@ -62,15 +71,29 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
 
   if (hideGrid) return <Instructions />
 
+  // Y axis titles, e.g. Countries / Areas
+  const yTitles = yAxisSelection.map((axisType, idx) => (
+    <DataCell
+      key={`${axisType}-y-title`}
+      className={classNames('corner-cell', {
+        'primary-x-header': !hasSecondaryXVariable,
+        'secondary-x-header': hasSecondaryXVariable,
+        'secondary-y-header': idx === 1,
+      })}
+      dataTestId={DataTestId.explorerYTitleHeader}
+      firstCol={idx === 0}
+      header
+    >
+      {t(yTitleKeys[axisType])}
+    </DataCell>
+  ))
+
   return (
     <DataGrid ref={gridRef} className="explorer-result-grid" gridTemplateColumns={gridTemplateColumns}>
-      <DataCell
-        className="corner-cell"
-        firstCol
-        gridColumn={`span ${yAxisVariableCount}`}
-        gridRow={`span ${xAxisVariableCount}`}
-        header
-      />
+      {hasSecondaryXVariable && (
+        <DataCell className="corner-cell primary-x-header" firstCol gridColumn={`span ${yAxisVariableCount}`} header />
+      )}
+      {!hasSecondaryXVariable && yTitles}
 
       {countryAxis === Axis.y &&
         countryOptionFields.map((field) => (
@@ -99,7 +122,7 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
           )
         })}
       {/*  Render only the primary X axis variable headers if multiple selected */}
-      {xAxisVariableCount === 2 &&
+      {hasSecondaryXVariable &&
         uniquePrimaryX.map((value, idx) => {
           const axisType = xAxisSelection[0]
           return (
@@ -114,6 +137,8 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
             </DataCell>
           )
         })}
+
+      {hasSecondaryXVariable && yTitles}
 
       {xCombinations.map((combination, idx) => {
         const isPrimaryVariable = xAxisVariableCount === 1
