@@ -1,42 +1,14 @@
-import { type CountryIso } from 'meta/area/countryIso'
-import { type Cycle } from 'meta/assessment/cycle'
-import { CycleNames } from 'meta/assessment/cycle/names'
 import { SectionNames } from 'meta/assessment/section'
-import { TableNames } from 'meta/assessment/table'
-import { Years } from 'meta/assessment/years'
 
-import { buildSeedValues, type TableLocation, type TableSeedValue } from 'test/e2e/api/table'
+import { nwfpValues, otherLandWithTreeCoverValues, x04Nwfp, x04OtherLandWithTreeCover } from 'test/e2e/data/explorer'
 import { expect, test } from 'test/e2e/fixtures/table'
 import { ExplorerUtils } from 'test/e2e/utils/explorer'
 
-const countryIso: CountryIso = 'X03'
-const countryName = 'Atlantis 03'
-
-const nwfpLocation: TableLocation = {
-  countryIso,
-  sectionName: SectionNames.nonWoodForestProductsRemovals,
-  tableName: TableNames.nonWoodForestProductsRemovals,
-}
-
-const nwfpValues: Array<TableSeedValue> = [
-  { colName: 'key_species', value: 'Chanterelle', variableName: 'product_1' },
-  { colName: 'product_name', value: 'Mushrooms', variableName: 'product_1' },
-  { colName: 'quantity', value: '250', variableName: 'product_1' },
-]
-
-const extentOfForestLocation: TableLocation = {
-  countryIso,
-  sectionName: SectionNames.extentOfForest,
-  tableName: TableNames.extentOfForest,
-}
-
-const extentOfForestValues = buildSeedValues(Years.fraYears({ name: CycleNames._2025 } as Cycle), {
-  forestArea: '500',
-})
+const countryName = 'Atlantis 04'
 
 test.describe('Explorer: default axis selection', () => {
   test.describe('NWFP (long format default)', () => {
-    test.use({ tableSeeds: [{ ...nwfpLocation, values: nwfpValues }] })
+    test.use({ tableSeeds: [{ ...x04Nwfp, values: nwfpValues }] })
 
     test.beforeEach(async ({ page }) => {
       await page.goto(ExplorerUtils.path(SectionNames.nonWoodForestProductsRemovals))
@@ -69,11 +41,11 @@ test.describe('Explorer: default axis selection', () => {
     })
   })
 
-  test.describe('Extent of forest', () => {
-    test.use({ tableSeeds: [{ ...extentOfForestLocation, values: extentOfForestValues }] })
+  test.describe('Other land with tree cover', () => {
+    test.use({ tableSeeds: [{ ...x04OtherLandWithTreeCover, values: otherLandWithTreeCoverValues }] })
 
     test('keeps the default: y = country; x = variable, column', async ({ page }) => {
-      await page.goto(ExplorerUtils.path(SectionNames.extentOfForest))
+      await page.goto(ExplorerUtils.path(x04OtherLandWithTreeCover.sectionName))
       await ExplorerUtils.selectFilters(page, countryName)
 
       const grid = ExplorerUtils.grid(page)
