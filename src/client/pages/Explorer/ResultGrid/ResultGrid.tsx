@@ -51,7 +51,6 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
     countryOptionFields,
     data,
     gridTemplateColumns,
-    uniquePrimaryX,
     xAxisSelection,
     xCombinations,
     yAxisSelection,
@@ -90,9 +89,8 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
 
   return (
     <DataGrid ref={gridRef} className="explorer-result-grid" gridTemplateColumns={gridTemplateColumns}>
-      {hasSecondaryXVariable && (
-        <DataCell className="corner-cell primary-x-header" firstCol gridColumn={`span ${yAxisVariableCount}`} header />
-      )}
+      {/* Empty corner cell above the Y titles when there are two X header rows */}
+      {hasSecondaryXVariable && <DataCell className="corner-cell primary-x-header" firstCol header />}
       {!hasSecondaryXVariable && yTitles}
 
       {countryAxis === Axis.y &&
@@ -106,39 +104,47 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
             {field.label}
           </DataCell>
         ))}
-      {/* Cells export always on the X axis - Headers */}
+      {/* Cells export always on the X axis - empty top header row, the title is in the row above the data */}
       {!Objects.isEmpty(cellsExportAlways) &&
         cellsExportAlwaysAxis === Axis.x &&
-        cellsExportAlways.map(({ dimensionName, measureName }) => {
-          return (
-            <DataCell
-              key={`${measureName}-${dimensionName}-x-cell-export-always-header`}
-              className="export-always-x-header"
-              gridRow="span 2"
-              header
-            >
-              <MeasureTitle measureName={measureName} />
-            </DataCell>
-          )
-        })}
-      {/*  Render only the primary X axis variable headers if multiple selected */}
+        cellsExportAlways.map(({ dimensionName, measureName }) => (
+          <DataCell
+            key={`${measureName}-${dimensionName}-x-cell-export-always-corner`}
+            className="export-always-x-header"
+            header
+          />
+        ))}
+
+      {/* Primary X headers, repeated on every column, e.g. Forest area | Forest area */}
       {hasSecondaryXVariable &&
-        uniquePrimaryX.map((value, idx) => {
+        xCombinations.map((combination, idx) => {
           const axisType = xAxisSelection[0]
           return (
             <DataCell
-              key={`${axisType}-${_getCombinationStringValue(value)}-primary-x-variable-header`}
+              key={`${combination.map(_getCombinationStringValue).join('-')}-primary-x-variable-header`}
               className={classNames('primary-x-header', { 'country-header': axisType === AxisType.countries })}
-              gridColumn={`span ${axisValues[xAxisSelection[1]].length}`}
               header
-              lastCol={idx === uniquePrimaryX.length - 1}
+              lastCol={idx === xCombinations.length - 1}
             >
-              {renderLabel({ axisType, value })}
+              {renderLabel({ axisType, value: combination[0] })}
             </DataCell>
           )
         })}
 
       {hasSecondaryXVariable && yTitles}
+
+      {/* Cells export always on the X axis - Headers */}
+      {!Objects.isEmpty(cellsExportAlways) &&
+        cellsExportAlwaysAxis === Axis.x &&
+        cellsExportAlways.map(({ dimensionName, measureName }) => (
+          <DataCell
+            key={`${measureName}-${dimensionName}-x-cell-export-always-header`}
+            className="secondary-x-header"
+            header
+          >
+            <MeasureTitle measureName={measureName} />
+          </DataCell>
+        ))}
 
       {xCombinations.map((combination, idx) => {
         const isPrimaryVariable = xAxisVariableCount === 1
@@ -191,9 +197,10 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
           const countries = axisValues[AxisType.countries]
           return (
             <React.Fragment key={`${measureName}-${dimensionName}-cell-export-always`}>
-              <DataCell firstCol gridColumn="span 2" header>
+              <DataCell firstCol header>
                 <MeasureTitle measureName={measureName} />
               </DataCell>
+              <DataCell className="secondary-y-header" header />
 
               {countries.map(({ countryIso }, colIdx) => {
                 return (
