@@ -2,13 +2,10 @@ import { createSelector } from '@reduxjs/toolkit'
 
 import { AssessmentName } from 'meta/assessment/assessment'
 import { CycleName } from 'meta/assessment/cycle'
+import { Explorers } from 'meta/explorer/explorers'
 
 import { ExplorerSelectionSlice } from 'client/store/explorer/selection/slice'
-import {
-  defaultAxisSelection,
-  defaultAxisSelectionBySection,
-  defaultExplorerCountryOptions,
-} from 'client/store/explorer/selection/state'
+import { defaultExplorerCountryOptions } from 'client/store/explorer/selection/state'
 import { ExplorerSliceName } from 'client/store/explorer/slice/name'
 import { RootState } from 'client/store/types'
 
@@ -30,7 +27,7 @@ const getCountries = createSelector([_getSelection], (selection) => {
 const getAxisSelection = createSelector(
   [_getSelection, (_state, _assessmentName, __cycleName, sectionName) => sectionName],
   (selection, sectionName) => {
-    return selection?.axis?.[sectionName] ?? defaultAxisSelectionBySection[sectionName] ?? defaultAxisSelection
+    return selection?.axis?.[sectionName] ?? Explorers.getDefaultAxisSelection(sectionName)
   }
 )
 
