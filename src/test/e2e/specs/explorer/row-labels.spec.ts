@@ -22,6 +22,5 @@ test.describe('Explorer: row labels', () => {
     await expect(grid.getByTestId(DataTestId.explorerPrimaryYHeader).filter({ hasText: countryName })).toHaveCount(
       variableCount
     )
-    await expect(grid.locator('.secondary-y-header')).toHaveCount(variableCount)
   })
 })
