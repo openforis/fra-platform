@@ -56,8 +56,8 @@ const _orderBy: Record<string, string> = {
   region: 'region_code',
 }
 
-// For latest we only use X01 to avoid exporting unpublished data
-const _latestCountryWhere = `country_iso = 'X01'`
+// For latest we only use the Atlantis test countries (X01...X20) to avoid exporting unpublished data
+const _latestCountryWhere = `country_iso like 'X%'`
 const _countryTables = ['country', 'country_region', 'original_data_point']
 
 const ASSESSMENT_CYCLE_TABLES = EXPORT_ASSESSMENTS.flatMap((assessmentName) =>
