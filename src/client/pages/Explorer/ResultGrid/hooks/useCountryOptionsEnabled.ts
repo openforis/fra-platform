@@ -10,15 +10,15 @@ type Props = {
 
 type Returned = boolean
 
+// TODO: This hook will be removed next PR
 export const useCountryOptionsEnabled = (props: Props): Returned => {
   const { axisSelection } = props
 
   return useMemo<Returned>(() => {
-    const { x: xAxisSelection, y: yAxisSelection } = axisSelection ?? {}
+    const { x: xAxisSelection } = axisSelection ?? {}
     const countryAxis = getCountryAxis(axisSelection)
 
     if (countryAxis === Axis.x) return xAxisSelection.length === 1
-    if (countryAxis === Axis.y) return yAxisSelection.length === 1
-    return false
+    return countryAxis === Axis.y
   }, [axisSelection])
 }

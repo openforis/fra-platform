@@ -26,11 +26,8 @@ $footer-height: 108px;
   overflow-x: auto;
   width: 100%;
 
-  .country-field-x-header {
-    @include sticky-header();
-    justify-content: space-around;
+  .country-option-title {
     min-width: 100px;
-    top: 0;
   }
 
   .country-header {

@@ -59,7 +59,6 @@ export const useDeferredGridData = (): Returned => {
 
   const rawGridTemplateColumns = useGridTemplateColumns({
     axisValues,
-    countryAxis,
     countryOptionFieldsCount: countryOptionFields.length,
     extraCols,
   })
