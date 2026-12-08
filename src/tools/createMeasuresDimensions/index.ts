@@ -13,6 +13,7 @@ import { Measures } from 'meta/measurement/measures'
 import { SystemOfMeasurementName, systemsOfMeasurement } from 'meta/measurement/systemOfMeasurement'
 import { UUID } from 'meta/uuid/uuid'
 import { Objects } from 'utils/objects'
+import { Promises } from 'utils/promises'
 import { ToolsUtils } from 'tools/utils/toolsUtils'
 
 import { CacheController } from 'server/cache/controller'
@@ -134,33 +135,32 @@ const createAllMeasuresDimensions = async (): Promise<void> => {
 
   const systemEntries = Object.entries(systemsOfMeasurement)
 
-  await Promise.all([
-    ...systemEntries.map(([systemOfMeasurementName, config]) => {
-      const { tableNames } = config
-      return _createMeasuresAndDimensionsForTables({
-        assessment,
-        systemOfMeasurementName: systemOfMeasurementName as SystemOfMeasurementName,
-        tableNames,
-      })
-    }),
-    _createMeasuresAndDimensionsForTables({
+  const tableGroups: Array<Props> = [
+    ...systemEntries.map<Props>(([systemOfMeasurementName, config]) => ({
+      assessment,
+      systemOfMeasurementName: systemOfMeasurementName as SystemOfMeasurementName,
+      tableNames: config.tableNames,
+    })),
+    {
       assessment,
       systemOfMeasurementName: null,
       tableNames: ['growingStockComposition2025'],
-    }),
-    _createMeasuresAndDimensionsForTables({
+    },
+    {
       assessment,
       systemOfMeasurementName: null,
       tableNames: ['forestPolicy'],
-    }),
+    },
     // The NWFP total is not an Explorer variable
-    _createMeasuresAndDimensionsForTables({
+    {
       assessment,
       excludedVariableNames: ['totalValue'],
       systemOfMeasurementName: null,
       tableNames: ['nonWoodForestProductsRemovals'],
-    }),
-  ])
+    },
+  ]
+
+  await Promises.each(tableGroups, _createMeasuresAndDimensionsForTables)
 
   await CacheController.generateExplorerMetadata({ assessment, cycle: cycle2025 }, client)
   await CacheController.generateExplorerMetadata({ assessment, cycle: cycleLatest }, client)
