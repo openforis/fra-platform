@@ -1,11 +1,10 @@
 import { useCallback, useMemo } from 'react'
 
+import { AxisType } from 'meta/explorer/selection'
 import { Objects } from 'utils/objects'
 
-import { AxisType } from 'meta/explorer/selection'
-
 import { useExplorerAxisSelection } from 'client/store/explorer/selection/hooks/axisSelection'
-import { AxisValues, Combination, UniquePrimaryAxis } from 'client/pages/Explorer/ResultGrid/types'
+import { AxisValues, Combination } from 'client/pages/Explorer/ResultGrid/types'
 
 type BuildCombinations = (axisSelection: Array<AxisType>) => Array<Combination>
 
@@ -14,7 +13,6 @@ type Props = {
 }
 
 type Returned = {
-  uniquePrimaryX: UniquePrimaryAxis
   xCombinations: Array<Combination>
   yCombinations: Array<Combination>
 }
@@ -50,19 +48,5 @@ export const useCombinations = (props: Props): Returned => {
     [buildCombinations, yAxisSelection]
   )
 
-  /**
-   * Get the unique primary axis values from the combinations.
-   *
-   * If the X combinations are:
-   * [['forestArea', '2000'], ['forestArea', '2010'], …, ['otherWoodedLand', '2000'], …]
-   * Then the unique primary axis values are:
-   * ['forestArea', 'otherWoodedLand']
-   */
-  const uniquePrimaryX = useMemo<UniquePrimaryAxis>(
-    () =>
-      xAxisSelection.length === 2 ? (Array.from(new Set(xCombinations.map(([a]) => a))) as UniquePrimaryAxis) : [],
-    [xAxisSelection, xCombinations]
-  )
-
-  return { uniquePrimaryX, xCombinations, yCombinations }
+  return { xCombinations, yCombinations }
 }
