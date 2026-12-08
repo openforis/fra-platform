@@ -3,6 +3,7 @@ import React from 'react'
 import classNames from 'classnames'
 
 import { CountryIso } from 'meta/area/countryIso'
+import { DataTestId } from 'meta/dataTestId/id'
 import { Axis, AxisType } from 'meta/explorer/selection'
 import { Objects } from 'utils/objects'
 
@@ -53,6 +54,7 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
 
   const xAxisVariableCount = xAxisSelection.length
   const yAxisVariableCount = yAxisSelection.length
+  const hasSecondaryYVariable = yAxisVariableCount === 2
 
   const hideGrid = useHideGrid()
 
@@ -187,10 +189,7 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
         })}
 
       {yCombinations.map((rowCombination, rowIdx) => {
-        const numSecondaryYRows = yAxisVariableCount === 2 ? axisValues[yAxisSelection[1]].length : 1
-        const isPrimaryVariableStart = yAxisVariableCount === 2 && rowIdx % numSecondaryYRows === 0
         const lastRow = rowIdx === yCombinations.length - 1
-        const isPrimaryHeaderLastRow = isPrimaryVariableStart && yCombinations.length - numSecondaryYRows === rowIdx
         const primaryVariable = rowCombination[0]
         const secondaryVariable = rowCombination[1]
 
@@ -201,37 +200,35 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
 
         return (
           <React.Fragment key={`${rowCombination.map(_getCombinationStringValue).join('-')}-fragment`}>
-            {isPrimaryVariableStart && (
-              <DataCell
-                key={`${yAxisSelection[0]}-${_getCombinationStringValue(primaryVariable)}-header`}
-                className={classNames({ 'country-header': yAxisSelection[0] === AxisType.countries })}
-                firstCol
-                gridRow={`span ${numSecondaryYRows}`}
-                header
-                lastRow={isPrimaryHeaderLastRow}
-              >
-                {renderLabel({
-                  axisType: yAxisSelection[0],
-                  value: primaryVariable,
-                })}
-              </DataCell>
-            )}
-
             <DataCell
-              key={`${rowCombination.map(_getCombinationStringValue).join('-')}-y-header`}
-              className={classNames({
-                'country-header': yAxisSelection[yAxisVariableCount - 1] === AxisType.countries,
-                'secondary-y-header': yAxisVariableCount === 2,
-              })}
-              firstCol={yAxisVariableCount === 1}
+              key={`${rowCombination.map(_getCombinationStringValue).join('-')}-primary-y-header`}
+              className={classNames({ 'country-header': yAxisSelection[0] === AxisType.countries })}
+              dataTestId={DataTestId.explorerPrimaryYHeader}
+              firstCol
               header
               lastRow={lastRow}
             >
               {renderLabel({
-                axisType: yAxisSelection[yAxisVariableCount - 1],
-                value: yAxisVariableCount === 2 ? secondaryVariable : primaryVariable,
+                axisType: yAxisSelection[0],
+                value: primaryVariable,
               })}
             </DataCell>
+
+            {hasSecondaryYVariable && (
+              <DataCell
+                key={`${rowCombination.map(_getCombinationStringValue).join('-')}-secondary-y-header`}
+                className={classNames('secondary-y-header', {
+                  'country-header': yAxisSelection[1] === AxisType.countries,
+                })}
+                header
+                lastRow={lastRow}
+              >
+                {renderLabel({
+                  axisType: yAxisSelection[1],
+                  value: secondaryVariable,
+                })}
+              </DataCell>
+            )}
 
             {countryAxis === Axis.y &&
               countryOptionFields.map((field) => {
