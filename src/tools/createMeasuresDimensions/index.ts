@@ -8,8 +8,10 @@ import { ColName } from 'meta/assessment/col'
 import { TableName } from 'meta/assessment/table'
 import { VariableName } from 'meta/assessment/variable'
 import { Dimensions } from 'meta/measurement/dimensions'
+import { MeasureName } from 'meta/measurement/measure'
 import { Measures } from 'meta/measurement/measures'
 import { SystemOfMeasurementName, systemsOfMeasurement } from 'meta/measurement/systemOfMeasurement'
+import { UUID } from 'meta/uuid/uuid'
 import { Objects } from 'utils/objects'
 import { ToolsUtils } from 'tools/utils/toolsUtils'
 
@@ -23,12 +25,13 @@ const client: BaseProtocol = DB
 
 type Props = {
   assessment: Assessment
+  excludedVariableNames?: Array<VariableName>
   systemOfMeasurementName: SystemOfMeasurementName | null // null -> no system of measurement
   tableNames: Array<TableName>
 }
 
 const _createMeasuresAndDimensionsForTables = async (props: Props): Promise<void> => {
-  const { assessment, systemOfMeasurementName, tableNames } = props
+  const { assessment, excludedVariableNames = [], systemOfMeasurementName, tableNames } = props
 
   if (Objects.isEmpty(tableNames)) return
 
@@ -54,10 +57,15 @@ const _createMeasuresAndDimensionsForTables = async (props: Props): Promise<void
     (res) => Objects.camelize(res)
   )
 
-  const measures = variableNames.map(({ tableName, variableName }) => {
-    const name = Measures.variableNameToMeasureName(tableName, variableName)
-    return { name, system_uuid: systemOfMeasurementUuid }
-  })
+  const measures = variableNames.reduce<Array<{ name: MeasureName | VariableName; system_uuid: UUID | null }>>(
+    (acc, { tableName, variableName }) => {
+      if (excludedVariableNames.includes(variableName)) return acc
+      const name = Measures.variableNameToMeasureName(tableName, variableName)
+      acc.push({ name, system_uuid: systemOfMeasurementUuid })
+      return acc
+    },
+    []
+  )
 
   const pgp = pgPromise()
   const measureColumns = [
@@ -144,6 +152,13 @@ const createAllMeasuresDimensions = async (): Promise<void> => {
       assessment,
       systemOfMeasurementName: null,
       tableNames: ['forestPolicy'],
+    }),
+    // The NWFP total is not an Explorer variable
+    _createMeasuresAndDimensionsForTables({
+      assessment,
+      excludedVariableNames: ['totalValue'],
+      systemOfMeasurementName: null,
+      tableNames: ['nonWoodForestProductsRemovals'],
     }),
   ])
 
