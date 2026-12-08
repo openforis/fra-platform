@@ -5,7 +5,6 @@ import { CycleName } from 'meta/assessment/cycle'
 import { Explorers } from 'meta/explorer/explorers'
 
 import { ExplorerSelectionSlice } from 'client/store/explorer/selection/slice'
-import { defaultExplorerCountryOptions } from 'client/store/explorer/selection/state'
 import { ExplorerSliceName } from 'client/store/explorer/slice/name'
 import { RootState } from 'client/store/types'
 
@@ -53,7 +52,7 @@ const getUnits = createSelector(
 )
 
 const getCountryOptions = createSelector([_getSelection], (selection) => {
-  return selection?.countryOptions ?? defaultExplorerCountryOptions
+  return selection?.countryOptions ?? Explorers.getDefaultCountryOptions()
 })
 
 export const ExplorerSelectionSelectors = {

@@ -14,9 +14,5 @@ const _defaultAxisSelectionBySection: Partial<Record<SectionName, AxisSelection>
   },
 }
 
-const getDefaultAxisSelection = (sectionName: SectionName): AxisSelection =>
+export const getDefaultAxisSelection = (sectionName: SectionName): AxisSelection =>
   _defaultAxisSelectionBySection[sectionName] ?? _defaultAxisSelection
-
-export const Explorers = {
-  getDefaultAxisSelection,
-}
