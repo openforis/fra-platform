@@ -227,7 +227,7 @@
   "nonWoodForestProductsRemovals": {
     "allOtherAnimalProducts2025": "$t(nonWoodForestProductsRemovals.allOtherAnimalProducts)",
     "allOtherPlantProducts2025": "$t(nonWoodForestProductsRemovals.allOtherPlantProducts)",
-    "currencyColumn2025": "Currency",
+    "currencyColumn2025": "Local currency",
     "nameOfProduct2025": "$t(nonWoodForestProductsRemovals.nameOfProduct)",
     "nonWoodForestProductsRemovals2025": "Non wood forest products removals and value 2020",
     "rank": "#{{idx}} rank"
