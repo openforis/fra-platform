@@ -20,8 +20,9 @@ const CountryOptionCells: React.FC<Props> = (props) => {
       {countryOptionFields.map((field) => (
         <DataCell
           key={field.key}
-          className="country-option observation"
+          className="country-option"
           dataTestId={DataTestId.explorerCountryOption}
+          header
           lastRow={lastRow}
         >
           {field.getValue(countryEntry)}
