@@ -52,7 +52,7 @@ const Options: React.FC = () => {
     <div className="options-container">
       <Button disabled={hideGrid} iconName={IconName.equalizer} onClick={openPanel} />
       <SlidingPanel closePanel={closePanel} opened={opened} size={panelSize}>
-        <CountryOptions options={countryOptions} toggleOption={toggleOption} uiAxisSelection={axisSelection} />
+        <CountryOptions options={countryOptions} toggleOption={toggleOption} />
 
         <Hr className="options-hr country-options-hr" />
 
