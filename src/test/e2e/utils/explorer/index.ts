@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, type Locator, type Page } from '@playwright/test'
 
 import { Global } from 'meta/area/global'
@@ -56,8 +57,16 @@ const axisButton = (page: Page, props: { axis: 'X' | 'Y'; label: string }): Loca
     .getByRole('button', { name: axis, exact: true })
 }
 
+const downloadCsv = async (page: Page): Promise<string> => {
+  const downloadPromise = page.waitForEvent('download')
+  await page.locator('.btn-csv-download').click()
+  const download = await downloadPromise
+  return readFile(await download.path(), 'utf8')
+}
+
 export const ExplorerUtils = {
   axisButton,
+  downloadCsv,
   grid,
   openOptions,
   path,
