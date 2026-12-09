@@ -10,12 +10,16 @@ const countryName = 'Atlantis 09'
 
 const _removeWhitespace = (text: string): string => text.replace(/\s/g, '')
 
+// Displaying the values in the grid can be slow
+// Retry (with toPass) until the values are shown
 const _expectCsvMatchesGrid = async (page: Page): Promise<void> => {
-  const gridTexts = await ExplorerUtils.grid(page).locator(':scope > *').allInnerTexts()
-  // Keep just the text
-  const csvTexts = Array.from((await ExplorerUtils.downloadCsv(page)).matchAll(/"([^"]*)"/g), ([, text]) => text)
-  // The CSV fills the last (copyright) row with empty cells
-  expect(csvTexts.slice(0, gridTexts.length).map(_removeWhitespace)).toEqual(gridTexts.map(_removeWhitespace))
+  await expect(async () => {
+    const gridTexts = await ExplorerUtils.grid(page).locator(':scope > *').allInnerTexts()
+    // Keep just the text
+    const csvTexts = Array.from((await ExplorerUtils.downloadCsv(page)).matchAll(/"([^"]*)"/g), ([, text]) => text)
+    // The CSV fills the last (copyright) row with empty cells
+    expect(csvTexts.slice(0, gridTexts.length).map(_removeWhitespace)).toEqual(gridTexts.map(_removeWhitespace))
+  }).toPass()
 }
 
 // Expect visualisation to match csv 1:1
