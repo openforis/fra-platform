@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
+import { Explorers } from 'meta/explorer/explorers'
 import { Axis, AxisSelection, AxisType } from 'meta/explorer/selection'
 
 import { ExplorerSelectionActions } from 'client/store/explorer/selection/actions'
@@ -30,12 +31,10 @@ const _toggleAxis = (props: Props): AxisSelection => {
   const cleanedOther = currentSelection[otherAxis].filter((v) => v !== axisType)
   const newOtherAxis = [...cleanedOther, ...toSwitch] // Append the overflowed type
 
-  const newSelection = {
+  return Explorers.sortAxisSelection({
     [axis]: newAxis,
     [otherAxis]: newOtherAxis,
-  } as AxisSelection
-
-  return newSelection
+  } as AxisSelection)
 }
 
 type Returned = {
