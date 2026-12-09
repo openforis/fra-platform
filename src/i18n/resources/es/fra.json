@@ -227,7 +227,7 @@
   "nonWoodForestProductsRemovals": {
     "allOtherAnimalProducts2025": "$t(nonWoodForestProductsRemovals.allOtherAnimalProducts)",
     "allOtherPlantProducts2025": "$t(nonWoodForestProductsRemovals.allOtherPlantProducts)",
-    "currencyColumn2025": "Moneda",
+    "currencyColumn2025": "Moneda local",
     "nameOfProduct2025": "$t(nonWoodForestProductsRemovals.nameOfProduct)",
     "nonWoodForestProductsRemovals2025": "Extracción y valor de productos forestales no madereros en 2020",
     "rank": "#{{idx}} Clasificado"
