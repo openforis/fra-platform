@@ -1,5 +1,6 @@
 export enum DataTestId {
   countryHomeTabs = 'country-home-tabs',
+  explorerCountryOption = 'explorer-country-option',
   explorerPrimaryYHeader = 'explorer-primary-y-header',
   explorerYTitleHeader = 'explorer-y-title-header',
   ndpDataSourcesV1AdditionalComments = 'ndp-data-sources-v1-additional-comments',

@@ -34,10 +34,10 @@ test.describe('Explorer: default axis selection', () => {
       await ExplorerUtils.axisButton(page, { axis: 'X', label: 'FRA Variable' }).click()
       await page.getByRole('button', { name: 'Apply' }).click()
 
-      // x = column, variable
+      // x = variable, column (static axis order)
       const grid = ExplorerUtils.grid(page)
-      await expect(grid.locator('.primary-x-header', { hasText: 'Key species' })).toBeVisible()
-      await expect(grid.locator('.secondary-x-header', { hasText: '#1 rank' }).first()).toBeVisible()
+      await expect(grid.locator('.primary-x-header', { hasText: '#1 rank' }).first()).toBeVisible()
+      await expect(grid.locator('.secondary-x-header', { hasText: 'Key species' }).first()).toBeVisible()
       await expect(grid.locator('.secondary-y-header')).toHaveCount(0)
     })
   })
