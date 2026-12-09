@@ -12,6 +12,7 @@ import { useExplorerSectionMetadata } from 'client/store/explorer/metadata/hooks
 import { DataCell, DataGrid } from 'client/components/DataGrid'
 import { useHideGrid } from 'client/pages/Explorer/hooks/useHideGrid'
 import CountryOptionCells from 'client/pages/Explorer/ResultGrid/CountryOptionCells'
+import CountryOptionRows from 'client/pages/Explorer/ResultGrid/CountryOptionRows'
 import MeasureTitle from 'client/pages/Explorer/ResultGrid/MeasureTitle/MeasureTitle'
 import Observation from 'client/pages/Explorer/ResultGrid/Observation/Observation'
 import { CountryEntry } from 'client/pages/Explorer/ResultGrid/types'
@@ -107,6 +108,15 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
           )
         })}
 
+      {/* Country options with countries on X, two header rows: right after the country row */}
+      {countryAxis === Axis.x && hasSecondaryXVariable && (
+        <CountryOptionRows
+          countryOptionFields={countryOptionFields}
+          hasSecondaryYVariable={hasSecondaryYVariable}
+          xCombinations={xCombinations}
+        />
+      )}
+
       {hasSecondaryXVariable && (
         <YTitles
           countryOptionFields={countryOptionFields}
@@ -151,26 +161,14 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
         )
       })}
 
-      {countryAxis === Axis.x &&
-        countryOptionFields.map((field) => (
-          <React.Fragment key={`${field.key}-country-option-row`}>
-            <DataCell firstCol gridColumn="span 2" header>
-              {field.label}
-            </DataCell>
-            {xCombinations.map((colCombination, colIdx) => {
-              const countryEntry = colCombination[0] as CountryEntry
-              return (
-                <DataCell
-                  key={`${countryEntry.countryIso}-${field.key}-country-option`}
-                  className="country-option observation"
-                  lastCol={colIdx === xCombinations.length - 1}
-                >
-                  {field.getValue(countryEntry)}
-                </DataCell>
-              )
-            })}
-          </React.Fragment>
-        ))}
+      {/* Country options with countries on X, one header row: right after it */}
+      {countryAxis === Axis.x && !hasSecondaryXVariable && (
+        <CountryOptionRows
+          countryOptionFields={countryOptionFields}
+          hasSecondaryYVariable={hasSecondaryYVariable}
+          xCombinations={xCombinations}
+        />
+      )}
 
       {/* Cells export always on the Y axis */}
       {!Objects.isEmpty(cellsExportAlways) &&
