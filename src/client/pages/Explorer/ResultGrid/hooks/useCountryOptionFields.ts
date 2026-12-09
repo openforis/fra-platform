@@ -1,23 +1,16 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useExplorerAxisSelection } from 'client/store/explorer/selection/hooks/axisSelection'
 import { useExplorerCountryOptions } from 'client/store/explorer/selection/hooks/options'
 import { CountryOptionField } from 'client/pages/Explorer/ResultGrid/types'
-
-import { useCountryOptionsEnabled } from './useCountryOptionsEnabled'
 
 type Returned = Array<CountryOptionField>
 
 export const useCountryOptionFields = (): Returned => {
   const { t } = useTranslation()
   const options = useExplorerCountryOptions()
-  const axisSelection = useExplorerAxisSelection()
-  const enabled = useCountryOptionsEnabled({ axisSelection })
 
   return useMemo<Returned>(() => {
-    if (!enabled) return []
-
     const fields: Returned = []
 
     if (options.showIso3) {
@@ -50,5 +43,5 @@ export const useCountryOptionFields = (): Returned => {
     }
 
     return fields
-  }, [enabled, options, t])
+  }, [options, t])
 }
