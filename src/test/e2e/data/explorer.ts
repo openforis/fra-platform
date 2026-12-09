@@ -34,3 +34,6 @@ export const x06OtherLandWithTreeCover: TableLocation = { countryIso: 'X06', ...
 export const x07Nwfp: TableLocation = { countryIso: 'X07', ...nwfp }
 
 export const x08OtherLandWithTreeCover: TableLocation = { countryIso: 'X08', ...otherLandWithTreeCover }
+
+export const x09Nwfp: TableLocation = { countryIso: 'X09', ...nwfp }
+export const x09OtherLandWithTreeCover: TableLocation = { countryIso: 'X09', ...otherLandWithTreeCover }
