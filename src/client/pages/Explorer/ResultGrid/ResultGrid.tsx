@@ -1,6 +1,5 @@
 import './ResultGrid.scss'
 import React from 'react'
-import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
 import { CountryIso } from 'meta/area/countryIso'
@@ -12,9 +11,11 @@ import { useGetExplorerSectionData } from 'client/store/explorer/data/hooks/data
 import { useExplorerSectionMetadata } from 'client/store/explorer/metadata/hooks/metadata'
 import { DataCell, DataGrid } from 'client/components/DataGrid'
 import { useHideGrid } from 'client/pages/Explorer/hooks/useHideGrid'
+import CountryOptionCells from 'client/pages/Explorer/ResultGrid/CountryOptionCells'
 import MeasureTitle from 'client/pages/Explorer/ResultGrid/MeasureTitle/MeasureTitle'
 import Observation from 'client/pages/Explorer/ResultGrid/Observation/Observation'
 import { CountryEntry } from 'client/pages/Explorer/ResultGrid/types'
+import YTitles from 'client/pages/Explorer/ResultGrid/YTitles'
 import { ExplorerGridProps } from 'client/pages/Explorer/types'
 
 import { useDeferredGridData } from './hooks/useDeferredGridData'
@@ -22,12 +23,6 @@ import { useOptionLabels } from './hooks/useOptionLabels'
 import { useRenderLabel } from './hooks/useRenderLabel'
 import { useTrackFirstColRowWidth } from './hooks/useTrackFirstColRowWidth'
 import Instructions from './Instructions/Instructions'
-
-const yTitleKeys: Record<AxisType, string> = {
-  [AxisType.countries]: 'common.countriesAreas',
-  [AxisType.dimensions]: 'common.column',
-  [AxisType.measures]: 'common.variable',
-}
 
 const _getCombinationStringValue = <T extends string = string>(value: string | CountryEntry): T => {
   if (typeof value === 'string') return value as T
@@ -37,7 +32,6 @@ const _getCombinationStringValue = <T extends string = string>(value: string | C
 
 export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps) => {
   const { gridRef } = props
-  const { t } = useTranslation()
   const date = new Date()
 
   const { tableName } = useExplorerSectionMetadata() ?? {}
@@ -63,6 +57,7 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
   const hasSecondaryXVariable = xAxisVariableCount === 2
   const yAxisVariableCount = yAxisSelection.length
   const hasSecondaryYVariable = yAxisVariableCount === 2
+  const yCountryOptionCount = countryAxis === Axis.y ? countryOptionFields.length : 0
 
   const hideGrid = useHideGrid()
 
@@ -70,40 +65,21 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
 
   if (hideGrid) return <Instructions />
 
-  // Y axis titles, e.g. Countries / Areas
-  const yTitles = yAxisSelection.map((axisType, idx) => (
-    <DataCell
-      key={`${axisType}-y-title`}
-      className={classNames('corner-cell', {
-        'primary-x-header': !hasSecondaryXVariable,
-        'secondary-x-header': hasSecondaryXVariable,
-        'secondary-y-header': idx === 1,
-      })}
-      dataTestId={DataTestId.explorerYTitleHeader}
-      firstCol={idx === 0}
-      header
-    >
-      {t(yTitleKeys[axisType])}
-    </DataCell>
-  ))
-
   return (
     <DataGrid ref={gridRef} className="explorer-result-grid" gridTemplateColumns={gridTemplateColumns}>
-      {/* Empty corner cell above the Y titles when there are two X header rows */}
-      {hasSecondaryXVariable && <DataCell className="corner-cell primary-x-header" firstCol header />}
-      {!hasSecondaryXVariable && yTitles}
-
-      {countryAxis === Axis.y &&
-        countryOptionFields.map((field) => (
-          <DataCell
-            key={`${field.key}-country-option-header`}
-            className="country-field-x-header"
-            gridRow="span 2"
-            header
-          >
-            {field.label}
-          </DataCell>
+      {/* Empty corner cells above the Y titles when there are two X header rows, one per Y column */}
+      {hasSecondaryXVariable &&
+        Array.from({ length: yAxisVariableCount + yCountryOptionCount }, (_, idx) => (
+          <DataCell key={`corner-${idx}`} className="corner-cell primary-x-header" firstCol={idx === 0} header />
         ))}
+      {!hasSecondaryXVariable && (
+        <YTitles
+          countryOptionFields={countryOptionFields}
+          hasSecondaryXVariable={hasSecondaryXVariable}
+          yAxisSelection={yAxisSelection}
+        />
+      )}
+
       {/* Cells export always on the X axis - empty top header row, the title is in the row above the data */}
       {!Objects.isEmpty(cellsExportAlways) &&
         cellsExportAlwaysAxis === Axis.x &&
@@ -131,7 +107,13 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
           )
         })}
 
-      {hasSecondaryXVariable && yTitles}
+      {hasSecondaryXVariable && (
+        <YTitles
+          countryOptionFields={countryOptionFields}
+          hasSecondaryXVariable={hasSecondaryXVariable}
+          yAxisSelection={yAxisSelection}
+        />
+      )}
 
       {/* Cells export always on the X axis - Headers */}
       {!Objects.isEmpty(cellsExportAlways) &&
@@ -246,6 +228,14 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
               })}
             </DataCell>
 
+            {yAxisSelection[0] === AxisType.countries && (
+              <CountryOptionCells
+                countryEntry={primaryVariable as CountryEntry}
+                countryOptionFields={countryOptionFields}
+                lastRow={lastRow}
+              />
+            )}
+
             {hasSecondaryYVariable && (
               <DataCell
                 key={`${rowCombination.map(_getCombinationStringValue).join('-')}-secondary-y-header`}
@@ -261,21 +251,6 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
                 })}
               </DataCell>
             )}
-
-            {countryAxis === Axis.y &&
-              countryOptionFields.map((field) => {
-                const countryEntry = rowMap[AxisType.countries] as CountryEntry
-
-                return (
-                  <DataCell
-                    key={`${countryEntry.countryIso}-${field.key}-country-option`}
-                    className="country-option observation"
-                    lastRow={lastRow}
-                  >
-                    {field.getValue(countryEntry)}
-                  </DataCell>
-                )
-              })}
 
             {/* Cells export always on the X axis - Observations */}
             {!Objects.isEmpty(cellsExportAlways) &&
