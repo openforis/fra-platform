@@ -1,13 +1,12 @@
 import './MeasureTitle.scss'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-
 import classNames from 'classnames'
-import { Objects } from 'utils/objects'
 
 import { AxisType } from 'meta/explorer/selection'
 import { Measure, MeasureName } from 'meta/measurement/measure'
 import { Measures } from 'meta/measurement/measures'
+import { Objects } from 'utils/objects'
 
 import { useExplorerSectionMetadata } from 'client/store/explorer/metadata/hooks/metadata'
 import { useExplorerAxisSelection } from 'client/store/explorer/selection/hooks/axisSelection'
@@ -33,14 +32,16 @@ const MeasureTitle: React.FC<Props> = (props) => {
   )
   const system = systemsOfMeasurements?.[measure.systemName]
   const selectedUnit = selectedUnits?.[measureName] ?? system?.baseUnitName
-  const withUnit = !Objects.isEmpty(selectedUnit)
   return (
-    <>
-      <div className={classNames('measure-title', { 'with-unit': withUnit, 'x-axis': inXAxis })}>
-        {t(Measures.getTName(measureName))}
-      </div>
-      {withUnit && <div className="measure-unit">{`(${t(`unit.${selectedUnit}`)})`}</div>}
-    </>
+    <div className={classNames('measure-title', { 'x-axis': inXAxis })}>
+      <span>{t(Measures.getTName(measureName))}</span>
+      {!Objects.isEmpty(selectedUnit) && (
+        <>
+          {' '}
+          <span className="measure-unit">{`(${t(`unit.${selectedUnit}`)})`}</span>
+        </>
+      )}
+    </div>
   )
 }
 

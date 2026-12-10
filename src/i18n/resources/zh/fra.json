@@ -227,7 +227,7 @@
   "nonWoodForestProductsRemovals": {
     "allOtherAnimalProducts2025": "$t(nonWoodForestProductsRemovals.allOtherAnimalProducts)",
     "allOtherPlantProducts2025": "$t(nonWoodForestProductsRemovals.allOtherPlantProducts)",
-    "currencyColumn2025": "货币",
+    "currencyColumn2025": "当地货币",
     "nameOfProduct2025": "$t(nonWoodForestProductsRemovals.nameOfProduct)",
     "nonWoodForestProductsRemovals2025": "非木材林产品采集和价值 2020",
     "rank": "#{{idx}} 排名"

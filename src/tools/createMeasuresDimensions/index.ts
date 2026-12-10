@@ -8,9 +8,12 @@ import { ColName } from 'meta/assessment/col'
 import { TableName } from 'meta/assessment/table'
 import { VariableName } from 'meta/assessment/variable'
 import { Dimensions } from 'meta/measurement/dimensions'
+import { MeasureName } from 'meta/measurement/measure'
 import { Measures } from 'meta/measurement/measures'
 import { SystemOfMeasurementName, systemsOfMeasurement } from 'meta/measurement/systemOfMeasurement'
+import { UUID } from 'meta/uuid/uuid'
 import { Objects } from 'utils/objects'
+import { Promises } from 'utils/promises'
 import { ToolsUtils } from 'tools/utils/toolsUtils'
 
 import { CacheController } from 'server/cache/controller'
@@ -23,12 +26,13 @@ const client: BaseProtocol = DB
 
 type Props = {
   assessment: Assessment
+  excludedVariableNames?: Array<VariableName>
   systemOfMeasurementName: SystemOfMeasurementName | null // null -> no system of measurement
   tableNames: Array<TableName>
 }
 
 const _createMeasuresAndDimensionsForTables = async (props: Props): Promise<void> => {
-  const { assessment, systemOfMeasurementName, tableNames } = props
+  const { assessment, excludedVariableNames = [], systemOfMeasurementName, tableNames } = props
 
   if (Objects.isEmpty(tableNames)) return
 
@@ -54,10 +58,15 @@ const _createMeasuresAndDimensionsForTables = async (props: Props): Promise<void
     (res) => Objects.camelize(res)
   )
 
-  const measures = variableNames.map(({ tableName, variableName }) => {
-    const name = Measures.variableNameToMeasureName(tableName, variableName)
-    return { name, system_uuid: systemOfMeasurementUuid }
-  })
+  const measures = variableNames.reduce<Array<{ name: MeasureName | VariableName; system_uuid: UUID | null }>>(
+    (acc, { tableName, variableName }) => {
+      if (excludedVariableNames.includes(variableName)) return acc
+      const name = Measures.variableNameToMeasureName(tableName, variableName)
+      acc.push({ name, system_uuid: systemOfMeasurementUuid })
+      return acc
+    },
+    []
+  )
 
   const pgp = pgPromise()
   const measureColumns = [
@@ -126,26 +135,32 @@ const createAllMeasuresDimensions = async (): Promise<void> => {
 
   const systemEntries = Object.entries(systemsOfMeasurement)
 
-  await Promise.all([
-    ...systemEntries.map(([systemOfMeasurementName, config]) => {
-      const { tableNames } = config
-      return _createMeasuresAndDimensionsForTables({
-        assessment,
-        systemOfMeasurementName: systemOfMeasurementName as SystemOfMeasurementName,
-        tableNames,
-      })
-    }),
-    _createMeasuresAndDimensionsForTables({
+  const tableGroups: Array<Props> = [
+    ...systemEntries.map<Props>(([systemOfMeasurementName, config]) => ({
+      assessment,
+      systemOfMeasurementName: systemOfMeasurementName as SystemOfMeasurementName,
+      tableNames: config.tableNames,
+    })),
+    {
       assessment,
       systemOfMeasurementName: null,
       tableNames: ['growingStockComposition2025'],
-    }),
-    _createMeasuresAndDimensionsForTables({
+    },
+    {
       assessment,
       systemOfMeasurementName: null,
       tableNames: ['forestPolicy'],
-    }),
-  ])
+    },
+    // The NWFP total is not an Explorer variable
+    {
+      assessment,
+      excludedVariableNames: ['totalValue'],
+      systemOfMeasurementName: null,
+      tableNames: ['nonWoodForestProductsRemovals'],
+    },
+  ]
+
+  await Promises.each(tableGroups, _createMeasuresAndDimensionsForTables)
 
   await CacheController.generateExplorerMetadata({ assessment, cycle: cycle2025 }, client)
   await CacheController.generateExplorerMetadata({ assessment, cycle: cycleLatest }, client)

@@ -23,5 +23,3 @@ export type AxisValues = {
   [AxisType.dimensions]: Array<string>
   [AxisType.measures]: Array<string>
 }
-
-export type UniquePrimaryAxis = Array<string> | Array<CountryEntry>

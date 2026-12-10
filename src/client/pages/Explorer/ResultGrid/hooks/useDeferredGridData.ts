@@ -5,13 +5,7 @@ import { Axis, AxisSelection } from 'meta/explorer/selection'
 
 import { useExplorerSectionData } from 'client/store/explorer/data/hooks/data'
 import { useExplorerAxisSelection } from 'client/store/explorer/selection/hooks/axisSelection'
-import {
-  AxisValues,
-  CellExportAlways,
-  Combination,
-  CountryOptionField,
-  UniquePrimaryAxis,
-} from 'client/pages/Explorer/ResultGrid/types'
+import { AxisValues, CellExportAlways, Combination, CountryOptionField } from 'client/pages/Explorer/ResultGrid/types'
 
 import { useAxisValues } from './useAxisValues'
 import { useCellsExportAlways } from './useCellsExportAlways'
@@ -28,7 +22,6 @@ type Returned = {
   countryOptionFields: Array<CountryOptionField>
   data: RecordAssessmentData
   gridTemplateColumns: string
-  uniquePrimaryX: UniquePrimaryAxis
   xAxisSelection: AxisSelection['x']
   xCombinations: Array<Combination>
   yAxisSelection: AxisSelection['y']
@@ -51,12 +44,7 @@ export const useDeferredGridData = (): Returned => {
   const rawAxisValues = useAxisValues()
   const axisValues = useDeferredValue(rawAxisValues)
 
-  const {
-    uniquePrimaryX: rawUniquePrimaryX,
-    xCombinations: rawXCombinations,
-    yCombinations: rawYCombinations,
-  } = useCombinations({ axisValues })
-  const uniquePrimaryX = useDeferredValue(rawUniquePrimaryX)
+  const { xCombinations: rawXCombinations, yCombinations: rawYCombinations } = useCombinations({ axisValues })
   const xCombinations = useDeferredValue(rawXCombinations)
   const yCombinations = useDeferredValue(rawYCombinations)
 
@@ -71,7 +59,6 @@ export const useDeferredGridData = (): Returned => {
 
   const rawGridTemplateColumns = useGridTemplateColumns({
     axisValues,
-    countryAxis,
     countryOptionFieldsCount: countryOptionFields.length,
     extraCols,
   })
@@ -86,7 +73,6 @@ export const useDeferredGridData = (): Returned => {
     countryOptionFields,
     data,
     gridTemplateColumns,
-    uniquePrimaryX,
     xAxisSelection,
     xCombinations,
     yAxisSelection,

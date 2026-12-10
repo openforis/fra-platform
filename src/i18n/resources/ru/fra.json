@@ -227,7 +227,7 @@
   "nonWoodForestProductsRemovals": {
     "allOtherAnimalProducts2025": "$t(nonWoodForestProductsRemovals.allOtherAnimalProducts)",
     "allOtherPlantProducts2025": "$t(nonWoodForestProductsRemovals.allOtherPlantProducts)",
-    "currencyColumn2025": "Валюта",
+    "currencyColumn2025": "Национальная валюта",
     "nameOfProduct2025": "$t(nonWoodForestProductsRemovals.nameOfProduct)",
     "nonWoodForestProductsRemovals2025": "Вывозка и стоимость недревесной лесной продукции 2020",
     "rank": "#{{idx}} ранг"
