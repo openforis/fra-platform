@@ -44,7 +44,8 @@ type Email = {
   subject: string
 }
 
-const _findEmail = async (recipient: string, text: string): Promise<Email | undefined> => {
+// Doesn't wait for the email, so only use it once the email has been sent
+const findEmailWithText = async (recipient: string, text: string): Promise<Email | undefined> => {
   const query = new URLSearchParams({ kind: 'containing', query: text }).toString()
   const response = await fetch(`${mailHogUrl}/api/v2/search?${query}`)
   const data: { items?: Array<MailHogMessage> } = await response.json()
@@ -61,7 +62,7 @@ const getEmailWithText = async (recipient: string, text: string): Promise<Email>
   await expect
     .poll(
       async () => {
-        email = await _findEmail(recipient, text)
+        email = await findEmailWithText(recipient, text)
         return email
       },
       { message: `No email to ${recipient} containing "${text}"`, timeout: Timeouts.medium }
@@ -81,6 +82,7 @@ const getResetPasswordLink = async (recipient: string): Promise<string> => {
 }
 
 export const MailUtil = {
+  findEmailWithText,
   getEmailByRecipient,
   getEmailWithText,
   getInvitationLink,
