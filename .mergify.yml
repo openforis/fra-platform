@@ -5,16 +5,16 @@ queue_rules:
   - name: default
     batch_size: 1
     queue_conditions:
-      - "#approved-reviews-by>=1"
+      - '#approved-reviews-by>=1'
     merge_conditions:
-      - "#approved-reviews-by>=1"
+      - '#approved-reviews-by>=1'
     merge_method: squash
     update_method: rebase
 
 pull_request_rules:
   - name: Automatic merge using squash
     conditions:
-      - "#approved-reviews-by>=1"
+      - '#approved-reviews-by>=1'
       - -conflict
       - -draft
       - head!=production

@@ -1,6 +1,6 @@
 body {
   color: #333;
-  font-family: 'HelveticaNeue', 'Helvetica Neue', Helvetica, "Arial", sans-serif;
+  font-family: 'HelveticaNeue', 'Helvetica Neue', Helvetica, 'Arial', sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 20px;
@@ -12,7 +12,11 @@ body.rtl {
   direction: rtl;
 }
 
-h1, h2, h3, h4, h5 {
+h1,
+h2,
+h3,
+h4,
+h5 {
   color: #111;
   font-weight: 700;
   line-height: 20px;
@@ -43,11 +47,13 @@ hr {
   margin: 40px 0;
 }
 
-ol, ul {
+ol,
+ul {
   padding-left: 20px;
 }
 
-ol > li, ul > li {
+ol > li,
+ul > li {
   margin: 8px 0;
 }
 
@@ -82,7 +88,7 @@ pre {
 }
 
 pre code {
-  font-family: 'HelveticaNeue', 'Helvetica Neue', Helvetica, "Arial", sans-serif;
+  font-family: 'HelveticaNeue', 'Helvetica Neue', Helvetica, 'Arial', sans-serif;
   font-style: italic;
 }
 
@@ -95,7 +101,7 @@ a {
 }
 
 .anchor-link:before {
-  content: "";
+  content: '';
   display: block;
   margin-top: -32px;
   padding-bottom: 32px;
@@ -117,5 +123,3 @@ a {
 .toc li a:hover {
   text-decoration: underline;
 }
-
-
