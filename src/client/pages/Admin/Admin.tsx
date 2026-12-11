@@ -43,10 +43,7 @@ const Admin: React.FC = () => {
   const countries = useCountries()
   const user = useUser()
 
-  const tabItems = useMemo<Array<TabItem>>(
-    () => sections.map<TabItem>(({ labelKey, name }) => ({ href: name, label: t(labelKey) })),
-    [t]
-  )
+  const tabItems = useMemo<Array<TabItem>>(() => sections.map<TabItem>(({ labelKey, name }) => ({ href: name, label: t(labelKey) })), [t])
 
   if (!Users.isAdministrator(user)) return <Navigate replace to={Routes.Root.path.absolute} />
 

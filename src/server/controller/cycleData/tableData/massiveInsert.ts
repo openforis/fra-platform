@@ -56,21 +56,19 @@ export const massiveInsert = async (props: Props): Promise<void> => {
       const nodesInsert = await NodeRepository.massiveInsert({ assessment, cycle, nodes: nodesDb }, client)
 
       // 3. Insert activity logs into DB
-      const activityLogs = nodesInsert.map<ActivityLogDb<ActivityLogTarget<ActivityLogMessage.nodeValueImport>>>(
-        (target: Node) => {
-          const section = rowsByRowUuid[target.rowUuid]?.sectionName
-          const message = ActivityLogMessage.nodeValueImport
-          return {
-            assessment_uuid: assessmentUuid,
-            cycle_uuid: cycleUuid,
-            country_iso: countryIso,
-            section,
-            message,
-            target,
-            user_id: user.id,
-          }
+      const activityLogs = nodesInsert.map<ActivityLogDb<ActivityLogTarget<ActivityLogMessage.nodeValueImport>>>((target: Node) => {
+        const section = rowsByRowUuid[target.rowUuid]?.sectionName
+        const message = ActivityLogMessage.nodeValueImport
+        return {
+          assessment_uuid: assessmentUuid,
+          cycle_uuid: cycleUuid,
+          country_iso: countryIso,
+          section,
+          message,
+          target,
+          user_id: user.id,
         }
-      )
+      })
       await ActivityLogRepository.massiveInsert({ activityLogs }, client)
 
       // 4. Update Redis cache for each affected table

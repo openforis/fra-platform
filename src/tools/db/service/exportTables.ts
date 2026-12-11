@@ -33,10 +33,7 @@ type ExportTablesProps = {
   tables: Array<ExportTableProps>
 }
 
-export const exportTables = async (
-  props: ExportTablesProps,
-  client: BaseProtocol = DB
-): Promise<Array<ExportedTableData>> => {
+export const exportTables = async (props: ExportTablesProps, client: BaseProtocol = DB): Promise<Array<ExportedTableData>> => {
   const { tables } = props
   return Promise.all(tables.map((tableConfig) => exportTable(tableConfig, client)))
 }

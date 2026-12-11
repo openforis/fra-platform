@@ -40,9 +40,7 @@ export default (): void => {
       target: updatedNationalDataPoint,
     })
     // Copied national classes get new uuids, compare names only
-    expect(updatedNationalDataPoint.nationalClasses.map(({ name }) => name)).toEqual(
-      sourceNationalClasses.map(({ name }) => name)
-    )
+    expect(updatedNationalDataPoint.nationalClasses.map(({ name }) => name)).toEqual(sourceNationalClasses.map(({ name }) => name))
 
     testContext.nationalDataPoint = updatedNationalDataPoint
   })

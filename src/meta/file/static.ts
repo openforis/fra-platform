@@ -78,9 +78,7 @@ const getBiomassCalculator = (props: BiomassCalculatorProps): string => {
   const { assessmentName, cycleName, domain, language } = props
   const fileType = 'BiomassCalculator'
   const lang = _getSupportedLangForFile(fileType, language)
-  const url = ApiEndPoint.Static.file(
-    `${assessmentName}/${cycleName}/biomassStock/BiomassCalculator_${domain}_${lang}.xlsx`
-  )
+  const url = ApiEndPoint.Static.file(`${assessmentName}/${cycleName}/biomassStock/BiomassCalculator_${domain}_${lang}.xlsx`)
   return appendBaseParams(url, { assessmentName, cycleName })
 }
 
@@ -105,12 +103,7 @@ const getSdgMetadata = ({ assessmentName, cycleName, file, language }: SdgMetada
   return appendBaseParams(url, { assessmentName, cycleName })
 }
 
-const getStatisticalFactsheet = ({
-  assessmentName,
-  cycleName,
-  language,
-  regionCode,
-}: StatisticalFactsheetProps): string => {
+const getStatisticalFactsheet = ({ assessmentName, cycleName, language, regionCode }: StatisticalFactsheetProps): string => {
   const fileType = 'statisticalFactsheets'
   const lang = _getSupportedLangForFile(fileType, language)
   const url = ApiEndPoint.Static.file(

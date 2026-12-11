@@ -38,17 +38,12 @@ export const addMessage = async (
   const cycleName = cycle.name
 
   return client.tx(async (t) => {
-    let topic = await MessageTopicRepository.getOneOrNone(
-      { countryIso, assessment, cycle, key, includeMessages: false },
-      client
-    )
+    let topic = await MessageTopicRepository.getOneOrNone({ countryIso, assessment, cycle, key, includeMessages: false }, client)
 
     if (!topic) {
       // Country Message board section_uuid = null
       const section =
-        type === MessageTopicType.review && sectionName
-          ? await SectionRepository.getOne({ assessment, cycle, sectionName })
-          : undefined
+        type === MessageTopicType.review && sectionName ? await SectionRepository.getOne({ assessment, cycle, sectionName }) : undefined
       topic = await MessageTopicRepository.create({ countryIso, assessment, cycle, key, type, section }, t)
     }
 

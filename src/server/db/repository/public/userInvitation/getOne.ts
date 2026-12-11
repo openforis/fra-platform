@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { UserInvitation } from 'meta/user/invitation'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 

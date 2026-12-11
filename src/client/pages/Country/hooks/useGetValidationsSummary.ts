@@ -25,15 +25,7 @@ export const useGetValidationsSummary = (): void => {
     if (!canEditData) return
 
     dispatch(SummaryValidationActions.get({ assessmentName, cycleName, countryIso }))
-  }, [
-    assessmentName,
-    canEditData,
-    countryIso,
-    cycleName,
-    dispatch,
-    forestCharacteristicsUseOriginalDataPoint,
-    hasNationalDataPointData,
-  ])
+  }, [assessmentName, canEditData, countryIso, cycleName, dispatch, forestCharacteristicsUseOriginalDataPoint, hasNationalDataPointData])
 
   // Cleanup validations on unmount
   useEffect(() => {

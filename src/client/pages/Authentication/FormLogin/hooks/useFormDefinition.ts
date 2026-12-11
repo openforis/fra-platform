@@ -96,16 +96,5 @@ export const useFormDefinition = (props: Props): FormDefinition => {
     if (labels) formDefinition.labels = labels
 
     return formDefinition
-  }, [
-    assessmentName,
-    cycleName,
-    disableEmail,
-    email,
-    invitationUuid,
-    labels,
-    password,
-    password2,
-    resetPasswordUuid,
-    t,
-  ])
+  }, [assessmentName, cycleName, disableEmail, email, invitationUuid, labels, password, password2, resetPasswordUuid, t])
 }

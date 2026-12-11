@@ -35,8 +35,7 @@ const ForestCharacteristicsNaturallyRegenerating: React.FC<Props> = (props) => {
     )
 
   const totalPrimaryForestNaturalPercentArea =
-    originalDataPoint?.values.primaryForest &&
-    Numbers.format(Numbers.toBigNumber(originalDataPoint.values.primaryForest))
+    originalDataPoint?.values.primaryForest && Numbers.format(Numbers.toBigNumber(originalDataPoint.values.primaryForest))
 
   const displayHistory = useODPDisplayHistory()
 
@@ -51,9 +50,7 @@ const ForestCharacteristicsNaturallyRegenerating: React.FC<Props> = (props) => {
         <table className="fra-table odp__sub-table" data-testid={DataTestId.ndpSubTableNaturallyRegenerating}>
           <thead>
             <tr>
-              <th className="fra-table__header-cell-left">
-                {t('fraForestCharacteristicsClass.naturallyRegeneratingForest')}
-              </th>
+              <th className="fra-table__header-cell-left">{t('fraForestCharacteristicsClass.naturallyRegeneratingForest')}</th>
               <th className="fra-table__header-cell fra-table__divider">{t('nationalDataPoint.area')}</th>
               <th className="fra-table__header-cell">{t('fraForestCharacteristicsClass.ofWhichPrimaryForest')}</th>
             </tr>
@@ -75,11 +72,7 @@ const ForestCharacteristicsNaturallyRegenerating: React.FC<Props> = (props) => {
             <tr>
               <th className="fra-table__header-cell-left">{t('nationalDataPoint.total')}</th>
               <th className="fra-table__calculated-cell fra-table__divider">
-                {displayHistory ? (
-                  <DiffText changes={totalsChange?.forestNaturalPercentArea} />
-                ) : (
-                  totalForestNaturalPercentArea
-                )}
+                {displayHistory ? <DiffText changes={totalsChange?.forestNaturalPercentArea} /> : totalForestNaturalPercentArea}
               </th>
               <td className="fra-table__calculated-cell">
                 {displayHistory ? (

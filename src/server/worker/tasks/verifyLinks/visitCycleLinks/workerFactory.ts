@@ -16,8 +16,7 @@ const jobTimeoutMs = 10 * 60 * 1000
 // BullMQ accepts either a processor function (dev) or a path to compiled JS (prod).
 type VerifyLinksProcessor = string | ((job: VerifyLinksQueueJob) => Promise<void>)
 
-const _isVerifyAllLinksJob = (job: VerifyLinksQueueJob): job is VerifyAllLinksJob =>
-  job.name === VerifyLinksJobName.verifyAllLinks
+const _isVerifyAllLinksJob = (job: VerifyLinksQueueJob): job is VerifyAllLinksJob => job.name === VerifyLinksJobName.verifyAllLinks
 
 const newInstance = (props: { key: string; processor: VerifyLinksProcessor }): Worker<VerifyLinksQueueProps> => {
   const { key, processor } = props

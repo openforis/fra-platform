@@ -16,8 +16,7 @@ const categories: Array<ColName> = [
 
 const datum = (raw: string, col = colName): NodeUpdate => ({ ...cell, colName: col, value: { raw } })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(raws[index], category))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(raws[index], category))
 
 const forestArea = (raw: string): NodeUpdate => ({
   colName: 'area',
@@ -33,9 +32,7 @@ const differentFromForestArea = (parentValue: number, categoriesSum: number): Ta
       name: ValidatorName.sumSubCategoriesNotEqualToParent,
       params: {
         categoriesSum: Numbers.format(categoriesSum),
-        categoryLabelKeys: [
-          'panEuropean.totalForestAreaByExpansionAndRegenerationType.forestAreaByExpansionAndRegenerationSubcategories',
-        ],
+        categoryLabelKeys: ['panEuropean.totalForestAreaByExpansionAndRegenerationType.forestAreaByExpansionAndRegenerationSubcategories'],
         parentLabelKey: 'panEuropean.forestArea.forest',
         parentLabelParams: '{"year":"1990"}',
         parentTableAnchor: '1.1I',

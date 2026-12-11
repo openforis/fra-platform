@@ -33,8 +33,7 @@ export class Context {
   readonly #externalDependants: Array<NodeUpdates>
 
   constructor(props: ConstructorProps) {
-    const { assessment, assessments, countryIso, cycle, data, externalDependants, queue, rows, visitedVariables } =
-      props
+    const { assessment, assessments, countryIso, cycle, data, externalDependants, queue, rows, visitedVariables } = props
 
     this.#assessments = assessments
     this.#assessment = assessment

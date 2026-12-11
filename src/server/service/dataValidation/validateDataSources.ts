@@ -37,38 +37,34 @@ export const validateDataSources = async (props: Props): Promise<void> => {
 
   // Return early if none of the descriptions have data sources, to avoid loading the subsections unnecessarily.
   const descriptionsWithDataSources = descriptions.filter(
-    (description) =>
-      description.name === CommentableDescriptionName.dataSources && description.value.dataSources !== undefined
+    (description) => description.name === CommentableDescriptionName.dataSources && description.value.dataSources !== undefined
   )
   if (Objects.isEmpty(descriptionsWithDataSources)) return
 
   const subSections = await SectionRedisRepository.getSubSections({ assessment, cycle })
-  const dataSourceFieldValidations = descriptionsWithDataSources.reduce<RecordDescriptionValidations>(
-    (acc, description) => {
-      const { sectionName, value } = description
-      const subSection = subSections[sectionName]
-      // Skip sections that render data sources as free text.
-      if (Objects.isNil(subSection?.props.descriptions?.[cycle.uuid]?.nationalData?.dataSources?.table)) {
-        return acc
-      }
-
-      const sectionValidation = (acc[sectionName] ??= {})
-      const dataSources = (sectionValidation.dataSources ??= {})
-
-      value.dataSources?.forEach((dataSource) => {
-        const { uuid } = dataSource
-        if (Objects.isEmpty(uuid)) return
-
-        const dataSourceValidation = (dataSources[uuid] ??= {})
-        requiredFields.forEach((field) => {
-          dataSourceValidation[field] = _getRequiredValidation(dataSource[field])
-        })
-      })
-
+  const dataSourceFieldValidations = descriptionsWithDataSources.reduce<RecordDescriptionValidations>((acc, description) => {
+    const { sectionName, value } = description
+    const subSection = subSections[sectionName]
+    // Skip sections that render data sources as free text.
+    if (Objects.isNil(subSection?.props.descriptions?.[cycle.uuid]?.nationalData?.dataSources?.table)) {
       return acc
-    },
-    {}
-  )
+    }
+
+    const sectionValidation = (acc[sectionName] ??= {})
+    const dataSources = (sectionValidation.dataSources ??= {})
+
+    value.dataSources?.forEach((dataSource) => {
+      const { uuid } = dataSource
+      if (Objects.isEmpty(uuid)) return
+
+      const dataSourceValidation = (dataSources[uuid] ??= {})
+      requiredFields.forEach((field) => {
+        dataSourceValidation[field] = _getRequiredValidation(dataSource[field])
+      })
+    })
+
+    return acc
+  }, {})
 
   const sectionNames = Object.keys(dataSourceFieldValidations)
   if (Objects.isEmpty(sectionNames)) return

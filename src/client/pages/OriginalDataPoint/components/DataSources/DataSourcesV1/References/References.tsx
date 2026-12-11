@@ -39,11 +39,7 @@ const References: React.FC<Props> = (props: Props) => {
       <DataCell header>{t('nationalDataPoint.references')}</DataCell>
       <DataCell lastCol>
         {displayHistory ? (
-          <ODPDiffText
-            className="input-text disabled"
-            originalDataPoint={originalDataPoint}
-            path={['dataSources', '0', 'reference']}
-          />
+          <ODPDiffText className="input-text disabled" originalDataPoint={originalDataPoint} path={['dataSources', '0', 'reference']} />
         ) : (
           <EditorWYSIWYGLinks
             disabled={disabled}

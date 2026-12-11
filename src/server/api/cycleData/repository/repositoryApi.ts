@@ -22,17 +22,9 @@ export const RepositoryApi = {
       AuthMiddleware.requireEditRepositoryItem,
       createRepositoryItem
     )
-    express.get(
-      ApiEndPoint.CycleData.Repository.File.one(),
-      AuthMiddleware.requireViewRepositoryItem,
-      getRepositoryFile
-    )
+    express.get(ApiEndPoint.CycleData.Repository.File.one(), AuthMiddleware.requireViewRepositoryItem, getRepositoryFile)
     express.get(ApiEndPoint.CycleData.Repository.File.many(), AuthMiddleware.requireViewCountry, getManyRepositoryFiles)
-    express.get(
-      ApiEndPoint.CycleData.Repository.fileMeta(),
-      AuthMiddleware.requireEditRepositoryItem,
-      getRepositoryFileMeta
-    )
+    express.get(ApiEndPoint.CycleData.Repository.fileMeta(), AuthMiddleware.requireEditRepositoryItem, getRepositoryFileMeta)
     express.get(ApiEndPoint.CycleData.Repository.many(), AuthMiddleware.requireViewCountry, getManyRepository)
     express.put(
       ApiEndPoint.CycleData.Repository.one(),
@@ -41,10 +33,6 @@ export const RepositoryApi = {
       AuthMiddleware.requireEditRepositoryItem,
       updateRepositoryItem
     )
-    express.delete(
-      ApiEndPoint.CycleData.Repository.one(),
-      AuthMiddleware.requireEditRepositoryItem,
-      removeRepositoryItem
-    )
+    express.delete(ApiEndPoint.CycleData.Repository.one(), AuthMiddleware.requireEditRepositoryItem, removeRepositoryItem)
   },
 }

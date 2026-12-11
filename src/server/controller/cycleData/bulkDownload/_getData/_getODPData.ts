@@ -24,7 +24,6 @@ export const _getODPData = async (props: Props): Promise<BulkDownloadODPData> =>
   return _getLastPublishedCountryData({
     assessment,
     cycleCountries,
-    fetchFn: (assessment, countryISOs, cycle) =>
-      OriginalDataPointRepository.getBulkDownloadData({ assessment, countryISOs, cycle }),
+    fetchFn: (assessment, countryISOs, cycle) => OriginalDataPointRepository.getBulkDownloadData({ assessment, countryISOs, cycle }),
   })
 }

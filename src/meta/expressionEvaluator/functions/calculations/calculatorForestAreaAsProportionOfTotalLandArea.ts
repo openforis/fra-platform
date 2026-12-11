@@ -12,10 +12,7 @@ const maxYear = 2025
 // ---------- Helper utility functions
 
 // Helper utility to create a data object
-const _getData = (
-  forestAreaData: Array<string> | undefined,
-  totalLandAreaData: Array<string> | undefined
-): { data: Data } => {
+const _getData = (forestAreaData: Array<string> | undefined, totalLandAreaData: Array<string> | undefined): { data: Data } => {
   const data = [0, 1, 2, 3, 4, 5].reduce<Data>((acc, i) => {
     const key = minYear + i
     acc[key] = {

@@ -34,11 +34,7 @@ export const requireEditTableData = async (req: Request, _res: Response, next: N
   return _requireEditData(_req, next)
 }
 
-export const requireEditTableDataOrDescriptions = async (
-  req: Request,
-  _res: Response,
-  next: NextFunction
-): Promise<void> => {
+export const requireEditTableDataOrDescriptions = async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
   const { sectionName } = _getRequestParams<CycleDataParams>(req)
   const user = Requests.getUser(req)
   const { assessment, country, cycle } = req.context

@@ -1,10 +1,6 @@
 import { CSSProperties } from 'react'
 
-export const getLevelStyle = (
-  level: number,
-  eligiblePalette: Array<string>,
-  currentSelectedLevel: number
-): CSSProperties => {
+export const getLevelStyle = (level: number, eligiblePalette: Array<string>, currentSelectedLevel: number): CSSProperties => {
   const style: CSSProperties = {}
 
   style.backgroundColor = eligiblePalette[level - 1]

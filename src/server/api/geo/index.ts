@@ -62,10 +62,6 @@ export const GeoApi = {
       getBurnedAreaLayer
     )
 
-    express.post(
-      ApiEndPoint.Geo.Estimations.intersectionArea(),
-      GeeAuthMiddleware.requireLogin,
-      estimateIntersectionArea
-    )
+    express.post(ApiEndPoint.Geo.Estimations.intersectionArea(), GeeAuthMiddleware.requireLogin, estimateIntersectionArea)
   },
 }

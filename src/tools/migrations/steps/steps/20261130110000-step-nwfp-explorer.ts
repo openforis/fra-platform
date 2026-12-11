@@ -22,15 +22,7 @@ const schemaName = Schemas.getSchemaAssessment({ assessmentName })
 const cycleNames: Array<CycleName> = [CycleNames._2025, CycleNames.latest, CycleNames.latest2]
 const sectionName = SectionNames.nonWoodForestProductsRemovals
 const tableName = TableNames.nonWoodForestProductsRemovals
-const columnsExport: Array<ColName> = [
-  'product_name',
-  'key_species',
-  'quantity',
-  'unit',
-  'value',
-  'currency',
-  'category',
-]
+const columnsExport: Array<ColName> = ['product_name', 'key_species', 'quantity', 'unit', 'value', 'currency', 'category']
 const variableNames: Array<VariableName> = [
   'product_1',
   'product_2',
@@ -46,10 +38,7 @@ const variableNames: Array<VariableName> = [
   'all_other_animal_products',
 ]
 
-const convertSectionDataExportPerCycle = async (
-  props: { assessments: Array<Assessment> },
-  client: BaseProtocol
-): Promise<void> => {
+const convertSectionDataExportPerCycle = async (props: { assessments: Array<Assessment> }, client: BaseProtocol): Promise<void> => {
   const { assessments } = props
 
   await Promises.each(assessments, async (assessment) => {
@@ -111,9 +100,7 @@ const updateNWFPColumnsExport = async (props: { cycles: Array<Cycle> }, client: 
 }
 
 const createMeasures = async (client: BaseProtocol): Promise<void> => {
-  const measureNames = variableNames.map<MeasureName>((variableName) =>
-    Measures.variableNameToMeasureName(tableName, variableName)
-  )
+  const measureNames = variableNames.map<MeasureName>((variableName) => Measures.variableNameToMeasureName(tableName, variableName))
 
   const measureCount = await client.result(
     `
@@ -128,9 +115,7 @@ const createMeasures = async (client: BaseProtocol): Promise<void> => {
 }
 
 const createDimensions = async (client: BaseProtocol): Promise<void> => {
-  const dimensionNames = columnsExport.map<DimensionName>((columnName) =>
-    Dimensions.columnNameToDimensionName(tableName, columnName)
-  )
+  const dimensionNames = columnsExport.map<DimensionName>((columnName) => Dimensions.columnNameToDimensionName(tableName, columnName))
 
   const dimensionCount = await client.result(
     `
@@ -159,8 +144,6 @@ export default async (client: BaseProtocol): Promise<void> => {
 
   await Promises.each(assessments, (assessment) => CacheController.generateMetadata({ assessment }, client))
   await Promise.all(
-    cycles.map<Promise<void>>((cycle) =>
-      CacheController.generateExplorerMetadata({ assessment: assessmentFra, cycle }, client)
-    )
+    cycles.map<Promise<void>>((cycle) => CacheController.generateExplorerMetadata({ assessment: assessmentFra, cycle }, client))
   )
 }

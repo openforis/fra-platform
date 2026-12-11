@@ -21,10 +21,7 @@ type Props = {
   value: CommentableDescriptionValue
 }
 
-export const upsertDescription = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<CommentableDescriptionValue> => {
+export const upsertDescription = async (props: Props, client: BaseProtocol = DB): Promise<CommentableDescriptionValue> => {
   const { assessment, country, cycle, name, sectionName, socketId } = props
   const { countryIso } = country
 
@@ -35,10 +32,7 @@ export const upsertDescription = async (
     countryIso,
     cycleName: cycle.name,
   })
-  SocketServer.emitToCountryRooms(
-    { countryIso, cycle, eventName, socketId },
-    { name, sectionName, value: description.value }
-  )
+  SocketServer.emitToCountryRooms({ countryIso, cycle, eventName, socketId }, { name, sectionName, value: description.value })
 
   await DataValidationService.validateDescriptions({
     assessment,

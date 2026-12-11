@@ -12,16 +12,10 @@ declare module 'd3' {
     attr(name: string): string
     attr(name: string, value: Primitive): Tooltip
     attr<Datum>(name: string, value: (datum: Datum, index: number, outerIndex: number) => Primitive): Tooltip
-    attr<Datum>(obj: {
-      [key: string]: Primitive | ((datum: Datum, index: number, outerIndex: number) => Primitive)
-    }): Tooltip
+    attr<Datum>(obj: { [key: string]: Primitive | ((datum: Datum, index: number, outerIndex: number) => Primitive) }): Tooltip
     style(name: string): string
     style(name: string, value: Primitive, priority?: string): Tooltip
-    style<Datum>(
-      name: string,
-      value: (datum: Datum, index: number, outerIndex: number) => Primitive,
-      priority?: string
-    ): Tooltip
+    style<Datum>(name: string, value: (datum: Datum, index: number, outerIndex: number) => Primitive, priority?: string): Tooltip
     style<Datum>(
       obj: { [key: string]: Primitive | ((datum: Datum, index: number, outerIndex: number) => Primitive) },
       priority?: string

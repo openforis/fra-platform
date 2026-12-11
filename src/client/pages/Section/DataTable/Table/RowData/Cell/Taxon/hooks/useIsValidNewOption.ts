@@ -1,8 +1,7 @@
 import { useCallback } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { NodeValue } from 'meta/assessment/node'
+import { Objects } from 'utils/objects'
 
 import { Option, SelectProps } from 'client/components/Inputs/Select'
 

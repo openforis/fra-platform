@@ -10,10 +10,7 @@ import { BaseProtocol, DB } from 'server/db/db'
 
 type Props = { assessment: Assessment; countryIso: CountryIso }
 
-export const _getLastPublishedFra1aForestArea = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<number | null> => {
+export const _getLastPublishedFra1aForestArea = async (props: Props, client: BaseProtocol = DB): Promise<number | null> => {
   const { assessment, countryIso } = props
   const { name: assessmentName } = assessment.props
 

@@ -48,13 +48,7 @@ export const useGetExportData = (props: Props): (() => ExportData) => {
 
       const params = { assessmentName: _assessmentName, cycleName, month, year }
 
-      const disclaimerRows: Array<Array<string>> = [
-        [t('common.csvDisclaimer')],
-        [t('common.csvDisclaimerText', params)],
-        [],
-        [],
-        [],
-      ]
+      const disclaimerRows: Array<Array<string>> = [[t('common.csvDisclaimer')], [t('common.csvDisclaimerText', params)], [], [], []]
       prependedRowsCount = disclaimerRows.length
       data = [...disclaimerRows, ...data]
     }

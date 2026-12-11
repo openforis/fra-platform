@@ -1,8 +1,4 @@
-import {
-  resetActivities,
-  toggleActivities,
-  toggleActivitiesCompareItem,
-} from 'client/store/data/history/actions/activities'
+import { resetActivities, toggleActivities, toggleActivitiesCompareItem } from 'client/store/data/history/actions/activities'
 import { getDescriptionsHistory } from 'client/store/data/history/actions/getDescriptionsHistory'
 import { getOriginalDataPointHistory } from 'client/store/data/history/actions/getOriginalDataPointHistory'
 import { getTableDataHistory } from 'client/store/data/history/actions/getTableDataHistory'

@@ -71,9 +71,7 @@ const EditorWYSIWYG: React.FC<EditorWYSIWYGProps> = (props: EditorWYSIWYGProps) 
       >
         {disabled && <JoditEditor config={configs.configReadOnly} value={value} />}
         {!disabled && <JoditEditor config={configs.config} onBlur={onBlur} value={value} />}
-        {!Objects.isEmpty(invalidLinks) && (
-          <InvalidLinksTooltip editorClassName={editorClassName.current} invalidLinks={invalidLinks} />
-        )}
+        {!Objects.isEmpty(invalidLinks) && <InvalidLinksTooltip editorClassName={editorClassName.current} invalidLinks={invalidLinks} />}
       </WithTooltip>
       <AddFromRepository />
     </>

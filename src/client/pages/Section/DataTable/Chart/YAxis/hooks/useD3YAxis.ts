@@ -1,5 +1,4 @@
 import { RefObject, useLayoutEffect, useState } from 'react'
-
 import * as d3 from 'd3'
 
 import { ChartProps, D3ChartAxisScale, D3YAxis } from 'client/pages/Section/DataTable/Chart/types'
@@ -17,13 +16,7 @@ export const useD3YAxis = (props: Props): D3YAxis => {
   const [d3YAxis, setD3YAxis] = useState<D3YAxis>()
 
   useLayoutEffect(() => {
-    const axis = d3
-      .axisLeft(yScale)
-      .ticks(5)
-      .tickSizeInner(-width)
-      .tickSizeOuter(0)
-      .tickFormat(replaceCommasWithSpaces)
-      .tickPadding(8)
+    const axis = d3.axisLeft(yScale).ticks(5).tickSizeInner(-width).tickSizeOuter(0).tickFormat(replaceCommasWithSpaces).tickPadding(8)
 
     const d3Axis = d3.select(axisRef.current).call(axis)
     d3Axis.selectAll('path').style('stroke', '#cccccc')

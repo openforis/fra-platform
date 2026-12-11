@@ -65,9 +65,7 @@ test.describe('Section descriptions: data sources - empty reference', () => {
       await TooltipUtils.expectValidationTooltip(page, referenceField, emptyValueMessage)
       await NavigationUtils.subSectionHasError(page, x13CarbonStockPath, true)
 
-      await DescriptionUtils.save(page, () =>
-        DescriptionUtils.pasteIntoEditorWysiwygLinksOnly(page, referenceEditor, reference.html)
-      )
+      await DescriptionUtils.save(page, () => DescriptionUtils.pasteIntoEditorWysiwygLinksOnly(page, referenceEditor, reference.html))
       await expect(referenceField).not.toHaveClass(/validation-error/, { timeout: Timeouts.extraLong })
       await NavigationUtils.subSectionHasError(page, x13CarbonStockPath, false)
 

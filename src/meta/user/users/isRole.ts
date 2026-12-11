@@ -20,18 +20,14 @@ export const isRegionalFocalPoint = (user: User, countryIso: AreaCode, cycle: Cy
 
 export const isARegionalFocalPoint = (user: User, cycle: Cycle): boolean => {
   return user?.roles?.some(
-    (userRole: UserRole<never>) =>
-      userRole?.role === RoleName.REGIONAL_FOCAL_POINT && userRole?.cycleUuid === cycle.uuid
+    (userRole: UserRole<never>) => userRole?.role === RoleName.REGIONAL_FOCAL_POINT && userRole?.cycleUuid === cycle.uuid
   )
 }
 
-export const isReviewer = (user: User, countryIso: AreaCode, cycle: Cycle): boolean =>
-  isRole(user, RoleName.REVIEWER, countryIso, cycle)
+export const isReviewer = (user: User, countryIso: AreaCode, cycle: Cycle): boolean => isRole(user, RoleName.REVIEWER, countryIso, cycle)
 
 export const isAReviewer = (user: User, cycle: Cycle): boolean => {
-  return user?.roles?.some(
-    (userRole: UserRole<never>) => userRole?.role === RoleName.REVIEWER && userRole?.cycleUuid === cycle.uuid
-  )
+  return user?.roles?.some((userRole: UserRole<never>) => userRole?.role === RoleName.REVIEWER && userRole?.cycleUuid === cycle.uuid)
 }
 
 export const isNationalCorrespondent = (user: User, countryIso: AreaCode, cycle: Cycle): boolean =>
@@ -40,5 +36,4 @@ export const isNationalCorrespondent = (user: User, countryIso: AreaCode, cycle:
 export const isAlternateNationalCorrespondent = (user: User, countryIso: AreaCode, cycle: Cycle): boolean =>
   isRole(user, RoleName.ALTERNATE_NATIONAL_CORRESPONDENT, countryIso, cycle)
 
-export const isViewer = (user: User, countryIso: CountryIso, cycle: Cycle): boolean =>
-  isRole(user, RoleName.VIEWER, countryIso, cycle)
+export const isViewer = (user: User, countryIso: CountryIso, cycle: Cycle): boolean => isRole(user, RoleName.VIEWER, countryIso, cycle)

@@ -48,13 +48,7 @@ const CountryListDownload: React.FC = () => {
 
   return (
     <div className="area-select__country-download">
-      <CSVLink
-        className={className}
-        data={data}
-        filename={`${assessmentName}-Countries.csv`}
-        headers={headers}
-        target="_blank"
-      >
+      <CSVLink className={className} data={data} filename={`${assessmentName}-Countries.csv`} headers={headers} target="_blank">
         <Icon name={IconName.hitDown} />
         CSV
       </CSVLink>

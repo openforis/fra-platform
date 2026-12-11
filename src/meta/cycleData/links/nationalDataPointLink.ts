@@ -46,7 +46,4 @@ export type NationalDataPointLinkLocation = LinkLocationBase & {
 }
 
 // The fields used to match stored locations.
-export type NationalDataPointLinkLocationKey = Pick<
-  NationalDataPointLinkLocation,
-  'ndpSection' | 'ndpUuid' | 'sectionName'
->
+export type NationalDataPointLinkLocationKey = Pick<NationalDataPointLinkLocation, 'ndpSection' | 'ndpUuid' | 'sectionName'>

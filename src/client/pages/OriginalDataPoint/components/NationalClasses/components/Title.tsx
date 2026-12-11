@@ -1,8 +1,8 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useIsPrintRoute } from 'client/hooks/routes'
 import { useCycleRouteParams } from 'client/hooks/routeParams'
+import { useIsPrintRoute } from 'client/hooks/routes'
 import { ButtonGridExport } from 'client/components/DataGrid'
 
 type Props = {
@@ -23,9 +23,7 @@ export const Title = (props: Props) => {
   return (
     <div className="odp__section-header">
       <ButtonGridExport disabled={year === -1} filename={`NDP${year}`} gridRef={gridRef} />
-      <h3 className="subhead">
-        {t(`nationalDataPoint.${cycleName !== '2020' ? 'nationalClassifications' : 'nationalClasses'}`)}
-      </h3>
+      <h3 className="subhead">{t(`nationalDataPoint.${cycleName !== '2020' ? 'nationalClassifications' : 'nationalClasses'}`)}</h3>
     </div>
   )
 }

@@ -46,16 +46,6 @@ export const useFetchAgreementLevelLayer = (sectionKey: LayerSectionKey, layerKe
     },
     // Ignore opacity changes:
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      agreementLevel,
-      cacheKey,
-      countryIso,
-      countSelectedLayers,
-      dispatch,
-      layerKey,
-      layerState?.cache,
-      layerState?.selected,
-      sectionKey,
-    ]
+    [agreementLevel, cacheKey, countryIso, countSelectedLayers, dispatch, layerKey, layerState?.cache, layerState?.selected, sectionKey]
   )
 }

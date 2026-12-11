@@ -22,12 +22,7 @@ export const FileApi = {
     express.get(ApiEndPoint._Legacy.File.hidden(), AuthMiddleware.requireUser, getHiddenFile)
 
     // Files
-    express.post(
-      ApiEndPoint.File.many(),
-      multer({ fileFilter }).array('file'),
-      AuthMiddleware.requireEditRepositoryItem,
-      createManyFiles
-    )
+    express.post(ApiEndPoint.File.many(), multer({ fileFilter }).array('file'), AuthMiddleware.requireEditRepositoryItem, createManyFiles)
 
     // Static S3 files
     express.get(ApiEndPoint.Static.file(), AuthMiddleware.requireViewCycle, getStaticS3File)

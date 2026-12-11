@@ -38,10 +38,7 @@ export const generateData = async (props: Props, client: BaseProtocol = DB): Pro
   const countries = await CountryRepository.getMany({ assessment, cycle }, client)
   const countryISOs = countries.map((c) => c.countryIso)
 
-  const data = await DataRedisRepository.getCountriesData(
-    { assessment, cycle, countryISOs, tables, force: true },
-    client
-  )
+  const data = await DataRedisRepository.getCountriesData({ assessment, cycle, countryISOs, tables, force: true }, client)
   Logger.info(`${assessmentName}-${cycleName}: "${Object.keys(data).length} data" generated`)
 
   return data

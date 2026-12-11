@@ -33,13 +33,7 @@ export const useGetNationalDataPointValidations = (): void => {
   const isForestCharacteristics = sectionName === SectionNames.forestCharacteristics && hasOriginalDataPoint
   const isNationalDataPointSection = isExtentOfForest || isForestCharacteristics
   const shouldFetch =
-    !isDataExportView &&
-    !fetched &&
-    !print &&
-    canEdit &&
-    canEditSection &&
-    !Objects.isEmpty(section) &&
-    isNationalDataPointSection
+    !isDataExportView && !fetched && !print && canEdit && canEditSection && !Objects.isEmpty(section) && isNationalDataPointSection
 
   useEffect(() => {
     if (!shouldFetch) return

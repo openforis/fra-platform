@@ -27,20 +27,13 @@ const _getElementText = (element: HTMLElement): string => {
   }
 
   if (children.length > 0) {
-    return Array.from(children).reduce(
-      (text, child) => normalizeString(`${text} ${_getElementText(child as HTMLElement)}`),
-      ''
-    )
+    return Array.from(children).reduce((text, child) => normalizeString(`${text} ${_getElementText(child as HTMLElement)}`), '')
   }
 
   return normalizeString(innerText)
 }
 
-const _getCellSpans = (props: {
-  cell: Element
-  columnCount: number
-  rowCount: number
-}): { colSpan: number; rowSpan: number } => {
+const _getCellSpans = (props: { cell: Element; columnCount: number; rowCount: number }): { colSpan: number; rowSpan: number } => {
   const { cell, columnCount, rowCount } = props
   const style = getComputedStyle(cell)
 
@@ -67,10 +60,7 @@ const _getCellSpans = (props: {
 const _isCategoryCell = (cell: Element): boolean => {
   if (!(cell instanceof HTMLElement)) return false
 
-  return (
-    cell.classList.contains('category') ||
-    Array.from(cell.classList).some((className) => className.startsWith('subcategory'))
-  )
+  return cell.classList.contains('category') || Array.from(cell.classList).some((className) => className.startsWith('subcategory'))
 }
 
 export const isHeaderCell = (cell: Element | null): boolean => {
@@ -148,9 +138,7 @@ export const getDataGridData = (grid: HTMLDivElement): GridData<string> => {
       const spaceFreeContent = cellContent.replace(/\s/g, '')
 
       data[rowIndex][colIndex] =
-        Number.isNaN(Number.parseFloat(spaceFreeContent)) || Number.isNaN(Number(spaceFreeContent))
-          ? cellContent
-          : spaceFreeContent
+        Number.isNaN(Number.parseFloat(spaceFreeContent)) || Number.isNaN(Number(spaceFreeContent)) ? cellContent : spaceFreeContent
     })
   })
 

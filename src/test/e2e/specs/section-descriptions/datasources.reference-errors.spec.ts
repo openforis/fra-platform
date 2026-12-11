@@ -72,11 +72,7 @@ test.describe('Section descriptions: data sources - reference and required field
       await NavigationUtils.subSectionHasError(page, x13DisturbancesPath, true)
 
       await DescriptionUtils.save(page, () =>
-        DescriptionUtils.pasteIntoEditorWysiwygLinksOnly(
-          page,
-          referenceCell.locator('.jodit-wysiwyg'),
-          validReference.html
-        )
+        DescriptionUtils.pasteIntoEditorWysiwygLinksOnly(page, referenceCell.locator('.jodit-wysiwyg'), validReference.html)
       )
       await expect(referenceField).not.toHaveClass(/validation-error/, { timeout: Timeouts.extraLong })
       await expect.poll(() => DescriptionUtils.getHighlightedInvalidLinks(page)).toEqual([])
@@ -121,11 +117,7 @@ test.describe('Section descriptions: data sources - reference and required field
       const yearCell = await DataSourceUtils.getYearCell(page, validReference.text)
 
       await DescriptionUtils.save(page, () =>
-        DescriptionUtils.pasteIntoEditorWysiwygLinksOnly(
-          page,
-          referenceCell.locator('.jodit-wysiwyg'),
-          invalidLinks.html
-        )
+        DescriptionUtils.pasteIntoEditorWysiwygLinksOnly(page, referenceCell.locator('.jodit-wysiwyg'), invalidLinks.html)
       )
       await expect(referenceField).toHaveClass(/validation-error/, { timeout: Timeouts.extraLong })
 

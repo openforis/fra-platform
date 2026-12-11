@@ -1,9 +1,8 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Objects } from 'utils/objects'
-
 import { Dimensions } from 'meta/measurement/dimensions'
+import { Objects } from 'utils/objects'
 
 import { useExplorerSectionMetadata } from 'client/store/explorer/metadata/hooks/metadata'
 import { Option } from 'client/components/Inputs/Select'

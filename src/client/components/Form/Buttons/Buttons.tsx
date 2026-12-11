@@ -20,12 +20,7 @@ const Buttons: React.FC<ButtonsProps> = (props) => {
   return (
     <Flex className="form-button-container" gap={'32'} justifyContent={'center'}>
       <Cancel disabled={disabled} hideCancel={hideCancel} onClick={onCancel} />
-      <Submit
-        disabled={disabled}
-        isDirty={isDirtyOverride ?? isDirty}
-        isSubmitting={isSubmitting}
-        label={labels?.submit}
-      />
+      <Submit disabled={disabled} isDirty={isDirtyOverride ?? isDirty} isSubmitting={isSubmitting} label={labels?.submit} />
     </Flex>
   )
 }

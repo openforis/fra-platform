@@ -89,9 +89,7 @@ export const buildPhaseCases = (props: Props): Array<TableValidationTestCase> =>
       cell,
       data: [
         woodSupply('intermediate_phase', '1000'),
-        ...forestTypes.map((forestType) =>
-          datum(forestType, 'intermediate_phase', forestType === variableName ? '' : '500')
-        ),
+        ...forestTypes.map((forestType) => datum(forestType, 'intermediate_phase', forestType === variableName ? '' : '500')),
       ],
       expected: undefined,
       name: `${equalToSum}: empty ${variableName} intermediate phase is valid`,

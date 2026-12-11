@@ -40,23 +40,21 @@ export const getLastPublishedData = async (props: Props, client: BaseProtocol = 
 
   // Build an array of {cycleName; data} object for every cycle.
   const dataArray = await Promise.all(
-    Object.entries(cycleCountries).map<Promise<{ cycleName: CycleName; data: RecordAssessmentData }>>(
-      async ([cycleName, countryIsos]) => {
-        const cycle = Assessments.getCycle({ assessment, cycleName: cycleName as CycleName })
-        const params = {
-          assessment,
-          cycle,
-          countryISOs: countryIsos,
-          excludeOdpTable,
-          tableNames,
-          variables,
-          columns,
-          mergeOdp,
-        }
-        const data = await getData(params, client)
-        return { cycleName: cycleName as CycleName, data }
+    Object.entries(cycleCountries).map<Promise<{ cycleName: CycleName; data: RecordAssessmentData }>>(async ([cycleName, countryIsos]) => {
+      const cycle = Assessments.getCycle({ assessment, cycleName: cycleName as CycleName })
+      const params = {
+        assessment,
+        cycle,
+        countryISOs: countryIsos,
+        excludeOdpTable,
+        tableNames,
+        variables,
+        columns,
+        mergeOdp,
       }
-    )
+      const data = await getData(params, client)
+      return { cycleName: cycleName as CycleName, data }
+    })
   )
 
   // Build response RecordAssessmentData.

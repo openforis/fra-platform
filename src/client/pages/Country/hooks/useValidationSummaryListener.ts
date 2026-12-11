@@ -54,8 +54,7 @@ export const useValidationSummaryListener = (): void => {
             NationalDataPointValidationActions.updateValidations.match(action) ||
             NationalDataPointValidationActions.deleteValidation.match(action)
           ) {
-            const nationalDataPointValidations =
-              validations.nationalDataPoints?.[assessmentName]?.[cycleName]?.[countryIso]
+            const nationalDataPointValidations = validations.nationalDataPoints?.[assessmentName]?.[cycleName]?.[countryIso]
             if (Objects.isNil(nationalDataPointValidations)) return
 
             props.nationalDataPointValidations = nationalDataPointValidations

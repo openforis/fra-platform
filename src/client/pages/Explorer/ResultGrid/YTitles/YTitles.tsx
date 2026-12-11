@@ -45,10 +45,7 @@ const YTitles: React.FC<Props> = (props) => {
           </DataCell>
 
           {axisType === AxisType.countries && (
-            <CountryOptionTitles
-              countryOptionFields={countryOptionFields}
-              hasSecondaryXVariable={hasSecondaryXVariable}
-            />
+            <CountryOptionTitles countryOptionFields={countryOptionFields} hasSecondaryXVariable={hasSecondaryXVariable} />
           )}
         </React.Fragment>
       ))}

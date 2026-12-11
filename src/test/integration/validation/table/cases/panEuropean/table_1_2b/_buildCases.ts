@@ -10,11 +10,7 @@ type Props = {
 
 const tableName = 'table_1_2b'
 const colName = 'growing_stock_1990'
-const forestTypes: Array<VariableName> = [
-  'predominantly_coniferous_forest',
-  'predominantly_broadleaved_forest',
-  'mixed_forest',
-]
+const forestTypes: Array<VariableName> = ['predominantly_coniferous_forest', 'predominantly_broadleaved_forest', 'mixed_forest']
 
 const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   colName,
@@ -23,8 +19,7 @@ const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   variableName,
 })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  forestTypes.map((forestType, index) => datum(forestType, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => forestTypes.map((forestType, index) => datum(forestType, raws[index]))
 
 const growingStock = (raw: string): NodeUpdate => ({
   colName: 'total',
@@ -91,10 +86,7 @@ export const buildCases = (props: Props): Array<TableValidationTestCase> => {
     // Empty forest types are left out of the sum
     {
       cell,
-      data: [
-        growingStock('1000'),
-        ...forestTypes.map((forestType) => datum(forestType, forestType === variableName ? '' : '500')),
-      ],
+      data: [growingStock('1000'), ...forestTypes.map((forestType) => datum(forestType, forestType === variableName ? '' : '500'))],
       expected: undefined,
       name: `${equalToSum}: empty ${variableName} is valid`,
     },

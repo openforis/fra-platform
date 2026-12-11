@@ -72,19 +72,13 @@ const CountrySelect: React.FC = () => {
           <h4>{t('common.countries')}</h4>
         </div>
         <MediaQuery minWidth={Breakpoints.laptop}>
-          <InputText
-            ref={inputRef}
-            bordered
-            onChange={filterCountriesThrottle}
-            placeholder={t('emoji.picker.search')}
-          />
+          <InputText ref={inputRef} bordered onChange={filterCountriesThrottle} placeholder={t('emoji.picker.search')} />
           <ButtonCheckBox
             checked={selection.countryISOs.length > 0 && selection.countryISOs.length === countries.length}
             className="btn-all"
             label={t(selection.countryISOs.length > 0 ? 'common.unselectAll' : 'common.selectAll')}
             onClick={(): void => {
-              const countryISOs: Array<string> =
-                selection.countryISOs.length > 0 ? [] : countries.map((country) => country.countryIso)
+              const countryISOs: Array<string> = selection.countryISOs.length > 0 ? [] : countries.map((country) => country.countryIso)
               updateSelection(countryISOs)
             }}
             variant={ButtonCheckboxVariant.checkbox}

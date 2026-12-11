@@ -18,8 +18,7 @@ export const canEditUserRoleProps = (props: Props): boolean => {
 
   const isISOCountry = Areas.isISOCountry(countryIso)
 
-  const targetUserHasRoleProps =
-    isTargetAlternateNationalCorrespondent || isTargetCollaborator || isTargetNationalCorrespondent
+  const targetUserHasRoleProps = isTargetAlternateNationalCorrespondent || isTargetCollaborator || isTargetNationalCorrespondent
 
   return isISOCountry && (isAdministrator || isSelf) && targetUserHasRoleProps
 }

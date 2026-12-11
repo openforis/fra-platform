@@ -51,10 +51,7 @@ export const updateYear = async (props: Props, client: BaseProtocol = DB): Promi
       countryIso,
       user,
     }
-    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog(
-      { activityLog, assessment, cycle },
-      t
-    )
+    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
 
     await CountryService.updateLastEdit({ assessment, cycle, country, user, lastEditOdp: true, lastUpdateTimestamp }, t)
 
@@ -62,10 +59,7 @@ export const updateYear = async (props: Props, client: BaseProtocol = DB): Promi
     const { name: assessmentName } = assessment.props
     const { name: cycleName } = cycle
     const odpDeleteEvent = Sockets.getODPDeleteEvent({ assessmentName, cycleName, countryIso })
-    SocketServer.emitToCountryRooms(
-      { countryIso, cycle, eventName: odpDeleteEvent },
-      { countryIso, year: originalDataPoint.year }
-    )
+    SocketServer.emitToCountryRooms({ countryIso, cycle, eventName: odpDeleteEvent }, { countryIso, year: originalDataPoint.year })
 
     // --- 4 Update dependents
     const commonProps = { assessment, cycle, user }

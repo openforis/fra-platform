@@ -34,10 +34,7 @@ const classWithForestPercent = {
 test.describe('National data point: forest characteristics - success', () => {
   test.use({ ndpSeeds: [{ countryIso, nationalClasses: [classWithForestPercent], year: seededYear }] })
 
-  test('NC fills the forest characteristics percentages and clears the error left by 1a', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('NC fills the forest characteristics percentages and clears the error left by 1a', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 

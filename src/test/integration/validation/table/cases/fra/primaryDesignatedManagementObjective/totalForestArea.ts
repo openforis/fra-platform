@@ -26,8 +26,7 @@ const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   variableName,
 })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(category, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(category, raws[index]))
 
 const forestArea = (raw: string): NodeUpdate => ({
   colName,
@@ -37,9 +36,7 @@ const forestArea = (raw: string): NodeUpdate => ({
 })
 
 const invalid = {
-  messages: [
-    { key: 'generalValidation.forestSumAreaExceedsExtentOfForest', name: ValidatorName.sumNotGreaterThanForest },
-  ],
+  messages: [{ key: 'generalValidation.forestSumAreaExceedsExtentOfForest', name: ValidatorName.sumNotGreaterThanForest }],
   valid: false,
 }
 

@@ -84,10 +84,7 @@ const accept = async (page: Page, seed: AcceptSeed): Promise<void> => {
   const registerResponse = await page.request.post(ApiEndPoint.Auth.login(), {
     multipart: { email, invitationUuid, password, password2: password },
   })
-  expect(
-    registerResponse.ok(),
-    `Register failed: ${registerResponse.status()} ${await registerResponse.text()}`
-  ).toBeTruthy()
+  expect(registerResponse.ok(), `Register failed: ${registerResponse.status()} ${await registerResponse.text()}`).toBeTruthy()
 
   const acceptUrl = `${ApiEndPoint.User.invitationAccept()}?${new URLSearchParams({ invitationUuid }).toString()}`
   const acceptResponse = await page.request.post(acceptUrl, { multipart: defaultRoleProps })

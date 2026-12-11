@@ -96,12 +96,7 @@ const TablePaginated = <Datum extends object>(props: Props<Datum>): React.ReactE
         </DataGrid>
       </div>
 
-      <Paginator
-        limit={limit}
-        marginPagesDisplayed={marginPagesDisplayed}
-        pageRangeDisplayed={pageRangeDisplayed}
-        path={path}
-      />
+      <Paginator limit={limit} marginPagesDisplayed={marginPagesDisplayed} pageRangeDisplayed={pageRangeDisplayed} path={path} />
 
       {counter.show && <Count counter={counter} path={path} />}
     </div>

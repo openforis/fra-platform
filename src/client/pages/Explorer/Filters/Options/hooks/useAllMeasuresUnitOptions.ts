@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Objects } from 'utils/objects'
-
 import { MeasureName } from 'meta/measurement/measure'
 import { UnitName } from 'meta/measurement/unitName'
+import { Objects } from 'utils/objects'
 
 import { useExplorerSectionMetadata } from 'client/store/explorer/metadata/hooks/metadata'
 import { Option } from 'client/components/Inputs/Select'

@@ -100,8 +100,7 @@ const ResultsTable: React.FC<{ tableName: string }> = ({ tableName }) => {
                         variable={variableName}
                       />
                     )}
-                    {unit === null &&
-                      getColumnLabelKeys(String(columnName), sectionName, assessmentName).map((key) => `${t(key)} `)}
+                    {unit === null && getColumnLabelKeys(String(columnName), sectionName, assessmentName).map((key) => `${t(key)} `)}
                   </th>
                 )
               })}
@@ -153,9 +152,7 @@ const ResultsTable: React.FC<{ tableName: string }> = ({ tableName }) => {
                     })
                     return (
                       <td key={`${countryIso}${columnKey || columnName}`} className="fra-table__cell">
-                        <div className="number-input__readonly-view">
-                          {convertValue(value, unit ?? baseUnit, units[variableName])}
-                        </div>
+                        <div className="number-input__readonly-view">{convertValue(value, unit ?? baseUnit, units[variableName])}</div>
                       </td>
                     )
                   })}
@@ -173,9 +170,7 @@ const ResultsTable: React.FC<{ tableName: string }> = ({ tableName }) => {
 
                       return (
                         <td key={`${countryIso}${columnKey || column}`} className="fra-table__cell">
-                          <div className="number-input__readonly-view">
-                            {convertValue(value, baseUnit, units[variable])}
-                          </div>
+                          <div className="number-input__readonly-view">{convertValue(value, baseUnit, units[variable])}</div>
                         </td>
                       )
                     })

@@ -87,12 +87,7 @@ const Tutorials: React.FC = () => {
 
               <div>{t(resource.labelKey)}</div>
 
-              <a
-                className={linkClassName}
-                href={resource.url[lang] ?? resource.url.en}
-                rel="noreferrer"
-                target="_blank"
-              >
+              <a className={linkClassName} href={resource.url[lang] ?? resource.url.en} rel="noreferrer" target="_blank">
                 <Icon name={IconName.video} />
                 {t('tutorial.watch')}
               </a>

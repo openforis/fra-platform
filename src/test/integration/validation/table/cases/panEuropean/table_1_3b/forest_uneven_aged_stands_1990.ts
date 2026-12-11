@@ -10,18 +10,11 @@ const variableName = 'forest_uneven_aged_stands_1990'
 const cell = { colName, tableName, variableName }
 // The area carries the forest area formula, the other columns carry the volume formula
 const volumeCell = { ...cell, colName: 'total_volume' }
-const diameterClasses: Array<ColName> = [
-  'less_or_equal_20_cm',
-  '_21_40_cm',
-  '_41_60_cm',
-  'greater_60_cm',
-  'unspecified',
-]
+const diameterClasses: Array<ColName> = ['less_or_equal_20_cm', '_21_40_cm', '_41_60_cm', 'greater_60_cm', 'unspecified']
 
 const datum = (raw: string, col = colName): NodeUpdate => ({ ...cell, colName: col, value: { raw } })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  diameterClasses.map((diameterClass, index) => datum(raws[index], diameterClass))
+const data = (raws: Array<string>): Array<NodeUpdate> => diameterClasses.map((diameterClass, index) => datum(raws[index], diameterClass))
 
 const forestArea = (raw: string): NodeUpdate => ({
   colName: 'area',

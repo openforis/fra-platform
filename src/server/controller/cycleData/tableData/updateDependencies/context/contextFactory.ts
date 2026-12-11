@@ -39,8 +39,7 @@ export class ContextFactory extends BaseContextBuilder {
     if (!isODP) return true
     if (!isODPVariable(cycle, variable)) return true
     if (tableName === TableNames.extentOfForest) return false
-    if (tableName === TableNames.forestCharacteristics)
-      return !country.props?.forestCharacteristics?.useOriginalDataPoint
+    if (tableName === TableNames.forestCharacteristics) return !country.props?.forestCharacteristics?.useOriginalDataPoint
 
     return true
   }
@@ -109,9 +108,7 @@ export class ContextFactory extends BaseContextBuilder {
       }
     })
 
-    return Boolean(
-      dependants.find((dependant) => dependant.variableName === variableName && dependant.tableName === tableName)
-    )
+    return Boolean(dependants.find((dependant) => dependant.variableName === variableName && dependant.tableName === tableName))
   }
 
   async #initQueue(): Promise<void> {

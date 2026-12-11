@@ -1,12 +1,6 @@
 import { ExpressionContext } from '../../context'
 import { ExpressionFunction } from '../../function'
-import {
-  CallExpression,
-  ExpressionNodeEvaluator,
-  ExpressionNodeType,
-  IdentifierExpression,
-  MemberExpression,
-} from '../../node'
+import { CallExpression, ExpressionNodeEvaluator, ExpressionNodeType, IdentifierExpression, MemberExpression } from '../../node'
 import { getGlobalObjectProperty } from '../global'
 
 export class CallEvaluator<C extends ExpressionContext> extends ExpressionNodeEvaluator<C, CallExpression> {

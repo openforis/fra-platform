@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { Cycle } from 'meta/assessment/cycle'
 import { Section } from 'meta/assessment/section'
+import { Objects } from 'utils/objects'
 
 const cloneProps = (props: { cycleSource: Cycle; cycleTarget: Cycle; section: Section }): Section['props'] => {
   const { cycleSource, cycleTarget, section } = props
@@ -14,8 +13,7 @@ const cloneProps = (props: { cycleSource: Cycle; cycleTarget: Cycle; section: Se
 
   if (!Objects.isNil(_props.anchors?.[cycleSourceUuid]))
     _props.anchors[cycleTargetUuid] = Objects.cloneDeep(_props.anchors[cycleSourceUuid])
-  if (!Objects.isNil(_props.labels?.[cycleSourceUuid]))
-    _props.labels[cycleTargetUuid] = Objects.cloneDeep(_props.labels[cycleSourceUuid])
+  if (!Objects.isNil(_props.labels?.[cycleSourceUuid])) _props.labels[cycleTargetUuid] = Objects.cloneDeep(_props.labels[cycleSourceUuid])
 
   return _props
 }

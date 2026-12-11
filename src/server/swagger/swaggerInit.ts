@@ -71,9 +71,5 @@ export const swaggerInit = (app: Express): void => {
 
   app.use('/api-docs', swaggerUi.serveFiles(null, commonUiOptions), swaggerUi.setup(null, commonUiOptions))
 
-  app.use(
-    '/panEuropean-api-docs',
-    swaggerUi.serveFiles(null, panEuropeanUiOptions),
-    swaggerUi.setup(null, panEuropeanUiOptions)
-  )
+  app.use('/panEuropean-api-docs', swaggerUi.serveFiles(null, panEuropeanUiOptions), swaggerUi.setup(null, panEuropeanUiOptions))
 }

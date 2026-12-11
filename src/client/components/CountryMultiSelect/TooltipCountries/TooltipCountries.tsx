@@ -34,10 +34,7 @@ const TooltipCountries: React.FC<PropsTooltipCountries> = (props) => {
         place="bottom-start"
       >
         {!hasError && (
-          <div
-            className="regions-container"
-            style={{ gridTemplateColumns: `repeat(${regionGroups.length},max-content)` }}
-          >
+          <div className="regions-container" style={{ gridTemplateColumns: `repeat(${regionGroups.length},max-content)` }}>
             {regionGroups.map(({ label }) => (
               <div key={label} className="region-title">
                 {label}

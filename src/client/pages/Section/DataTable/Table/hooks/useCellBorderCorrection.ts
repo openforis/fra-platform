@@ -1,8 +1,7 @@
 import { MutableRefObject, useEffect } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { Row } from 'meta/assessment/row'
+import { Objects } from 'utils/objects'
 
 import { getDataGridElementMatrix } from 'client/components/DataGrid/utils'
 

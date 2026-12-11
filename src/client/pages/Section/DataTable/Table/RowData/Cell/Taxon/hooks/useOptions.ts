@@ -1,9 +1,8 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { NodeValue } from 'meta/assessment/node'
 import { Taxon } from 'meta/extData/taxon'
+import { Objects } from 'utils/objects'
 
 import { Option } from 'client/components/Inputs/Select'
 import { CURRENT_NODE_OPTION_VALUE } from 'client/pages/Section/DataTable/Table/RowData/Cell/Taxon/types'
@@ -30,9 +29,7 @@ export const useOptions = (props: Props): Returned => {
     if (Objects.isEmpty(nodeValue?.raw)) return options
     if (Objects.isEmpty(inputValue)) return options
 
-    const isCurrentNodeInOptions = options.some(
-      (option) => option.value === nodeValue.taxonCode || option.label === nodeValue.raw
-    )
+    const isCurrentNodeInOptions = options.some((option) => option.value === nodeValue.taxonCode || option.label === nodeValue.raw)
     if (isCurrentNodeInOptions) return options
 
     const currentNodeOption = {

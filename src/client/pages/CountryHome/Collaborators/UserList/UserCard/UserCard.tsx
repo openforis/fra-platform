@@ -1,6 +1,5 @@
 import './UserCard.scss'
 import React from 'react'
-
 import classNames from 'classnames'
 
 import { CountryIso } from 'meta/area/countryIso'

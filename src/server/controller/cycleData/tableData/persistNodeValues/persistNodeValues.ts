@@ -91,14 +91,8 @@ export const persistNodeValues = async (props: Props, client: BaseProtocol = DB)
       const propsEvent = { countryIso, assessmentName, cycleName }
       const nodeUpdateEvent = Sockets.getNodeValuesUpdateEvent(propsEvent)
       const nodeUpdatesPersisted: NodeUpdates = { assessmentName, cycleName, countryIso, nodes: persistedNodes }
-      const nodeUpdatesMirrorReset = await resetMirrorNodes(
-        { assessment, cycle, nodeUpdates: nodeUpdatesPersisted },
-        client
-      )
-      SocketServer.emitToCountryRooms(
-        { countryIso, cycle, eventName: nodeUpdateEvent, socketId },
-        { nodeUpdates: nodeUpdatesMirrorReset }
-      )
+      const nodeUpdatesMirrorReset = await resetMirrorNodes({ assessment, cycle, nodeUpdates: nodeUpdatesPersisted }, client)
+      SocketServer.emitToCountryRooms({ countryIso, cycle, eventName: nodeUpdateEvent, socketId }, { nodeUpdates: nodeUpdatesMirrorReset })
       await CountryService.updateLastEdit({ assessment, cycle, country, user, lastUpdateTimestamp }, client)
 
       // schedule dependencies update

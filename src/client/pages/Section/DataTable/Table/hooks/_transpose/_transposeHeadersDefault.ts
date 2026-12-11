@@ -1,8 +1,7 @@
-import { Objects } from 'utils/objects'
-
 import { Col, ColType } from 'meta/assessment/col'
 import { Labels } from 'meta/assessment/labels'
 import { Row } from 'meta/assessment/row'
+import { Objects } from 'utils/objects'
 
 import { ColHeader } from 'client/pages/Section/DataTable/Table/types'
 

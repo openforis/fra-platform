@@ -78,11 +78,7 @@ const ForestCharacteristicsRow: React.FC<Props> = (props) => {
   return (
     <tr className={classNameRowComments}>
       <th className="fra-table__category-cell">
-        {displayHistory ? (
-          <ODPDiffText originalDataPoint={originalDataPoint} path={['nationalClasses', index, 'name']} />
-        ) : (
-          name
-        )}
+        {displayHistory ? <ODPDiffText originalDataPoint={originalDataPoint} path={['nationalClasses', index, 'name']} /> : name}
       </th>
 
       <th className="fra-table__calculated-sub-cell fra-table__divider">
@@ -96,11 +92,7 @@ const ForestCharacteristicsRow: React.FC<Props> = (props) => {
       >
         {displayHistory ? (
           <div className="odp-percent-diff">
-            <ODPDiffText
-              format="percent"
-              originalDataPoint={originalDataPoint}
-              path={['nationalClasses', index, 'forestNaturalPercent']}
-            />
+            <ODPDiffText format="percent" originalDataPoint={originalDataPoint} path={['nationalClasses', index, 'forestNaturalPercent']} />
             <span>%</span>
           </div>
         ) : (

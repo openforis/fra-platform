@@ -1,6 +1,5 @@
 import './History.scss'
 import React, { useMemo } from 'react'
-
 import classNames from 'classnames'
 
 import { CountryIso } from 'meta/area/countryIso'

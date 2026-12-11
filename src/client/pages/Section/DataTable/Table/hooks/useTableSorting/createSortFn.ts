@@ -1,6 +1,3 @@
-import { Numbers } from 'utils/numbers'
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { AssessmentName } from 'meta/assessment/assessment'
 import { ColName } from 'meta/assessment/col'
@@ -9,6 +6,8 @@ import { Row } from 'meta/assessment/row'
 import { Table } from 'meta/assessment/table'
 import { RecordAssessmentData } from 'meta/data/recordData'
 import { RecordAssessmentDatas } from 'meta/data/recordDatas'
+import { Numbers } from 'utils/numbers'
+import { Objects } from 'utils/objects'
 
 import { SortOrder } from './types'
 

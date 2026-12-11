@@ -1,4 +1,5 @@
 import { ActionReducerMapBuilder } from '@reduxjs/toolkit'
+
 import { Objects } from 'utils/objects'
 
 import { setOptionsProperty } from 'client/store/geo/layers/actions/setOptionsProperty'

@@ -38,10 +38,7 @@ test.describe('National data point: metadata - success', () => {
     await expect(NDPDomUtils.getCommentsValidationError(page)).not.toBeVisible({ timeout: Timeouts.extraLong })
   })
 
-  test('NC enters a valid link in the data source reference and sees no validation errors', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('NC enters a valid link in the data source reference and sees no validation errors', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 

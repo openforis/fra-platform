@@ -46,10 +46,7 @@ export const persistNodeValuesEstimated = async (props: Props): Promise<void> =>
 
   await DB.tx(async (client) => {
     await persistNodeValues(getPersistNodeValuesProps(props), client)
-    const estimationCreated = await NodeValueEstimationRepository.create(
-      { assessment, countryIso, cycle, estimation },
-      client
-    )
+    const estimationCreated = await NodeValueEstimationRepository.create({ assessment, countryIso, cycle, estimation }, client)
     const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog(
       { activityLog: getActivityLog(props, estimationCreated), assessment, cycle },
       client

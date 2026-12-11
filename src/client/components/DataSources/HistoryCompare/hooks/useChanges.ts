@@ -4,11 +4,7 @@ import * as Diff from 'diff'
 import { ChangeObject } from 'diff'
 
 import { DataSourceDescription } from 'meta/assessment/description/dataSourceDescription'
-import {
-  DataSource,
-  DataSourceHistoryCompare,
-  DataSourceNotApplicable,
-} from 'meta/assessment/descriptionValue/dataSource'
+import { DataSource, DataSourceHistoryCompare, DataSourceNotApplicable } from 'meta/assessment/descriptionValue/dataSource'
 import { DataSources } from 'meta/assessment/descriptionValue/dataSources'
 
 import { PropsDataSources } from 'client/components/DataSources/types'

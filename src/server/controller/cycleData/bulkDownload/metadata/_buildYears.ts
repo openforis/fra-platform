@@ -1,9 +1,5 @@
 import { BulkDownloadFileYearsBuilderConstructor } from 'server/controller/cycleData/bulkDownload/metadata/_tables/_fileYearsBuilder'
-import {
-  BulkDownloadFile,
-  BulkDownloadRow,
-  PropsBulkDownloadFileBuilder,
-} from 'server/controller/cycleData/bulkDownload/types'
+import { BulkDownloadFile, BulkDownloadRow, PropsBulkDownloadFileBuilder } from 'server/controller/cycleData/bulkDownload/types'
 
 type Props = PropsBulkDownloadFileBuilder & {
   builders: Array<BulkDownloadFileYearsBuilderConstructor>
@@ -14,18 +10,7 @@ type Props = PropsBulkDownloadFileBuilder & {
 }
 
 export const buildYears = (props: Props): Array<BulkDownloadFile> => {
-  const {
-    assessment,
-    builders,
-    cycle,
-    fileName,
-    i18n,
-    includeClimaticDomain,
-    includeDeskStudy,
-    includeFlag,
-    tables,
-    years,
-  } = props
+  const { assessment, builders, cycle, fileName, i18n, includeClimaticDomain, includeDeskStudy, includeFlag, tables, years } = props
 
   // init main file
   const file: BulkDownloadFile = {

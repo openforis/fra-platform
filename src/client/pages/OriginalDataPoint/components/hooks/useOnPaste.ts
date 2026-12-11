@@ -30,15 +30,7 @@ export const useOnPaste = (props: Props): ((propsCallback: PropsCallback) => Ori
       const { colIndex, event } = propsCallback
 
       const rawPastedData = readPasteClipboard(event, 'string')
-      const { updatedOdp } = handlePaste(
-        columns,
-        allowedClass,
-        originalDataPoint,
-        allowGrow,
-        rawPastedData,
-        index,
-        colIndex
-      )
+      const { updatedOdp } = handlePaste(columns, allowedClass, originalDataPoint, allowGrow, rawPastedData, index, colIndex)
 
       return updatedOdp
     },

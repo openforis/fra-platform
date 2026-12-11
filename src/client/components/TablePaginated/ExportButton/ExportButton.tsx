@@ -26,13 +26,7 @@ const ExportButton: React.FC<Props> = (props) => {
 
   return (
     <div className="table-paginated-export-button">
-      <Link
-        aria-disabled={disabled}
-        className={className}
-        tabIndex={disabled ? -1 : undefined}
-        target="_blank"
-        to={exportUrl}
-      >
+      <Link aria-disabled={disabled} className={className} tabIndex={disabled ? -1 : undefined} target="_blank" to={exportUrl}>
         <Icon name={IconName.hitDown} />
         CSV
       </Link>

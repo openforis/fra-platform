@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { RecordCountryData } from 'meta/data/recordData'
+import { Objects } from 'utils/objects'
 
 export const mergeRecordTableData = (data: RecordCountryData, newData: RecordCountryData): RecordCountryData => {
   return Object.keys(newData).reduce<RecordCountryData>((acc, countryIso: CountryIso) => {

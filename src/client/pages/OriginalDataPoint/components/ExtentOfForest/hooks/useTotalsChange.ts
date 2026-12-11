@@ -1,11 +1,10 @@
 import { useMemo } from 'react'
-
 import * as Diff from 'diff'
 import { Change } from 'diff'
-import { Numbers } from 'utils/numbers'
-import { Objects } from 'utils/objects'
 
 import { ODPs } from 'meta/assessment/odps'
+import { Numbers } from 'utils/numbers'
+import { Objects } from 'utils/objects'
 
 import { useLastApprovedOriginalDataPoint } from 'client/store/data/history/hooks/lastApprovedOriginalDataPoint'
 import { useODPDisplayHistory } from 'client/pages/OriginalDataPoint/components/hooks/useODPDisplayHistory'
@@ -39,9 +38,7 @@ export const useTotalsChange = (props: Props): Returned => {
 
     const canCalculate = !Objects.isEmpty(originalDataPointHistory)
 
-    const totalAreaPrev = canCalculate
-      ? Numbers.format(ODPs.calcTotalArea({ originalDataPoint: originalDataPointHistory }))
-      : ''
+    const totalAreaPrev = canCalculate ? Numbers.format(ODPs.calcTotalArea({ originalDataPoint: originalDataPointHistory })) : ''
     const totalArea = Diff.diffLines(totalAreaPrev ?? '', totalAreaCurrent ?? '')
 
     const totalForestPercentAreaPrev = canCalculate
@@ -49,15 +46,11 @@ export const useTotalsChange = (props: Props): Returned => {
       : ''
     const totalForestPercentArea = Diff.diffLines(totalForestPercentAreaPrev ?? '', totalForestPercentAreaCurrent ?? '')
 
-    const totalLandAreaPrev = canCalculate
-      ? Numbers.format(ODPs.calcTotalLandArea({ originalDataPoint: originalDataPointHistory }))
-      : ''
+    const totalLandAreaPrev = canCalculate ? Numbers.format(ODPs.calcTotalLandArea({ originalDataPoint: originalDataPointHistory })) : ''
     const totalLandArea = Diff.diffLines(totalLandAreaPrev ?? '', totalLandAreaCurrent ?? '')
 
     const totalOtherWoodedLandPercentAreaPrev = canCalculate
-      ? Numbers.format(
-          ODPs.calcTotalFieldArea({ originalDataPoint: originalDataPointHistory, field: 'otherWoodedLandPercent' })
-        )
+      ? Numbers.format(ODPs.calcTotalFieldArea({ originalDataPoint: originalDataPointHistory, field: 'otherWoodedLandPercent' }))
       : ''
     const totalOtherWoodedLandPercentArea = Diff.diffLines(
       totalOtherWoodedLandPercentAreaPrev ?? '',

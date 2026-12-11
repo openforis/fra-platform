@@ -23,8 +23,7 @@ const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   variableName,
 })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  climaticDomains.map((climaticDomain, index) => datum(climaticDomain, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => climaticDomains.map((climaticDomain, index) => datum(climaticDomain, raws[index]))
 
 const primaryForest = (raw: string): NodeUpdate => ({
   colName,
@@ -33,10 +32,7 @@ const primaryForest = (raw: string): NodeUpdate => ({
   variableName: 'primaryForest',
 })
 
-const differentFromPrimaryForest = (
-  parentValue: number,
-  categoriesSum: number
-): TableValidationTestCase['expected'] => ({
+const differentFromPrimaryForest = (parentValue: number, categoriesSum: number): TableValidationTestCase['expected'] => ({
   messages: [
     {
       key: 'generalValidation.sumSubCategoriesNotEqualToParent',

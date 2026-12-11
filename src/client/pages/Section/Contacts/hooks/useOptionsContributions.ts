@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Objects } from 'utils/objects'
-
 import { Labels } from 'meta/assessment/labels'
 import { SubSections } from 'meta/assessment/subSections'
+import { Objects } from 'utils/objects'
 
 import { useAssessment } from 'client/store/meta/hooks/assessments'
 import { useCycle } from 'client/store/meta/hooks/cycles'
@@ -22,10 +21,7 @@ export const useOptionsContributions = (): Returned => {
   return useMemo<Returned>(() => {
     const optionGroups = sections.map<OptionsGroup>((section) => {
       const options = section.subSections.map<Option>((subSection) => {
-        const anchor = t(
-          SubSections.getAnchorLabel({ assessment, cycle, subSection }),
-          SubSections.getAnchor({ cycle, subSection })
-        )
+        const anchor = t(SubSections.getAnchorLabel({ assessment, cycle, subSection }), SubSections.getAnchor({ cycle, subSection }))
         const _label = Labels.getCycleLabel({ cycle, labels: subSection.props.labels, t })
         const label = t(`${Objects.isEmpty(anchor) ? '' : `${anchor} `}${_label}`)
         const value = subSection.uuid

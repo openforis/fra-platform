@@ -14,10 +14,7 @@ type Props = {
   cycle: Cycle
 }
 
-export const getInfo = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<HistoryLastApprovedInfo | undefined> => {
+export const getInfo = async (props: Props, client: BaseProtocol = DB): Promise<HistoryLastApprovedInfo | undefined> => {
   const { assessment, countryIso, cycle } = props
 
   const country = await CountryRepository.getOne({ assessment, cycle, countryIso }, client)

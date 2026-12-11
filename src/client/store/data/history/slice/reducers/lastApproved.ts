@@ -1,4 +1,5 @@
 import { ActionReducerMapBuilder } from '@reduxjs/toolkit'
+
 import { Objects } from 'utils/objects'
 
 import { toggleLastApproved } from 'client/store/data/history/actions/lastApproved'

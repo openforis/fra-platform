@@ -19,10 +19,7 @@ const getCountries = createSelector(
 )
 
 const getCountry = createSelector(
-  [
-    getCountries,
-    (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, countryIso: CountryIso) => countryIso,
-  ],
+  [getCountries, (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, countryIso: CountryIso) => countryIso],
   (countries, countryIso: CountryIso) => {
     return countries[countryIso]
   }

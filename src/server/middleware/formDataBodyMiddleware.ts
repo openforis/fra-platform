@@ -1,4 +1,5 @@
 import { RequestHandler } from 'express'
+
 import { Objects } from 'utils/objects'
 
 export const parseBody: RequestHandler = (req, _res, next) => {

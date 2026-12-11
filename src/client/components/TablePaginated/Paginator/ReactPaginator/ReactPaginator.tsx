@@ -1,10 +1,7 @@
 import React from 'react'
 import ReactPaginate, { ReactPaginateProps } from 'react-paginate'
 
-export type PaginatorProps = Pick<
-  ReactPaginateProps,
-  'forcePage' | 'marginPagesDisplayed' | 'pageCount' | 'pageRangeDisplayed'
-> & {
+export type PaginatorProps = Pick<ReactPaginateProps, 'forcePage' | 'marginPagesDisplayed' | 'pageCount' | 'pageRangeDisplayed'> & {
   className: string
   onPageChange(pageNumber: number): void
 }

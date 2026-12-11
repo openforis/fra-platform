@@ -8,12 +8,7 @@ const tooltips = [TooltipId.black, TooltipId.error, TooltipId.info, TooltipId.su
 
 const Tooltips: React.FC = () => (
   <div className="tooltip-container">
-    <Tooltip
-      className={TooltipId.info}
-      classNameArrow={`${TooltipId.info}-arrow`}
-      clickable
-      id={TooltipId.infoClickable}
-    />
+    <Tooltip className={TooltipId.info} classNameArrow={`${TooltipId.info}-arrow`} clickable id={TooltipId.infoClickable} />
 
     {tooltips.map((tooltip) => {
       return <Tooltip key={tooltip} className={tooltip} classNameArrow={`${tooltip}-arrow`} id={tooltip} />

@@ -52,9 +52,7 @@ const _sortItems = (
   [...items]
     .sort(_compareFn(property, direction, language))
     .map((item) =>
-      Objects.isEmpty(item.children)
-        ? item
-        : { ...item, children: _sortItems(item.children, property, direction, language) }
+      Objects.isEmpty(item.children) ? item : { ...item, children: _sortItems(item.children, property, direction, language) }
     )
 
 export const useSortFn = (path: string): ItemsFn => {

@@ -37,9 +37,7 @@ const VariableSelect: React.FC<{ variables: Array<Row> }> = ({ variables }) => {
   const subSection = useSection(sectionName)
 
   // Hide "dynamic" variables - they don't have a label
-  const visibleVariables = variables.filter(
-    (variable) => !!Labels.getCycleLabel({ cycle, labels: variable.cols[0].props.labels, t })
-  )
+  const visibleVariables = variables.filter((variable) => !!Labels.getCycleLabel({ cycle, labels: variable.cols[0].props.labels, t }))
 
   const updateSelection = (variablesUpdate: Array<string>): void => {
     const selectionUpdate: DataExportSelection = {
@@ -65,11 +63,7 @@ const VariableSelect: React.FC<{ variables: Array<Row> }> = ({ variables }) => {
       <div className="export__form-section-header select-all">
         <div className="title-container">
           <h4>{t(Heading[assessmentName])}</h4>
-          <DefinitionLink
-            anchor={subSection.props.anchors[cycle.uuid]}
-            document="tad"
-            title={`(${t('definition.definitionLabel')})`}
-          />
+          <DefinitionLink anchor={subSection.props.anchors[cycle.uuid]} document="tad" title={`(${t('definition.definitionLabel')})`} />
         </div>
         <MediaQuery minWidth={Breakpoints.laptop}>
           <ButtonCheckBox

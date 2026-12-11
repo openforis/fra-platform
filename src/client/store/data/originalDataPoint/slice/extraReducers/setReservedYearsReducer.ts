@@ -11,10 +11,7 @@ export const setReservedYearsReducer = (builder: ActionReducerMapBuilder<Origina
     state.reservedYears = payload
   })
 
-  builder.addCase(
-    getOriginalDataPointReservedYears.fulfilled,
-    (state, { payload }: PayloadAction<Array<ODPReservedYear>>) => {
-      state.reservedYears = payload
-    }
-  )
+  builder.addCase(getOriginalDataPointReservedYears.fulfilled, (state, { payload }: PayloadAction<Array<ODPReservedYear>>) => {
+    state.reservedYears = payload
+  })
 }

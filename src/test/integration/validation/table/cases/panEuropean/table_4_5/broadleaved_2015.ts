@@ -14,8 +14,7 @@ const categories: Array<ColName> = ['standing', 'lying']
 
 const datum = (raw: string, col = colName): NodeUpdate => ({ ...cell, colName: col, value: { raw } })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(raws[index], category))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(raws[index], category))
 
 const differentFromBroadleavedTotal = (valueRounded: string): TableValidationTestCase['expected'] => ({
   messages: [

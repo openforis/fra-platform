@@ -25,9 +25,6 @@ export const updateExternalDependents = async (props: Props, client: BaseProtoco
   const country = countriesMap[countryIso]
 
   if (country) {
-    await updateDependents(
-      { assessment, cycle, country, nodeUpdates, notifyClients, includeSourceNodes: true, user },
-      client
-    )
+    await updateDependents({ assessment, cycle, country, nodeUpdates, notifyClients, includeSourceNodes: true, user }, client)
   }
 }

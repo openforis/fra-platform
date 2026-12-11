@@ -35,18 +35,15 @@ export const useValidationErrors = (props: Props): DataSourceValidationErrorsRec
       return message
     }
 
-    return Object.entries(dataSourceValidations).reduce<DataSourceValidationErrorsRecord>(
-      (acc, [uuid, dataSourceValidation]) => {
-        acc[uuid] = {
-          reference: getReferenceErrors(dataSourceValidation),
-          type: getRequiredFieldError(dataSourceValidation, 'type'),
-          variables: getRequiredFieldError(dataSourceValidation, 'variables'),
-          year: getRequiredFieldError(dataSourceValidation, 'year'),
-        }
+    return Object.entries(dataSourceValidations).reduce<DataSourceValidationErrorsRecord>((acc, [uuid, dataSourceValidation]) => {
+      acc[uuid] = {
+        reference: getReferenceErrors(dataSourceValidation),
+        type: getRequiredFieldError(dataSourceValidation, 'type'),
+        variables: getRequiredFieldError(dataSourceValidation, 'variables'),
+        year: getRequiredFieldError(dataSourceValidation, 'year'),
+      }
 
-        return acc
-      },
-      {}
-    )
+      return acc
+    }, {})
   }, [canEditCycleData, dataSourceValidations, print, t])
 }

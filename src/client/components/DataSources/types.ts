@@ -13,11 +13,7 @@ import { UUID } from 'meta/uuid/uuid'
 
 import { Option } from 'client/components/Inputs/Select'
 
-export type DataSourceOnChange = (
-  dataSource: DataSource,
-  field: DataSourceEditableField,
-  fieldValue: string | Array<string>
-) => void
+export type DataSourceOnChange = (dataSource: DataSource, field: DataSourceEditableField, fieldValue: string | Array<string>) => void
 
 export type DataSourceOnDelete = (dataSource: DataSource) => void
 

@@ -212,21 +212,13 @@ export const totalForestAndOtherWoodedLand1990: Array<TableValidationTestCase> =
   },
   {
     cell: { ...cell, colName: 'other' },
-    data: [
-      datum(variableName, '1000', 'other'),
-      datum('forest_1990', '600', 'other'),
-      datum('other_wooded_land_1990', '400', 'other'),
-    ],
+    data: [datum(variableName, '1000', 'other'), datum('forest_1990', '600', 'other'), datum('other_wooded_land_1990', '400', 'other')],
     expected: undefined,
     name: `${ValidatorName.equalToSum}: other sum equal to the other total is valid`,
   },
   {
     cell: { ...cell, colName: 'other' },
-    data: [
-      datum(variableName, '1000', 'other'),
-      datum('forest_1990', '602', 'other'),
-      datum('other_wooded_land_1990', '400', 'other'),
-    ],
+    data: [datum(variableName, '1000', 'other'), datum('forest_1990', '602', 'other'), datum('other_wooded_land_1990', '400', 'other')],
     expected: differentFromTotal('1000.00'),
     name: `${ValidatorName.equalToSum}: other sum over the other total is invalid`,
   },

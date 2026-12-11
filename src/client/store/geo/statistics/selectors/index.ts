@@ -1,10 +1,10 @@
 import { createSelector } from '@reduxjs/toolkit'
-import { Objects } from 'utils/objects'
 
 import { ExtraEstimation } from 'meta/geo/extraEstimation/extraEstimation'
 import { LayerSectionKey } from 'meta/geo/layer/sectionKey'
 import { ProtectedAreaEstimations } from 'meta/geo/protectedArea/estimations'
 import { protectedAreaKeys } from 'meta/geo/protectedArea/sources'
+import { Objects } from 'utils/objects'
 
 import { GeoSliceName } from 'client/store/geo/slice/name'
 import { GeoStatisticsSliceName } from 'client/store/geo/statistics/slice/name'
@@ -25,18 +25,14 @@ const getExtraEstimation = createSelector(
   [
     getStatistics,
     (_state: RootState, sectionKey: LayerSectionKey): LayerSectionKey => sectionKey,
-    (_state: RootState, _sectionKey: LayerSectionKey, extraEstimation: ExtraEstimation): ExtraEstimation =>
-      extraEstimation,
+    (_state: RootState, _sectionKey: LayerSectionKey, extraEstimation: ExtraEstimation): ExtraEstimation => extraEstimation,
   ],
   (statisticsState, sectionKey, extraEstimation) => {
     return statisticsState?.extraEstimations?.[sectionKey]?.[extraEstimation]
   }
 )
 
-const getFra1aLandArea = createSelector(
-  getStatistics,
-  (statisticsState) => statisticsState?.forestEstimations?.data?.fra1aLandArea
-)
+const getFra1aLandArea = createSelector(getStatistics, (statisticsState) => statisticsState?.forestEstimations?.data?.fra1aLandArea)
 
 const emptyProtectedAreas: Partial<ProtectedAreaEstimations> = {}
 

@@ -1,6 +1,5 @@
-import { Promises } from 'utils/promises'
-
 import { Assessment } from 'meta/assessment/assessment'
+import { Promises } from 'utils/promises'
 
 import { RowRedisRepository } from 'server/cache/repository/row'
 import { SectionRedisRepository } from 'server/cache/repository/section'

@@ -89,9 +89,7 @@ const createMail = async (
   return { to, subject, text, html }
 }
 
-const getReviewerRecipients = async (props: {
-  assessments: Array<Assessment>
-}): Promise<RecordRecipientAssessmentCycleCountries> => {
+const getReviewerRecipients = async (props: { assessments: Array<Assessment> }): Promise<RecordRecipientAssessmentCycleCountries> => {
   const { assessments } = props
   const assessmentsByReviewer: RecordRecipientAssessmentCycleCountries = {}
 

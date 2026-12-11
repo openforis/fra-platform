@@ -8,12 +8,7 @@ const _toTableHtml = (rows: Array<Array<string>>): string => {
 }
 
 // Pastes the rows into the table starting at the given cell, going right and down
-export const pasteCells = async (
-  page: Page,
-  variableName: string,
-  colName: string,
-  rows: Array<Array<string>>
-): Promise<void> => {
+export const pasteCells = async (page: Page, variableName: string, colName: string, rows: Array<Array<string>>): Promise<void> => {
   const cellInput = cellLocator(page, variableName, colName).locator('input')
   await cellInput.click()
 

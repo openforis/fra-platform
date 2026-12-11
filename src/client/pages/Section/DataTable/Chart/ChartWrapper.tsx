@@ -1,10 +1,9 @@
 import './ChartWrapper.scss'
 import React, { useRef } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { Table } from 'meta/assessment/table'
 import { RecordAssessmentData } from 'meta/data/recordData'
+import { Objects } from 'utils/objects'
 
 import Chart from 'client/pages/Section/DataTable/Chart/Chart'
 

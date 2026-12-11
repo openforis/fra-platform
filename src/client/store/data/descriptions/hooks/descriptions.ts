@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { CommentableDescriptionName, CommentableDescriptionValue } from 'meta/assessment/descriptionValue'
 import { SectionName } from 'meta/assessment/section'
+import { Objects } from 'utils/objects'
 
 import { DescriptionsSelectors } from 'client/store/data/descriptions/selectors'
 import { useAppSelector } from 'client/store/hooks'
@@ -22,8 +21,7 @@ export const useCommentableDescriptionValue = (props: Props): CommentableDescrip
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
 
   return useAppSelector<CommentableDescriptionValue>(
-    (state) =>
-      DescriptionsSelectors.getDescriptions(state, assessmentName, cycleName, countryIso, sectionName, name) ?? template
+    (state) => DescriptionsSelectors.getDescriptions(state, assessmentName, cycleName, countryIso, sectionName, name) ?? template
   )
 }
 

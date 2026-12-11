@@ -41,12 +41,7 @@ export const getRolesAllowedToView = (props: { user: User; countryIso: AreaCode;
   const { countryIso, cycle, user } = props
 
   if (isReviewer(user, countryIso, cycle)) {
-    return [
-      RoleName.NATIONAL_CORRESPONDENT,
-      RoleName.ALTERNATE_NATIONAL_CORRESPONDENT,
-      RoleName.COLLABORATOR,
-      RoleName.REVIEWER,
-    ]
+    return [RoleName.NATIONAL_CORRESPONDENT, RoleName.ALTERNATE_NATIONAL_CORRESPONDENT, RoleName.COLLABORATOR, RoleName.REVIEWER]
   }
 
   return getRolesAllowedToEdit(props)

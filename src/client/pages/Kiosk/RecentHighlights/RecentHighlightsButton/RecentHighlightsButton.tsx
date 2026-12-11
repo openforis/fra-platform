@@ -1,7 +1,6 @@
 import './RecentHighlightsButton.scss'
 import React, { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-
 import classNames from 'classnames'
 
 import SlidingPanel from 'client/components/SlidingPanel'
@@ -25,12 +24,7 @@ const RecentHighlightsButton: React.FC = () => {
       </button>
 
       <SlidingPanel closePanel={closePanel} noBackdrop opened={opened} size={78}>
-        <object
-          aria-label="FAO Newsletter"
-          className="kiosk-content__embedded-object"
-          data="https://bit.ly/42aEUpk"
-          type="text/html"
-        />
+        <object aria-label="FAO Newsletter" className="kiosk-content__embedded-object" data="https://bit.ly/42aEUpk" type="text/html" />
       </SlidingPanel>
     </div>
   )

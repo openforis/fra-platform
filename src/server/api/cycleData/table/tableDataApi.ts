@@ -17,24 +17,11 @@ export const TableDataApi = {
   init: (express: Express): void => {
     // Table
     express.get(ApiEndPoint.CycleData.Table.tableData(), AuthMiddleware.requireViewCountries, getTableData)
-    express.get(
-      ApiEndPoint.CycleData.Table.tableDataAggregated(),
-      AuthMiddleware.requireViewCycle,
-      getTableDataAggregated
-    )
+    express.get(ApiEndPoint.CycleData.Table.tableDataAggregated(), AuthMiddleware.requireViewCycle, getTableDataAggregated)
     express.get(ApiEndPoint.CycleData.Table.tableDataHistory(), AuthMiddleware.requireViewHistory, getTableDataHistory)
-    express.get(
-      ApiEndPoint.CycleData.Table.nodeValuesEstimations(),
-      AuthMiddleware.requireEditTableData,
-      getNodeValuesEstimations
-    )
+    express.get(ApiEndPoint.CycleData.Table.nodeValuesEstimations(), AuthMiddleware.requireEditTableData, getNodeValuesEstimations)
     express.patch(ApiEndPoint.CycleData.Table.nodes(), AuthMiddleware.requireEditTableData, persistNodeValues)
-    express.post(
-      ApiEndPoint.CycleData.Table.estimate(),
-      queue({ activeLimit: 1 }),
-      AuthMiddleware.requireEditTableData,
-      estimateValues
-    )
+    express.post(ApiEndPoint.CycleData.Table.estimate(), queue({ activeLimit: 1 }), AuthMiddleware.requireEditTableData, estimateValues)
     express.post(ApiEndPoint.CycleData.Table.tableClear(), AuthMiddleware.requireEditTableData, clearTable)
   },
 }

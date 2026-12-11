@@ -4,10 +4,7 @@ import { PropsGetAssessments } from 'server/cache/repository/assessment/_propsGe
 import { getOne } from 'server/cache/repository/assessment/getOne'
 import { BaseProtocol, DB } from 'server/db/db'
 
-export const getAssessmentsMap = async (
-  props: PropsGetAssessments,
-  client: BaseProtocol = DB
-): Promise<RecordAssessments> => {
+export const getAssessmentsMap = async (props: PropsGetAssessments, client: BaseProtocol = DB): Promise<RecordAssessments> => {
   const { force, metaCache } = props
 
   const assessmentMap: RecordAssessments = {}

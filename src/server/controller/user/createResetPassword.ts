@@ -15,11 +15,7 @@ export const createResetPassword = async (
 
   return client.tx(async (t) => {
     const lastUserResetPassword = await UserResetPasswordRepository.getLastByUser({ user })
-    if (
-      lastUserResetPassword &&
-      lastUserResetPassword.active &&
-      Date.now() - Date.parse(lastUserResetPassword.createdAt) < 300000
-    )
+    if (lastUserResetPassword && lastUserResetPassword.active && Date.now() - Date.parse(lastUserResetPassword.createdAt) < 300000)
       return lastUserResetPassword
     const userResetPassword = await UserResetPasswordRepository.create({ user }, t)
 

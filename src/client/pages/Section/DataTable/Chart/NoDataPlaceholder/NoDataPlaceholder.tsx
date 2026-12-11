@@ -37,14 +37,7 @@ const NoDataPlaceholder: React.FC<Props> = (props) => {
 
   return (
     <g ref={containerRef}>
-      <image
-        height={toucanHeight}
-        href="/img/tucan.svg"
-        style={style}
-        width={toucanWidth}
-        x={(width - toucanWidth) / 2}
-        y={toucanY}
-      />
+      <image height={toucanHeight} href="/img/tucan.svg" style={style} width={toucanWidth} x={(width - toucanWidth) / 2} y={toucanY} />
       <g>
         <text dominantBaseline="middle" style={{ opacity: 0 }} textAnchor="middle" x={centerX} y={textY + 10}>
           {t('extentOfForest.chart.placeholderLine1')}

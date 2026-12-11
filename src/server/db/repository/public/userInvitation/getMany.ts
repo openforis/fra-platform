@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { TablePaginatedOrderByDirection } from 'meta/tablePaginated/orderBy'
 import { UserInvitationSummary } from 'meta/user/invitationSummary'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 import { InvitationsGetManyProps } from 'server/db/repository/public/userInvitation/invitationsGetManyProps'
@@ -15,10 +14,7 @@ const _getOrderClause = (
     ${orderBy} ${orderByDirection} nulls last`
 }
 
-export const getMany = async (
-  props: InvitationsGetManyProps,
-  client: BaseProtocol = DB
-): Promise<Array<UserInvitationSummary>> => {
+export const getMany = async (props: InvitationsGetManyProps, client: BaseProtocol = DB): Promise<Array<UserInvitationSummary>> => {
   const { orderBy, orderByDirection } = props
 
   const order = _getOrderClause(orderBy, orderByDirection)

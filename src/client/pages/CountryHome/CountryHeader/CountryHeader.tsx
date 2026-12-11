@@ -30,15 +30,9 @@ const CountryHeader: React.FC<Props> = (props) => {
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams()
   const withMessageBoard = useShowCountryMessageButton()
 
-  const withLabel = useMemo<boolean>(
-    () => Areas.isISOCountry(countryIso) || showRegionLabel,
-    [countryIso, showRegionLabel]
-  )
+  const withLabel = useMemo<boolean>(() => Areas.isISOCountry(countryIso) || showRegionLabel, [countryIso, showRegionLabel])
 
-  const withTabs = useMemo<boolean>(
-    () => Areas.isISOCountry(countryIso) && sections?.length > 1,
-    [countryIso, sections]
-  )
+  const withTabs = useMemo<boolean>(() => Areas.isISOCountry(countryIso) && sections?.length > 1, [countryIso, sections])
 
   const tabItems = useMemo<Array<TabItem>>(
     () =>

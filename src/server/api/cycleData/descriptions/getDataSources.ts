@@ -7,10 +7,7 @@ import { AssessmentController } from 'server/controller/assessment'
 import { DescriptionController } from 'server/controller/cycleData/description'
 import Requests from 'server/utils/requests'
 
-export const getDataSources = async (
-  req: CycleDataRequest<{ linkedVariable: string }>,
-  res: Response
-): Promise<void> => {
+export const getDataSources = async (req: CycleDataRequest<{ linkedVariable: string }>, res: Response): Promise<void> => {
   try {
     const { countryIso, linkedVariable: linkedVariableStr } = req.query
 

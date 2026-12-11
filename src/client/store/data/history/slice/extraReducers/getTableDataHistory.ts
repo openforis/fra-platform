@@ -1,7 +1,7 @@
 import { ActionReducerMapBuilder, createSelector } from '@reduxjs/toolkit'
-import { Objects } from 'utils/objects'
 
 import { RecordAssessmentDatas } from 'meta/data/recordDatas'
+import { Objects } from 'utils/objects'
 
 import { getTableDataHistory } from 'client/store/data/history/actions/getTableDataHistory'
 import { HistoryState } from 'client/store/data/history/state'

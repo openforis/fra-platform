@@ -14,15 +14,7 @@ export const DescriptionsApi = {
     express.get(ApiEndPoint.CycleData.Descriptions.many(), AuthMiddleware.requireViewCountry, getDescription)
     express.get(ApiEndPoint.CycleData.Descriptions.history(), AuthMiddleware.requireViewHistory, getDescriptionsHistory)
     express.put(ApiEndPoint.CycleData.Descriptions.many(), AuthMiddleware.requireEditDescriptions, upsertDescription)
-    express.get(
-      ApiEndPoint.CycleData.Descriptions.DataSources.many(),
-      AuthMiddleware.requireViewCountry,
-      getDataSources
-    )
-    express.delete(
-      ApiEndPoint.CycleData.Descriptions.DataSources.one(),
-      AuthMiddleware.requireEditDescriptions,
-      removeDataSource
-    )
+    express.get(ApiEndPoint.CycleData.Descriptions.DataSources.many(), AuthMiddleware.requireViewCountry, getDataSources)
+    express.delete(ApiEndPoint.CycleData.Descriptions.DataSources.one(), AuthMiddleware.requireEditDescriptions, removeDataSource)
   },
 }

@@ -18,7 +18,4 @@ export type ActivityLogLinksCheck = ActivityLog<
   ActivityLogMessage.linksCheckComplete | ActivityLogMessage.linksCheckFail | ActivityLogMessage.linksCheckStart
 >
 
-export type ActivityLogLinkUpdate = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.linkUpdate>,
-  ActivityLogMessage.linkUpdate
->
+export type ActivityLogLinkUpdate = ActivityLog<ActivityLogTarget<ActivityLogMessage.linkUpdate>, ActivityLogMessage.linkUpdate>

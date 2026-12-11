@@ -7,11 +7,7 @@ import { useAppDispatch } from 'client/store/hooks'
 import { LinksActions } from 'client/store/links/actions'
 import { addAppListener } from 'client/store/middleware/listener'
 import { TablePaginatedActions } from 'client/store/tablePaginated/actions'
-import {
-  useTablePaginatedFilters,
-  useTablePaginatedOrderBy,
-  useTablePaginatedPage,
-} from 'client/store/tablePaginated/hooks/tablePaginated'
+import { useTablePaginatedFilters, useTablePaginatedOrderBy, useTablePaginatedPage } from 'client/store/tablePaginated/hooks/tablePaginated'
 import { useSectionRouteParams } from 'client/hooks/routeParams'
 
 type Props = {

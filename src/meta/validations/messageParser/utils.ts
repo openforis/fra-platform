@@ -19,10 +19,7 @@ export const translateParam = (t: TFunction, param: ValidationMessageParam): str
   return String(param)
 }
 
-export const translateParams = (
-  t: TFunction,
-  params?: Record<string, ValidationMessageParam>
-): Record<string, string> | undefined => {
+export const translateParams = (t: TFunction, params?: Record<string, ValidationMessageParam>): Record<string, string> | undefined => {
   if (Objects.isEmpty(params)) {
     return undefined
   }

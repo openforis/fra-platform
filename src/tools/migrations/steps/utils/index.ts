@@ -30,12 +30,7 @@ export const getMigrationFiles = (includeResetSteps = false): Array<string> => {
   const stepsDir = path.join(__dirname, '..', 'steps')
   return fs.readdirSync(stepsDir).filter((file) => {
     const isResetStep = file.includes('step-reset')
-    return (
-      file.endsWith('.ts') &&
-      file !== 'template.ts' &&
-      file !== 'template-reset.ts' &&
-      (includeResetSteps || !isResetStep)
-    )
+    return file.endsWith('.ts') && file !== 'template.ts' && file !== 'template-reset.ts' && (includeResetSteps || !isResetStep)
   })
 }
 

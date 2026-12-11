@@ -29,9 +29,7 @@ const handlePaste = (
     return ODPs.updateNationalClass({ odp, index: rowNo, field: fieldName, value })
   }
 
-  const allowedClasses = odp.nationalClasses
-    .map((nc, rowIndex) => ({ ...nc, rowIndex }))
-    .filter((nc) => allowedClass(nc))
+  const allowedClasses = odp.nationalClasses.map((nc, rowIndex) => ({ ...nc, rowIndex })).filter((nc) => allowedClass(nc))
 
   const rowCount = allowedClasses.length
 

@@ -20,8 +20,7 @@ const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   value: { raw },
   variableName,
 })
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(category, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(category, raws[index]))
 
 const notGreaterThanMessage = {
   key: 'generalValidation.valueNotGreaterThan',
@@ -33,12 +32,7 @@ const sumEqualToMessage = (categoriesSum: string): NodeValueValidationMessage =>
   name: ValidatorName.sumEqualTo,
   params: {
     categoriesSum,
-    categoryLabelKeys: [
-      'climaticDomain.boreal',
-      'climaticDomain.temperate',
-      'climaticDomain.subtropical',
-      'climaticDomain.tropical',
-    ],
+    categoryLabelKeys: ['climaticDomain.boreal', 'climaticDomain.temperate', 'climaticDomain.subtropical', 'climaticDomain.tropical'],
     maxValue: '100.00',
   },
 })

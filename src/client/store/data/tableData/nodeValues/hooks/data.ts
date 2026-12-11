@@ -1,11 +1,10 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { TableName, TableNames } from 'meta/assessment/table'
 import { RecordAssessmentData, RecordTableData } from 'meta/data/recordData'
 import { RecordAssessmentDatas } from 'meta/data/recordDatas'
+import { Objects } from 'utils/objects'
 
 import { useAssessmentCountry } from 'client/store/area/hooks/country'
 import { useOriginalDataPointData } from 'client/store/data/tableData/nodeValues/hooks/originalDataPointData'
@@ -13,8 +12,7 @@ import { NodeValuesSelectors } from 'client/store/data/tableData/nodeValues/sele
 import { useAppSelector } from 'client/store/hooks'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
 
-export const useRecordAssessmentData = (): RecordAssessmentData =>
-  useAppSelector(NodeValuesSelectors.getRecordAssessmentData)
+export const useRecordAssessmentData = (): RecordAssessmentData => useAppSelector(NodeValuesSelectors.getRecordAssessmentData)
 
 export const useRecordAssessmentDataWithOdp = (): RecordAssessmentData => {
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
@@ -26,9 +24,7 @@ export const useRecordAssessmentDataWithOdp = (): RecordAssessmentData => {
   return useMemo<RecordAssessmentData>(() => {
     if (Objects.isEmpty(odpData)) return data
 
-    const tableNames = Object.keys(
-      RecordAssessmentDatas.getCountryData({ assessmentName, cycleName, countryIso, data })
-    )
+    const tableNames = Object.keys(RecordAssessmentDatas.getCountryData({ assessmentName, cycleName, countryIso, data }))
     const reducer = (recordTableDataAcc: RecordTableData, tableName: TableName): RecordTableData => {
       const recordTableData = { ...recordTableDataAcc }
       const props = { assessmentName, cycleName, countryIso, tableName, data }

@@ -103,9 +103,7 @@ export const totalEnergySupplyFromWood: Array<TableValidationTestCase> = [
     cell: { ...cell, colName: '_1000_metric_tonnes_dry_matter_2007' },
     data: [
       datum(variableName, '1000', '_1000_metric_tonnes_dry_matter_2007'),
-      ...sources.map((source, index) =>
-        datum(source, ['400', '300', '200', '50', '50'][index], '_1000_metric_tonnes_dry_matter_2007')
-      ),
+      ...sources.map((source, index) => datum(source, ['400', '300', '200', '50', '50'][index], '_1000_metric_tonnes_dry_matter_2007')),
       datum('of_which_imported', '200', '_1000_metric_tonnes_dry_matter_2007'),
     ],
     expected: undefined,

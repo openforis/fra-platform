@@ -28,8 +28,7 @@ type Props = {
 }
 
 const CellHeader: React.FC<Props> = (props) => {
-  const { assessmentName, col, firstCol, firstHighlightCol, highlighted, lastCol, lastHighlightCol, lastRow, row } =
-    props
+  const { assessmentName, col, firstCol, firstHighlightCol, highlighted, lastCol, lastHighlightCol, lastRow, row } = props
 
   const { t } = useTranslation()
   const cycle = useCycle()

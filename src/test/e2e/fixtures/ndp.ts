@@ -21,9 +21,7 @@ export const test = base.extend<NdpOptions & NdpFixtures>({
   // For more information, see Playwrights docs: Array as an option value
   ndps: async ({ authenticatedPage, ndpSeeds }, use) => {
     // Create NDPs for test
-    const created: Array<OriginalDataPoint> = await Promises.each(ndpSeeds, (seed) =>
-      NdpApi.create(authenticatedPage, seed)
-    )
+    const created: Array<OriginalDataPoint> = await Promises.each(ndpSeeds, (seed) => NdpApi.create(authenticatedPage, seed))
 
     // pass NDPs to test
     await use(created)

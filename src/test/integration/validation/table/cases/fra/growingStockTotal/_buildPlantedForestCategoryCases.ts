@@ -24,8 +24,7 @@ const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   variableName,
 })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(category, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(category, raws[index]))
 
 const exceedsPlantedForest: NodeValueValidationMessage = {
   key: 'generalValidation.subCategoryExceedsParent',
@@ -76,10 +75,7 @@ export const buildPlantedForestCategoryCases = (props: Props): Array<TableValida
     },
     {
       cell,
-      data: [
-        datum('plantedForest', '200'),
-        ...categories.map((category) => datum(category, category === variableName ? '' : '100')),
-      ],
+      data: [datum('plantedForest', '200'), ...categories.map((category) => datum(category, category === variableName ? '' : '100'))],
       expected: undefined,
       name: `${sumNotEqualToPlantedForest}: empty ${variableName} is valid`,
     },
@@ -112,20 +108,14 @@ export const buildPlantedForestCategoryCases = (props: Props): Array<TableValida
     // The sub category check allows one unit of tolerance
     {
       cell,
-      data: [
-        datum('plantedForest', '100'),
-        ...categories.map((category) => datum(category, category === variableName ? '101' : '0')),
-      ],
+      data: [datum('plantedForest', '100'), ...categories.map((category) => datum(category, category === variableName ? '101' : '0'))],
       expected: undefined,
       name: `${subCategory}: one unit over the planted forest is valid`,
     },
     // Over the planted forest, both the sum and the sub category fail, so we get both messages
     {
       cell,
-      data: [
-        datum('plantedForest', '100'),
-        ...categories.map((category) => datum(category, category === variableName ? '102' : '0')),
-      ],
+      data: [datum('plantedForest', '100'), ...categories.map((category) => datum(category, category === variableName ? '102' : '0'))],
       expected: { messages: [differentFromPlantedForest(100, 102), exceedsPlantedForest], valid: false },
       name: `${subCategory}: over the planted forest is invalid`,
     },

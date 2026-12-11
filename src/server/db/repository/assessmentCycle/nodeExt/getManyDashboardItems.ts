@@ -8,10 +8,7 @@ import { Schemas } from 'server/db/schemas'
 
 type Props = { assessment: Assessment; cycle: Cycle; region?: boolean }
 
-export const getManyDashboardItems = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<Array<DashboardItem<DashboardItemType>>> => {
+export const getManyDashboardItems = async (props: Props, client: BaseProtocol = DB): Promise<Array<DashboardItem<DashboardItemType>>> => {
   const { assessment, cycle, region } = props
   const { name: assessmentName } = assessment.props
   const { name: cycleName } = cycle
@@ -21,11 +18,7 @@ export const getManyDashboardItems = async (
     select value
     from ${schemaCycle}.node_ext
     where type = $1
-    ${
-      region
-        ? `and (props->>'region')::boolean = true`
-        : `and (props->>'region' is null or (props->>'region')::boolean = false)`
-    }
+    ${region ? `and (props->>'region')::boolean = true` : `and (props->>'region' is null or (props->>'region')::boolean = false)`}
     `,
     [NodeExtType.dashboard],
     (result) => result?.value

@@ -47,10 +47,7 @@ const _getPrevCycleODPData = (props: Props): string => {
         and odpd.year not in (select distinct (ao.target ->> 'year')::integer from activities_odp ao)`
 }
 
-export const getOriginalDataPointDataLastApproved = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<RecordAssessmentData> => {
+export const getOriginalDataPointDataLastApproved = async (props: Props, client: BaseProtocol = DB): Promise<RecordAssessmentData> => {
   const { assessment, cycle } = props
   const { name: assessmentName } = assessment.props
   const { name: cycleName } = cycle

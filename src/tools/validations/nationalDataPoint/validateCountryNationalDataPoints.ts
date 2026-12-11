@@ -11,10 +11,7 @@ export const validateCountryNationalDataPoints = async (props: CountryProps, cli
   const { assessment, country, cycle } = props
   const { countryIso } = country
 
-  const nationalDataPoints = await OriginalDataPointRepository.getMany(
-    { assessment, countryISOs: [countryIso], cycle },
-    client
-  )
+  const nationalDataPoints = await OriginalDataPointRepository.getMany({ assessment, countryISOs: [countryIso], cycle }, client)
 
   await DataValidationService.removeNDPValidations({ assessment, countryIso, cycle })
 

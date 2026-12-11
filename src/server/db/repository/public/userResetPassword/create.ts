@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { UserResetPassword } from 'meta/user/resetPassword'
 import { User } from 'meta/user/user'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 
@@ -17,9 +16,5 @@ export const create = async (
 
   await client.none(`update public.users_reset_password set active = false where user_id = $1;`, [userId])
 
-  return client.one(
-    `insert into public.users_reset_password (user_id) values ($1) returning *;`,
-    [userId],
-    Objects.camelize
-  )
+  return client.one(`insert into public.users_reset_password (user_id) values ($1) returning *;`, [userId], Objects.camelize)
 }

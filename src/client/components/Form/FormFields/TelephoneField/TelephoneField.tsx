@@ -29,12 +29,7 @@ const TelephoneField: React.FC<Props> = (props) => {
         <DataGrid className="telephone-field-grid" gridTemplateColumns="76px 50px auto 1fr" id={fieldDefinition.name}>
           <CallingCode disabled={disabled} id={fieldDefinition.name} onChange={setCallingCode} value={callingCode} />
           <Hr vertical />
-          <PhoneNumberInput
-            disabled={disabled}
-            id={fieldDefinition.name}
-            onChange={setPhoneNumber}
-            value={phoneNumber}
-          />
+          <PhoneNumberInput disabled={disabled} id={fieldDefinition.name} onChange={setPhoneNumber} value={phoneNumber} />
         </DataGrid>
       )}
     />

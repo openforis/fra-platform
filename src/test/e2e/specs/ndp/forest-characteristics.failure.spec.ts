@@ -63,10 +63,7 @@ test.describe('National data point: forest characteristics - failure', () => {
       await NavigationUtils.subSectionHasError(page, forestCharacteristicsPath, true)
     })
 
-    test('NC enters forest characteristics percentages totalling over 100 and sees the error in 1b', async ({
-      authenticatedPage,
-      ndp,
-    }) => {
+    test('NC enters forest characteristics percentages totalling over 100 and sees the error in 1b', async ({ authenticatedPage, ndp }) => {
       const page = authenticatedPage
       expect(ndp.id).toBeTruthy()
 
@@ -120,10 +117,7 @@ test.describe('National data point: forest characteristics - failure', () => {
       ndpSeeds: [{ countryIso, nationalClasses: [classWithValidForestCharacteristics], year: seededYear }],
     })
 
-    test('NC enters a primary forest percentage over 100 and sees the error in 1b', async ({
-      authenticatedPage,
-      ndp,
-    }) => {
+    test('NC enters a primary forest percentage over 100 and sees the error in 1b', async ({ authenticatedPage, ndp }) => {
       const page = authenticatedPage
       expect(ndp.id).toBeTruthy()
 
@@ -137,11 +131,7 @@ test.describe('National data point: forest characteristics - failure', () => {
 
       const primaryForestCell = naturallyRegeneratingTable.locator('td.fra-table__cell.validation-error')
       await expect(primaryForestCell).toBeVisible({ timeout: Timeouts.medium })
-      await TooltipUtils.expectValidationTooltip(
-        page,
-        primaryForestCell,
-        `${className} should be not greater than 100%`
-      )
+      await TooltipUtils.expectValidationTooltip(page, primaryForestCell, `${className} should be not greater than 100%`)
 
       await NavigationUtils.subSectionHasError(page, forestCharacteristicsPath, true)
     })

@@ -11,9 +11,7 @@ export const useNodeValuesEstimation = (props: Props): NodeValuesEstimation | un
   const { estimationUuid } = props
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
 
-  const estimations = useAppSelector((state) =>
-    EstimationsSelectors.getEstimations(state, assessmentName, cycleName, countryIso)
-  )
+  const estimations = useAppSelector((state) => EstimationsSelectors.getEstimations(state, assessmentName, cycleName, countryIso))
 
   return estimations[estimationUuid]
 }

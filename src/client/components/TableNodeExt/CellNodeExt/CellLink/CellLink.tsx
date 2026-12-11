@@ -18,9 +18,7 @@ const CellLink: React.FC<CellProps<NodeExtCell<NodeExtCellType.text>>> = (props)
   const value = nodeExt?.value?.raw ?? ''
   const validationErrors = useLinkValidationErrors({ enabled: canEditCycleData && !print, value })
 
-  return (
-    <EditorWYSIWYGLinks disabled={disabled} onChange={onChange} validationErrors={validationErrors} value={value} />
-  )
+  return <EditorWYSIWYGLinks disabled={disabled} onChange={onChange} validationErrors={validationErrors} value={value} />
 }
 
 export default CellLink

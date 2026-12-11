@@ -14,9 +14,7 @@ export const remove = async (props: { path: string; bucket?: string }): Promise<
       ContinuationToken: token,
     })
     const listResponse: ListObjectsV2CommandOutput = await s3Client.send(listCommand)
-    const contents: Array<_Object> = (listResponse.Contents || []).filter(
-      (obj): obj is _Object => typeof obj.Key === 'string'
-    )
+    const contents: Array<_Object> = (listResponse.Contents || []).filter((obj): obj is _Object => typeof obj.Key === 'string')
 
     await Promise.all(
       contents.map((obj) => {

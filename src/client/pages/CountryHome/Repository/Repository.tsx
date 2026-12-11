@@ -14,13 +14,7 @@ const Repository: React.FC = () => {
     <div className="repository">
       {!isPanEuropean && (
         <>
-          <RepositoryList
-            allowEditing={isGlobalEditable}
-            allowFiltering={false}
-            allowSorting={false}
-            isGlobal
-            showColumns={false}
-          />
+          <RepositoryList allowEditing={isGlobalEditable} allowFiltering={false} allowSorting={false} isGlobal showColumns={false} />
           <Hr />
         </>
       )}

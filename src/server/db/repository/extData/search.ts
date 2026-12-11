@@ -1,13 +1,9 @@
-import { Objects } from 'utils/objects'
-
 import { Taxon } from 'meta/extData/taxon'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 
-export const search = async (
-  props: { query: string; limit: string },
-  client: BaseProtocol = DB
-): Promise<Array<Taxon>> => {
+export const search = async (props: { query: string; limit: string }, client: BaseProtocol = DB): Promise<Array<Taxon>> => {
   const { limit, query } = props
 
   return client.map<Taxon>(

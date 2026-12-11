@@ -19,9 +19,7 @@ type ExpectLastActivityLogProps<Message extends TestedMessage> = {
   user: User
 }
 
-const expectLastActivityLog = async <Message extends TestedMessage>(
-  props: ExpectLastActivityLogProps<Message>
-): Promise<void> => {
+const expectLastActivityLog = async <Message extends TestedMessage>(props: ExpectLastActivityLogProps<Message>): Promise<void> => {
   const { assessment, country, cycle, message, section, target, user } = props
   const countryIso = country?.countryIso ?? null
 

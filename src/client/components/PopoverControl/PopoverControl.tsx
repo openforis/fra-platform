@@ -53,14 +53,7 @@ const PopoverControl: React.FC<PropsWithChildren<Props>> = (props) => {
               )
 
             return (
-              <div
-                key={key}
-                className="popover-control__item"
-                onClick={onClick}
-                onKeyDown={onClick}
-                role="button"
-                tabIndex={0}
-              >
+              <div key={key} className="popover-control__item" onClick={onClick} onKeyDown={onClick} role="button" tabIndex={0}>
                 {content}
               </div>
             )

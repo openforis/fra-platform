@@ -19,8 +19,7 @@ export const sendInvitationEmail = async (props: Props, client: BaseProtocol = D
   const { cycleUuid } = userInvitation
   const { assessment, cycle } = await AssessmentController.getOneWithCycle({ uuid, cycleUuid })
 
-  if (UserInvitations.isExpired(userInvitation))
-    userInvitation = await UserInvitationRepository.renew({ invitation: userInvitation })
+  if (UserInvitations.isExpired(userInvitation)) userInvitation = await UserInvitationRepository.renew({ invitation: userInvitation })
 
   const userToInvite = await UserRepository.getOne({ uuid: userInvitation.userUuid }, client)
 

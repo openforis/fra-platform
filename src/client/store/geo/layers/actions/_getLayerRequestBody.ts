@@ -32,8 +32,7 @@ const _buildAgreementLayerData = (
     if (layerKey === ForestKey.Agreement) return
     if (
       layerState.selected &&
-      (layerKey !== ForestKey.CustomFnF ||
-        (layerState.options?.assetId && layerState.status === LayerFetchStatus.Ready))
+      (layerKey !== ForestKey.CustomFnF || (layerState.options?.assetId && layerState.status === LayerFetchStatus.Ready))
     ) {
       layers.push(buildLayerData(layerKey, layerState))
     }

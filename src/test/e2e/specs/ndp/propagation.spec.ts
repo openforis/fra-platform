@@ -63,10 +63,7 @@ const expectedTotalForestArea = '600.00'
 test.describe('National data point: propagation', () => {
   test.use({ ndpSeeds: [{ countryIso, nationalClasses: [nationalClass], year: seededYear }] })
 
-  test('NC sees the national data point values in sections 1a and 1b and cannot edit them', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('NC sees the national data point values in sections 1a and 1b and cannot edit them', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 
@@ -102,12 +99,7 @@ test.describe('National data point: propagation', () => {
       await TableDomUtils.expectCellValue(page, 'naturalForestArea', year, expectedNaturalForestArea)
       await TableDomUtils.expectCellValue(page, 'primaryForest', year, expectedPrimaryForest)
       await TableDomUtils.expectCellValue(page, 'plantationForestArea', year, expectedPlantationForestArea)
-      await TableDomUtils.expectCellValue(
-        page,
-        'plantationForestIntroducedArea',
-        year,
-        expectedPlantationForestIntroducedArea
-      )
+      await TableDomUtils.expectCellValue(page, 'plantationForestIntroducedArea', year, expectedPlantationForestIntroducedArea)
       await TableDomUtils.expectCellValue(page, 'otherPlantedForestArea', year, expectedOtherPlantedForestArea)
       await TableDomUtils.expectCellValue(page, 'plantedForest', year, expectedPlantedForest)
       await TableDomUtils.expectCellValue(page, 'totalForestArea', year, expectedTotalForestArea)
@@ -121,10 +113,7 @@ test.describe('National data point: propagation', () => {
     })
   })
 
-  test('NC deletes the national data point and its column disappears from sections 1a and 1b', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('NC deletes the national data point and its column disappears from sections 1a and 1b', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 

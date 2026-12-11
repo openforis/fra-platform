@@ -3,12 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { CountryStatus } from 'meta/area/countryStatus'
 import { Objects } from 'utils/objects'
 
-import {
-  AreaSelectorMode,
-  AreaSelectorSortBy,
-  AreaSelectorSortDirection,
-  initialState,
-} from 'client/store/ui/areaSelector/state'
+import { AreaSelectorMode, AreaSelectorSortBy, AreaSelectorSortDirection, initialState } from 'client/store/ui/areaSelector/state'
 
 import { AreaSelectorSliceName } from './name'
 

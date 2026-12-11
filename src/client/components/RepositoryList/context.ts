@@ -25,5 +25,4 @@ export type RepositoryListContextValue = {
 
 export const RepositoryListContext = createContext<RepositoryListContextValue | undefined>(undefined)
 
-export const useRepositoryListContext = (): RepositoryListContextValue =>
-  useContext<RepositoryListContextValue>(RepositoryListContext)
+export const useRepositoryListContext = (): RepositoryListContextValue => useContext<RepositoryListContextValue>(RepositoryListContext)

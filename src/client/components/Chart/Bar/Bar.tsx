@@ -58,9 +58,7 @@ const Bar: React.FC<Props> = (props) => {
 
         <TooltipRecharts content={Tooltip} cursor={cursor} shared={false} />
 
-        {showLegend && (
-          <Legend align="center" layout="horizontal" verticalAlign="top" wrapperStyle={{ paddingBottom: '16px' }} />
-        )}
+        {showLegend && <Legend align="center" layout="horizontal" verticalAlign="top" wrapperStyle={{ paddingBottom: '16px' }} />}
 
         {chart.cells.map((cell) => {
           return (

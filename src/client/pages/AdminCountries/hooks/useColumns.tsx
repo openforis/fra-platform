@@ -82,10 +82,7 @@ export const useColumns = (): Returned => {
       },
       {
         component: ({ datum }) => (
-          <RefreshActivitiesButton
-            disabled={isRefreshing}
-            onClick={() => refreshActivities({ countryIso: datum.countryIso })}
-          />
+          <RefreshActivitiesButton disabled={isRefreshing} onClick={() => refreshActivities({ countryIso: datum.countryIso })} />
         ),
         header: t('landing.sections.recentActivity'),
         key: 'refreshActivities',

@@ -1,7 +1,6 @@
 import './style.scss'
 import React, { memo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-
 import classNames from 'classnames'
 
 import { CountryIso } from 'meta/area/countryIso'
@@ -57,8 +56,7 @@ const Print: React.FC = () => {
           <div key={section.uuid} className="print-break-before" id={`section${sectionIndex}`}>
             {!onlyTables && (
               <h1 className="title only-print">
-                {sectionIndex === 0 ? '' : sectionIndex}{' '}
-                {Labels.getCycleLabel({ cycle, labels: section.props.labels, t })}
+                {sectionIndex === 0 ? '' : sectionIndex} {Labels.getCycleLabel({ cycle, labels: section.props.labels, t })}
               </h1>
             )}
 

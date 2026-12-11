@@ -39,12 +39,7 @@ const EditorOptions: React.FC = () => {
       {reviewer && (
         <>
           <div className="toolbar__separator" />
-          <a
-            className="toolbar-editor__github"
-            href="https://github.com/openforis/fra-platform/issues"
-            rel="noreferrer"
-            target="_blank"
-          >
+          <a className="toolbar-editor__github" href="https://github.com/openforis/fra-platform/issues" rel="noreferrer" target="_blank">
             <Icon name={IconName.github} />
             {t('common.issues')}
           </a>

@@ -26,7 +26,6 @@ export const _getDescriptions = async (props: Props): Promise<DescriptionCountry
   return _getLastPublishedCountryData({
     assessment,
     cycleCountries,
-    fetchFn: (assessment, countryISOs, cycle) =>
-      DescriptionRepository.getValues({ assessment, countryISOs, cycle, sectionNames }),
+    fetchFn: (assessment, countryISOs, cycle) => DescriptionRepository.getValues({ assessment, countryISOs, cycle, sectionNames }),
   })
 }

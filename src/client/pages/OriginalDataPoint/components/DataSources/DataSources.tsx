@@ -16,10 +16,7 @@ type Props = {
   originalDataPoint: OriginalDataPoint
 }
 
-const components: Record<
-  Cycle['props']['ndp']['dataSources']['version'],
-  React.FC<{ originalDataPoint: OriginalDataPoint }>
-> = {
+const components: Record<Cycle['props']['ndp']['dataSources']['version'], React.FC<{ originalDataPoint: OriginalDataPoint }>> = {
   1: DataSourcesV1,
   2: DataSourcesV2,
 }

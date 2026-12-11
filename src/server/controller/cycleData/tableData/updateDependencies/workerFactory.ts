@@ -63,9 +63,7 @@ const newInstance = (props: { key: string }): UpdateDependenciesWorker => {
       })
     )
 
-    Logger.debug(
-      `[updateDependencies-worker] [job-${job.id}] complete received with ${nodeUpdates.nodes.length} nodes updated`
-    )
+    Logger.debug(`[updateDependencies-worker] [job-${job.id}] complete received with ${nodeUpdates.nodes.length} nodes updated`)
   })
 
   worker.on('error', (error) => {

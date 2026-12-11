@@ -22,10 +22,7 @@ export const getTopic = async (
 ): Promise<MessageTopic | undefined> => {
   const { assessment, countryIso, cycle, includeMessages = true, key, user } = props
 
-  const topic = await MessageTopicRepository.getOneOrNone(
-    { countryIso, assessment, cycle, key, includeMessages },
-    client
-  )
+  const topic = await MessageTopicRepository.getOneOrNone({ countryIso, assessment, cycle, key, includeMessages }, client)
 
   if (topic && user) {
     await updateTopicReadTime({ assessment, cycle, topic, user }, client)

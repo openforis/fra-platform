@@ -40,10 +40,7 @@ export const clearData = async (props: Props, client: BaseProtocol = DB): Promis
     // notify client
     const propsEvent = { countryIso, assessmentName: assessment.props.name, cycleName: cycle.name }
     const nodeUpdateEvent = Sockets.getNodeValuesUpdateEvent(propsEvent)
-    SocketServer.emitToCountryRooms(
-      { countryIso, cycle, eventName: nodeUpdateEvent },
-      { nodeUpdates: nodeUpdatesMirrorReset }
-    )
+    SocketServer.emitToCountryRooms({ countryIso, cycle, eventName: nodeUpdateEvent }, { nodeUpdates: nodeUpdatesMirrorReset })
 
     // schedule dependencies update
     await updateDependents({ assessment, cycle, country, isODP: true, nodeUpdates, user }, t)
@@ -56,10 +53,7 @@ export const clearData = async (props: Props, client: BaseProtocol = DB): Promis
       message: ActivityLogMessage.tableValuesClear,
       user,
     }
-    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog(
-      { activityLog, assessment, cycle },
-      t
-    )
+    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
     await CountryService.updateLastEdit({ lastUpdateTimestamp, assessment, cycle, country, user }, t)
 
     return nodes

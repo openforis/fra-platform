@@ -81,10 +81,7 @@ test.describe('National data point: edit', () => {
     await expect(areaCells).toHaveCount(0)
   })
 
-  test('NC edits a complete national data point with multiple national classes', async ({
-    authenticatedPage,
-    ndps,
-  }) => {
+  test('NC edits a complete national data point with multiple national classes', async ({ authenticatedPage, ndps }) => {
     const page = authenticatedPage
     const [fullNdp] = ndps
     expect(fullNdp.id).toBeTruthy()

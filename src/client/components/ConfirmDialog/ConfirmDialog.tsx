@@ -35,13 +35,7 @@ const ConfirmDialog: React.FC<PropsWithChildren> = (props) => {
           <ModalBody className="confirm-dialog__message">{options?.message}</ModalBody>
 
           <ModalFooter>
-            <Button
-              ref={cancelRef}
-              label={t('common.cancel')}
-              onClick={onCancel}
-              size={ButtonSize.l}
-              type={ButtonType.secondary}
-            />
+            <Button ref={cancelRef} label={t('common.cancel')} onClick={onCancel} size={ButtonSize.l} type={ButtonType.secondary} />
             <Button
               ref={confirmRef}
               label={options?.confirmLabel}

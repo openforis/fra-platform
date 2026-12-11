@@ -2,10 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { useParams } from 'react-router'
 
 import { Areas } from 'meta/area/areas'
-import {
-  checkLinksVerificationGuard,
-  LinksVerificationGuardResult,
-} from 'meta/area/countryStatuses/linksVerificationGuard'
+import { checkLinksVerificationGuard, LinksVerificationGuardResult } from 'meta/area/countryStatuses/linksVerificationGuard'
 import { AssessmentName } from 'meta/assessment/assessment'
 
 import { useAssessmentCountry } from 'client/store/area/hooks/country'
@@ -74,8 +71,7 @@ export const useLinksVerificationGuard = (props: Props): Returned => {
 
   const hasError = needsGuardCheck && verificationSummaryStatus === LinksVerificationSummaryStatus.failed
   const isLoading =
-    needsGuardCheck &&
-    (verificationSummaryStatus === LinksVerificationSummaryStatus.loading || (!verificationSummary && !hasError))
+    needsGuardCheck && (verificationSummaryStatus === LinksVerificationSummaryStatus.loading || (!verificationSummary && !hasError))
 
   const canSubmit = !hasError && !guardResult.blocked && !isLoading
   const hasGuardFetchError = hasError && !isLoading

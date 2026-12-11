@@ -58,9 +58,7 @@ const Flags: React.FC<Props> = (props) => {
         </Flag>
       )}
 
-      {withEstimation && (
-        <EstimationMark estimationUuid={nodeValue.estimationUuid} variableName={row.props.variableName} />
-      )}
+      {withEstimation && <EstimationMark estimationUuid={nodeValue.estimationUuid} variableName={row.props.variableName} />}
     </div>
   )
 }

@@ -9,18 +9,7 @@ const tableName = 'table_3_3'
 const colName = 'name_of_groups_of_product'
 const variableName = 'total'
 const cell = { colName, tableName, variableName }
-const products: Array<VariableName> = [
-  '_10th',
-  '_09th',
-  '_08th',
-  '_07th',
-  '_06th',
-  '_05th',
-  '_04th',
-  '_03rd',
-  '_02nd',
-  '_01st',
-]
+const products: Array<VariableName> = ['_10th', '_09th', '_08th', '_07th', '_06th', '_05th', '_04th', '_03rd', '_02nd', '_01st']
 
 const datum = (name: VariableName, raw: string, col = colName): NodeUpdate => ({
   colName: col,
@@ -102,39 +91,27 @@ export const total: Array<TableValidationTestCase> = [
   },
   {
     cell,
-    data: [
-      datum(variableName, '1000'),
-      ...data(['50', '50', '50', '50', '50', '50', '50', '50', '50', '50', '300', '200']),
-    ],
+    data: [datum(variableName, '1000'), ...data(['50', '50', '50', '50', '50', '50', '50', '50', '50', '50', '300', '200'])],
     expected: undefined,
     name: `${ValidatorName.equalToSum}: sum equal to the total market value is valid`,
   },
   // The sum allows one unit of tolerance
   {
     cell,
-    data: [
-      datum(variableName, '1000'),
-      ...data(['51', '50', '50', '50', '50', '50', '50', '50', '50', '50', '300', '200']),
-    ],
+    data: [datum(variableName, '1000'), ...data(['51', '50', '50', '50', '50', '50', '50', '50', '50', '50', '300', '200'])],
     expected: undefined,
     name: `${ValidatorName.equalToSum}: sum one unit over the total market value is valid`,
   },
   // A sum more than one unit over or below the total market value is invalid
   {
     cell,
-    data: [
-      datum(variableName, '1000'),
-      ...data(['52', '50', '50', '50', '50', '50', '50', '50', '50', '50', '300', '200']),
-    ],
+    data: [datum(variableName, '1000'), ...data(['52', '50', '50', '50', '50', '50', '50', '50', '50', '50', '300', '200'])],
     expected: differentFromTotal('1000.00'),
     name: `${ValidatorName.equalToSum}: sum over the total market value is invalid`,
   },
   {
     cell,
-    data: [
-      datum(variableName, '1000'),
-      ...data(['40', '50', '50', '50', '50', '50', '50', '50', '50', '50', '300', '200']),
-    ],
+    data: [datum(variableName, '1000'), ...data(['40', '50', '50', '50', '50', '50', '50', '50', '50', '50', '300', '200'])],
     expected: differentFromTotal('1000.00'),
     name: `${ValidatorName.equalToSum}: sum below the total market value is invalid`,
   },

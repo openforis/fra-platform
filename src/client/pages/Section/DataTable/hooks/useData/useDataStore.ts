@@ -2,10 +2,7 @@ import { useMemo } from 'react'
 
 import { RecordAssessmentData } from 'meta/data/recordData'
 
-import {
-  useRecordAssessmentData,
-  useRecordAssessmentDataWithOdp,
-} from 'client/store/data/tableData/nodeValues/hooks/data'
+import { useRecordAssessmentData, useRecordAssessmentDataWithOdp } from 'client/store/data/tableData/nodeValues/hooks/data'
 
 import { useUseOriginalDataPointData } from '../useUseOriginalDataPointData'
 import { Props } from './props'

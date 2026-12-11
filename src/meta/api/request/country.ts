@@ -8,9 +8,4 @@ export type CountryParams = CycleParams & {
   countryIso: CountryIso
 }
 
-export type CountryRequest<QueryParams = unknown, Body = unknown> = Request<
-  never,
-  never,
-  Body,
-  QueryParams & CountryParams
->
+export type CountryRequest<QueryParams = unknown, Body = unknown> = Request<never, never, Body, QueryParams & CountryParams>

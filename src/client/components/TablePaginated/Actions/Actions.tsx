@@ -6,10 +6,7 @@ import ExportButton from 'client/components/TablePaginated/ExportButton'
 import Filters from 'client/components/TablePaginated/Filters'
 import { Props as BaseProps } from 'client/components/TablePaginated/types'
 
-type Props = Pick<
-  BaseProps<object>,
-  'disableExport' | 'disableFilters' | 'export' | 'extraActions' | 'filters' | 'path'
->
+type Props = Pick<BaseProps<object>, 'disableExport' | 'disableFilters' | 'export' | 'extraActions' | 'filters' | 'path'>
 
 const Actions: React.FC<Props> = (props) => {
   const { disableExport, disableFilters, export: exportTable, extraActions, filters, path } = props

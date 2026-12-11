@@ -1,10 +1,6 @@
 import { getCountryUpdateEvent } from 'meta/socket/sockets/country'
 import { getLinksVerificationEvent } from 'meta/socket/sockets/links'
-import {
-  getTopicMessageAddEvent,
-  getTopicMessageDeleteEvent,
-  getTopicStatusEvent,
-} from 'meta/socket/sockets/messageTopic'
+import { getTopicMessageAddEvent, getTopicMessageDeleteEvent, getTopicStatusEvent } from 'meta/socket/sockets/messageTopic'
 import {
   getDescriptionUpdateEvent,
   getDescriptionValidationsUpdateEvent,

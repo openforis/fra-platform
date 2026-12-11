@@ -30,11 +30,7 @@ const schema = {
   },
 }
 
-const processor = unified()
-  .use(rehypeRaw)
-  .use(rehypeSanitize, schema)
-  .use(rehypeParse, { fragment: true })
-  .use(rehypeStringify)
+const processor = unified().use(rehypeRaw).use(rehypeSanitize, schema).use(rehypeParse, { fragment: true }).use(rehypeStringify)
 
 // removes scripts, event handlers, javascript: links and tags/attributes not in the schema
 const sanitize = (html: string): string => processor.processSync(html).toString()

@@ -39,12 +39,7 @@ export enum UsersOrderBy {
   fullName = 'full_name',
 }
 
-export type TablePaginatedOrderByProperty =
-  | CountriesOrderBy
-  | InvitationsOrderBy
-  | LinksOrderBy
-  | RepositoryOrderBy
-  | UsersOrderBy
+export type TablePaginatedOrderByProperty = CountriesOrderBy | InvitationsOrderBy | LinksOrderBy | RepositoryOrderBy | UsersOrderBy
 
 export type TablePaginatedOrderBy = {
   direction?: TablePaginatedOrderByDirection

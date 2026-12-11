@@ -4,10 +4,7 @@ import { PropsGetAssessments } from 'server/cache/repository/assessment/_propsGe
 import { getAssessmentsMap } from 'server/cache/repository/assessment/getAssessmentsMap'
 import { BaseProtocol, DB } from 'server/db/db'
 
-export const getAssessmentsList = async (
-  props: PropsGetAssessments,
-  client: BaseProtocol = DB
-): Promise<Array<Assessment>> => {
+export const getAssessmentsList = async (props: PropsGetAssessments, client: BaseProtocol = DB): Promise<Array<Assessment>> => {
   const assessmentsMap = await getAssessmentsMap(props, client)
 
   return Object.values(assessmentsMap)

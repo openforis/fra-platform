@@ -9,10 +9,7 @@ const tableName = 'table_5_1'
 const colName = 'total'
 const variableName = 'forest_1990'
 const cell = { colName, tableName, variableName }
-const functions: Array<ColName> = [
-  'infrastructure_and_managed_natural_resources',
-  'soil_water_and_other_forest_ecosystem_functions',
-]
+const functions: Array<ColName> = ['infrastructure_and_managed_natural_resources', 'soil_water_and_other_forest_ecosystem_functions']
 
 const datum = (raw: string, col = colName): NodeUpdate => ({ ...cell, colName: col, value: { raw } })
 

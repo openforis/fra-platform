@@ -16,10 +16,7 @@ const ODPCommentsDiffView: React.FC<Props> = (props) => {
   const originalDataPointHistory = useLastApprovedOriginalDataPoint()
 
   const current = useMemo<string>(() => originalDataPoint.comments?.[field] ?? '', [field, originalDataPoint.comments])
-  const prev = useMemo<string>(
-    () => originalDataPointHistory?.comments?.[field] ?? '',
-    [field, originalDataPointHistory?.comments]
-  )
+  const prev = useMemo<string>(() => originalDataPointHistory?.comments?.[field] ?? '', [field, originalDataPointHistory?.comments])
 
   return <DiffDOM current={current} prev={prev} />
 }

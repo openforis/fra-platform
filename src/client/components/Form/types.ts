@@ -19,9 +19,7 @@ export enum FormFieldType {
   userRole = 'userRole',
 }
 
-export type WatchCallback<FIELD_VALUES = FieldValues, RETURNED = unknown> = (props: {
-  values: FIELD_VALUES
-}) => RETURNED
+export type WatchCallback<FIELD_VALUES = FieldValues, RETURNED = unknown> = (props: { values: FIELD_VALUES }) => RETURNED
 
 export type FieldDefinition<FIELD_VALUES = FieldValues> = {
   country?: { allowAtlantis?: boolean } // specific country type options

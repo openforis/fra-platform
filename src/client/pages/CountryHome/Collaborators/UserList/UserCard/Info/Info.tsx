@@ -1,7 +1,6 @@
 import './Info.scss'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-
 import classNames from 'classnames'
 
 import { CountryIso } from 'meta/area/countryIso'
@@ -27,9 +26,7 @@ const Info: React.FC<Props> = (props: Props) => {
         <div className="name">{user.fullName}</div>
 
         {isInvitation && (
-          <div className={classNames('invitation-badge', { expired })}>
-            {expired ? t('common.expired') : t('common.pending')}
-          </div>
+          <div className={classNames('invitation-badge', { expired })}>{expired ? t('common.expired') : t('common.pending')}</div>
         )}
       </div>
     </div>

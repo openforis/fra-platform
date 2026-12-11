@@ -1,5 +1,3 @@
-import { Numbers } from 'utils/numbers'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { AssessmentName, AssessmentNames } from 'meta/assessment/assessment'
 import { CycleName } from 'meta/assessment/cycle'
@@ -9,6 +7,7 @@ import { RecordAssessmentDatas } from 'meta/data/recordDatas'
 import { UnitConverter } from 'meta/dataExport/unitConverter'
 import { UnitFactors } from 'meta/dataExport/unitFactor'
 import { UnitName } from 'meta/measurement/unitName'
+import { Numbers } from 'utils/numbers'
 
 // import { getPanEuropeanTableMapping } from 'client/pages/DataExport/utils/panEuropean'
 
@@ -41,16 +40,7 @@ type FormatValueProps = {
 type Returned = { columnKey: string; value: string }
 
 export const formatValue = (props: FormatValueProps): Returned => {
-  const {
-    assessmentName,
-    colName,
-    countryIso,
-    cycleName,
-    data,
-    format = TableCellNumberFormat.decimal,
-    tableName,
-    variableName,
-  } = props
+  const { assessmentName, colName, countryIso, cycleName, data, format = TableCellNumberFormat.decimal, tableName, variableName } = props
   const columnKey = colName
 
   let value = RecordAssessmentDatas.getDatum({
@@ -81,9 +71,7 @@ export const formatValue = (props: FormatValueProps): Returned => {
 }
 
 export const convertValue = (value: string, base: UnitName, unit: UnitName): string =>
-  base && base !== unit && Object.keys(UnitFactors).includes(base)
-    ? UnitConverter.convertValue(value, base, unit)
-    : value
+  base && base !== unit && Object.keys(UnitFactors).includes(base) ? UnitConverter.convertValue(value, base, unit) : value
 
 /**
  * Helper function to handle datamase mapping for table names

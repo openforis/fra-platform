@@ -55,8 +55,7 @@ const GenerateValues: React.FC<Props> = (props) => {
   // ODPs cannot be hidden for table 1a
   if (!useOriginalDataPoint && tableName === TableNames.forestCharacteristics) return null
 
-  const buttonLabel =
-    isEstimationPending || !buttonEnabled ? 'tableWithOdp.generatingFraValues' : 'tableWithOdp.generateFraValues'
+  const buttonLabel = isEstimationPending || !buttonEnabled ? 'tableWithOdp.generatingFraValues' : 'tableWithOdp.generateFraValues'
 
   const options = methods.map<Option>((m) => {
     return { value: m.method, label: t(m.labelKey) }

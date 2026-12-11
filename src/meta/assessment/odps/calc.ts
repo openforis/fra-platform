@@ -1,29 +1,21 @@
+import { ODPNationalClass, OriginalDataPoint } from 'meta/assessment/originalDataPoint'
 import { Numbers } from 'utils/numbers'
 import { Objects } from 'utils/objects'
-
-import { ODPNationalClass, OriginalDataPoint } from 'meta/assessment/originalDataPoint'
 
 import { hasNaturallyRegenerating } from './nationalClassUtils'
 
 export const calcTotalArea = (props: { originalDataPoint: OriginalDataPoint }): string | null => {
   const { originalDataPoint } = props
-  const areas = originalDataPoint.nationalClasses
-    .map((nationalClass) => nationalClass.area)
-    .filter((area) => !Objects.isNil(area))
+  const areas = originalDataPoint.nationalClasses.map((nationalClass) => nationalClass.area).filter((area) => !Objects.isNil(area))
   return Numbers.sum(areas)
 }
 
-export const calcTotalFieldArea = (props: {
-  originalDataPoint: OriginalDataPoint
-  field: keyof ODPNationalClass
-}): number => {
+export const calcTotalFieldArea = (props: { originalDataPoint: OriginalDataPoint; field: keyof ODPNationalClass }): number => {
   const { field, originalDataPoint } = props
   const nationalClasses = originalDataPoint.nationalClasses.filter(
     (nationalClass) => !Objects.isNil(nationalClass.area) && !Objects.isNil(nationalClass[field])
   )
-  const values = nationalClasses.map((nationalClass) =>
-    Numbers.mul(nationalClass.area, nationalClass[field] as string).div(100.0)
-  )
+  const values = nationalClasses.map((nationalClass) => Numbers.mul(nationalClass.area, nationalClass[field] as string).div(100.0))
   return Numbers.sum(values)
 }
 
@@ -34,10 +26,7 @@ export const calcTotalSubFieldArea = (props: {
 }): number => {
   const { field, originalDataPoint, subField } = props
   const nationalClasses = originalDataPoint.nationalClasses.filter(
-    (nationalClass) =>
-      !Objects.isNil(nationalClass.area) &&
-      !Objects.isNil(nationalClass[field]) &&
-      !Objects.isNil(nationalClass[subField])
+    (nationalClass) => !Objects.isNil(nationalClass.area) && !Objects.isNil(nationalClass[field]) && !Objects.isNil(nationalClass[subField])
   )
   const values = nationalClasses.map((nationalClass) => {
     const x = Numbers.mul(nationalClass.area, nationalClass[field] as string)
@@ -57,10 +46,7 @@ export const calcTotalSubSubFieldArea = (props: {
   const { field, originalDataPoint, subField, subSubField } = props
 
   const nationalClasses = originalDataPoint.nationalClasses.filter(
-    (nationalClass) =>
-      !Objects.isNil(nationalClass.area) &&
-      !Objects.isNil(nationalClass[field]) &&
-      !Objects.isNil(nationalClass[subField])
+    (nationalClass) => !Objects.isNil(nationalClass.area) && !Objects.isNil(nationalClass[field]) && !Objects.isNil(nationalClass[subField])
   )
 
   // get all national classes with parent value for this subsub field
@@ -69,10 +55,7 @@ export const calcTotalSubSubFieldArea = (props: {
   })
 
   // if we have one or more parent value and any subsub value is null, return null
-  if (
-    withParentValue.length > 0 &&
-    withParentValue.every((nationalClass) => Objects.isNil(nationalClass[subSubField]))
-  ) {
+  if (withParentValue.length > 0 && withParentValue.every((nationalClass) => Objects.isNil(nationalClass[subSubField]))) {
     return null
   }
 
@@ -188,14 +171,8 @@ export const calculateValues = (originalDataPoint: OriginalDataPoint) => {
   }
 
   let total = null
-  if (
-    !Objects.isEmpty(naturalForestArea) ||
-    !Objects.isEmpty(plantationForestArea) ||
-    !Objects.isEmpty(otherPlantedForestArea)
-  ) {
-    total = Numbers.toString(
-      Numbers.sum([naturalForestArea ?? '0', plantationForestArea ?? '0', otherPlantedForestArea ?? '0'])
-    )
+  if (!Objects.isEmpty(naturalForestArea) || !Objects.isEmpty(plantationForestArea) || !Objects.isEmpty(otherPlantedForestArea)) {
+    total = Numbers.toString(Numbers.sum([naturalForestArea ?? '0', plantationForestArea ?? '0', otherPlantedForestArea ?? '0']))
   }
 
   let totalForestArea = null

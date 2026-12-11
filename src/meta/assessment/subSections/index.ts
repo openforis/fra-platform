@@ -26,10 +26,8 @@ const cloneProps = (props: { cycleSource: Cycle; cycleTarget: Cycle; subSection:
   } else {
     _props.descriptions[cycleTargetUuid] = {}
   }
-  if (!Objects.isNil(_props.hidden?.[cycleSourceUuid]))
-    _props.hidden[cycleTargetUuid] = Objects.cloneDeep(_props.hidden[cycleSourceUuid])
-  if (!Objects.isNil(_props.hints?.[cycleSourceUuid]))
-    _props.hints[cycleTargetUuid] = Objects.cloneDeep(_props.hints[cycleSourceUuid])
+  if (!Objects.isNil(_props.hidden?.[cycleSourceUuid])) _props.hidden[cycleTargetUuid] = Objects.cloneDeep(_props.hidden[cycleSourceUuid])
+  if (!Objects.isNil(_props.hints?.[cycleSourceUuid])) _props.hints[cycleTargetUuid] = Objects.cloneDeep(_props.hints[cycleSourceUuid])
 
   return _props
 }

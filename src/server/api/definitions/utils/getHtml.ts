@@ -4,10 +4,7 @@ import { marked } from 'marked'
 type Props = { assessmentName: string; cycleName: string; lang: string; name: string }
 const getDefinition = (props: Props): Promise<string> => {
   const { assessmentName, cycleName, lang, name } = props
-  return fs.promises.readFile(
-    `${__dirname}/../../../static/definitions/${assessmentName}/${cycleName}/${lang}/${name}.md`,
-    'utf8'
-  )
+  return fs.promises.readFile(`${__dirname}/../../../static/definitions/${assessmentName}/${cycleName}/${lang}/${name}.md`, 'utf8')
 }
 
 const _getAnchorAndTextFromHeader = (header: string): { anchor: string; text: string } => {

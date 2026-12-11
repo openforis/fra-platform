@@ -20,14 +20,7 @@ const Table: React.FC<Props> = (props: Props) => {
   const disabled = true
 
   return (
-    <TableComponent
-      assessmentName={assessmentName}
-      data={data}
-      disabled={disabled}
-      hideReview
-      sectionName={sectionName}
-      table={table}
-    />
+    <TableComponent assessmentName={assessmentName} data={data} disabled={disabled} hideReview sectionName={sectionName} table={table} />
   )
 }
 

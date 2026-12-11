@@ -32,9 +32,7 @@ export const useEstimationDetails = (props: Props): Returned => {
   const variableOptions = variables[variableName]
   const { changeRates } = variableOptions
   const executedBeforeOdpUpdate =
-    createdAt &&
-    odpLastUpdatedTimestamp &&
-    Dates.isBefore(Dates.parseISO(createdAt), Dates.parseISO(odpLastUpdatedTimestamp))
+    createdAt && odpLastUpdatedTimestamp && Dates.isBefore(Dates.parseISO(createdAt), Dates.parseISO(odpLastUpdatedTimestamp))
 
   const node = (
     <div className="table-grid__data-cell-flag-estimate">
@@ -53,8 +51,7 @@ export const useEstimationDetails = (props: Props): Returned => {
       )}
       {executedBeforeOdpUpdate && (
         <div className="table-grid__data-cell-flag-estimate tooltipMessage">
-          <Icon className="icon-middle" name={IconName.alert} />{' '}
-          {t('page.assessmentSection.odpUpdatedAfterEstimatingThisCell')}
+          <Icon className="icon-middle" name={IconName.alert} /> {t('page.assessmentSection.odpUpdatedAfterEstimatingThisCell')}
         </div>
       )}
     </div>

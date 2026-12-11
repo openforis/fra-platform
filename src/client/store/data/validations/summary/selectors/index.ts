@@ -44,10 +44,7 @@ const subSectionHasErrors = createSelector(
   (subSectionUuid, summary) => !(summary.subsections?.[subSectionUuid]?.valid ?? true)
 )
 
-const sectionHasErrors = createSelector(
-  [_getTargetUuid, get],
-  (sectionUuid, summary) => !(summary.sections?.[sectionUuid]?.valid ?? true)
-)
+const sectionHasErrors = createSelector([_getTargetUuid, get], (sectionUuid, summary) => !(summary.sections?.[sectionUuid]?.valid ?? true))
 
 export const SummaryValidationSelectors = {
   get,

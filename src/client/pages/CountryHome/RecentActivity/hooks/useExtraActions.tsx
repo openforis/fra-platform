@@ -7,11 +7,7 @@ import { Users } from 'meta/user/users'
 
 import { useAppDispatch } from 'client/store/hooks'
 import { TablePaginatedActions } from 'client/store/tablePaginated/actions'
-import {
-  useTablePaginatedFilters,
-  useTablePaginatedOrderBy,
-  useTablePaginatedPage,
-} from 'client/store/tablePaginated/hooks/tablePaginated'
+import { useTablePaginatedFilters, useTablePaginatedOrderBy, useTablePaginatedPage } from 'client/store/tablePaginated/hooks/tablePaginated'
 import { useUser } from 'client/store/user/hooks/user'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
 import { useRefreshActivities } from 'client/hooks/useRefreshActivities'

@@ -23,7 +23,5 @@ const _getCountryItem = (props: CountryRenderProps): string => {
 // Returns the HTML body of the email
 export const _getHtmlItems = (props: RenderProps): string => {
   const { assessment, countryEntries, cycle, subSections, t } = props
-  return countryEntries
-    .map((countryEntry) => _getCountryItem({ assessment, countryEntry, cycle, subSections, t }))
-    .join('')
+  return countryEntries.map((countryEntry) => _getCountryItem({ assessment, countryEntry, cycle, subSections, t })).join('')
 }

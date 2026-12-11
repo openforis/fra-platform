@@ -14,10 +14,7 @@ export const useSelectableGroupConfig = (props: Props): Returned => {
   const { data, selectProps } = props
   const { value } = selectProps
 
-  const selectedValues = useMemo<Array<string>>(
-    () => (Array.isArray(value) ? value.map((opt) => opt.value) : []),
-    [value]
-  )
+  const selectedValues = useMemo<Array<string>>(() => (Array.isArray(value) ? value.map((opt) => opt.value) : []), [value])
 
   const groupOptionValues = useMemo<Array<string>>(() => data.options.map((option) => option.value), [data.options])
 

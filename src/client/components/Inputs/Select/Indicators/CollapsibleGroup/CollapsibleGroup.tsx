@@ -21,12 +21,7 @@ export const CollapsibleGroup: React.FC<GroupProps<Option>> = (props: GroupProps
 
   const handleHeadingClick = (e: React.MouseEvent): void => {
     const target = e.target as HTMLElement
-    if (
-      target.tagName === 'BUTTON' ||
-      target.closest('button') ||
-      target.tagName === 'INPUT' ||
-      target.closest('input[type="checkbox"]')
-    ) {
+    if (target.tagName === 'BUTTON' || target.closest('button') || target.tagName === 'INPUT' || target.closest('input[type="checkbox"]')) {
       return
     }
 
@@ -59,11 +54,7 @@ export const CollapsibleGroup: React.FC<GroupProps<Option>> = (props: GroupProps
               <span className="select__group-label">{headingProps.data.label}</span>
             )}
 
-            <button
-              className={classNames('select__group-collapse-button', { expanded })}
-              onClick={toggleExpanded}
-              type="button"
-            >
+            <button className={classNames('select__group-collapse-button', { expanded })} onClick={toggleExpanded} type="button">
               <Icon name={IconName.smallDown} />
             </button>
           </Flex>

@@ -10,8 +10,7 @@ import { CycleRouteParams } from 'meta/routes/routeParams/cycle'
 import { OriginalDataPointRouteParams } from 'meta/routes/routeParams/originalDataPoint'
 import { SectionRouteParams } from 'meta/routes/routeParams/section'
 
-export const useAssessmentRouteParams = (): Readonly<Partial<AssessmentRouteParams>> =>
-  useParams<AssessmentRouteParams>()
+export const useAssessmentRouteParams = (): Readonly<Partial<AssessmentRouteParams>> => useParams<AssessmentRouteParams>()
 
 export const useCycleRouteParams = (): Readonly<Partial<CycleRouteParams>> => useParams<CycleRouteParams>()
 

@@ -1,6 +1,5 @@
 import './InputRange.scss'
 import React, { forwardRef, InputHTMLAttributes, useEffect, useImperativeHandle, useRef } from 'react'
-
 import classNames from 'classnames'
 
 export enum InputRangeSize {
@@ -25,16 +24,7 @@ const InputRange = forwardRef<HTMLInputElement, Props>((props, outerRef) => {
 
   return (
     <div className={classNames('input-range', `size-${size}`, { disabled })}>
-      <input
-        ref={inputRef}
-        disabled={disabled}
-        max={max}
-        min={min}
-        onChange={onChange}
-        step={step}
-        type="range"
-        value={value}
-      />
+      <input ref={inputRef} disabled={disabled} max={max} min={min} onChange={onChange} step={step} type="range" value={value} />
       {unit && <span className="input-range-value">{`${value}${unit}`}</span>}
     </div>
   )

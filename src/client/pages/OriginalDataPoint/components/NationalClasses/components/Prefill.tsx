@@ -50,11 +50,7 @@ export const Prefill: React.FC<Props> = (props) => {
         size={SelectSize.s}
         value={selectedPreviousYear}
       />
-      <Button
-        disabled={copyDisabled || selectedPreviousYear === ''}
-        label={t('nationalDataPoint.prefill')}
-        onClick={onCopyClick}
-      />
+      <Button disabled={copyDisabled || selectedPreviousYear === ''} label={t('nationalDataPoint.prefill')} onClick={onCopyClick} />
     </div>
   )
 }

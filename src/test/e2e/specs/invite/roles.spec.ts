@@ -63,10 +63,7 @@ testConfigs.forEach(({ assessmentName, countryIso, cycleName, fillAcceptForm, ro
       invitationPath = await seedInvitation(browser, testInfo, testUser)
     })
 
-    test(`${label} registers and accepts invitation and Admin sees no pending badge`, async ({
-      authenticatedPage,
-      browser,
-    }) => {
+    test(`${label} registers and accepts invitation and Admin sees no pending badge`, async ({ authenticatedPage, browser }) => {
       await test.step(`${label} registers and accepts invitation`, async () => {
         const context = await browser.newContext({ baseURL: test.info().project.use.baseURL })
         const page = await context.newPage()
@@ -118,10 +115,7 @@ testConfigs.forEach(({ assessmentName, countryIso, cycleName, fillAcceptForm, ro
       await context.close()
     })
 
-    test(`${label} logs in and accepts invitation and Admin sees no pending badge`, async ({
-      authenticatedPage,
-      browser,
-    }) => {
+    test(`${label} logs in and accepts invitation and Admin sees no pending badge`, async ({ authenticatedPage, browser }) => {
       await test.step(`${label} logs in and accepts invitation`, async () => {
         const context = await browser.newContext({ baseURL: test.info().project.use.baseURL })
         const page = await context.newPage()
@@ -155,10 +149,7 @@ testConfigs.forEach(({ assessmentName, countryIso, cycleName, fillAcceptForm, ro
       invitationPath = await seedInvitation(browser, testInfo, testUser)
     })
 
-    test(`${label} accepts invitation while already logged in and Admin sees no pending badge`, async ({
-      authenticatedPage,
-      browser,
-    }) => {
+    test(`${label} accepts invitation while already logged in and Admin sees no pending badge`, async ({ authenticatedPage, browser }) => {
       await test.step(`${label} accepts invitation while already logged in`, async () => {
         const context = await browser.newContext({ baseURL: test.info().project.use.baseURL })
         const page = await context.newPage()
@@ -196,9 +187,7 @@ testConfigs.forEach(({ assessmentName, countryIso, cycleName, fillAcceptForm, ro
         invitationPath = await seedInvitation(browser, testInfo, testUser)
       })
 
-      test(`Admin visits ${label} invitation link (wrong user) and sees notification`, async ({
-        authenticatedPage,
-      }) => {
+      test(`Admin visits ${label} invitation link (wrong user) and sees notification`, async ({ authenticatedPage }) => {
         // Admin is already logged in as a different user
         await authenticatedPage.goto(invitationPath)
 

@@ -1,11 +1,10 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { Table } from 'meta/assessment/table'
 import { RecordAssessmentData, RecordColumnData } from 'meta/data/recordData'
 import { RecordAssessmentDatas } from 'meta/data/recordDatas'
+import { Objects } from 'utils/objects'
 
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
@@ -47,8 +46,7 @@ export const useChartData = (props: Props): Returned => {
         const { name: trendName } = trend
         const nodeValue = rowData?.[trendName]
 
-        const exclude =
-          Objects.isNil(nodeValue?.raw) || (print && !Objects.isNil(columnsReport) && !columnsReport.includes(colName))
+        const exclude = Objects.isNil(nodeValue?.raw) || (print && !Objects.isNil(columnsReport) && !columnsReport.includes(colName))
         // add datum to its trend
         if (!exclude) {
           const year = Number(colName)

@@ -8,9 +8,7 @@ const _getLogKey = (job: VerifyAllLinksJob): string => {
 
   const assessmentName = assessment.props.name
   const cycleName = cycle.name
-  const scope = Objects.isEmpty(countryIso)
-    ? `${assessmentName}-${cycleName}`
-    : `${assessmentName}-${cycleName}-${countryIso}`
+  const scope = Objects.isEmpty(countryIso) ? `${assessmentName}-${cycleName}` : `${assessmentName}-${cycleName}-${countryIso}`
   return `[visitCycleLinks-workerThread] [${scope}] [job-${job.id}]`
 }
 

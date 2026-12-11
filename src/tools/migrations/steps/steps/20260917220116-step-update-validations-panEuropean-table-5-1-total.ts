@@ -11,11 +11,7 @@ const assessmentName = AssessmentNames.panEuropean
 const cycleName = CycleNames._2025
 const tableName = 'table_5_1'
 const years = ['1990', '2000', '2005', '2010', '2015', '2020', '2025']
-const colNames = [
-  'total',
-  'infrastructure_and_managed_natural_resources',
-  'soil_water_and_other_forest_ecosystem_functions',
-]
+const colNames = ['total', 'infrastructure_and_managed_natural_resources', 'soil_water_and_other_forest_ecosystem_functions']
 
 // The formulas of the total rows were rotated, each column checked the sum of another column
 const getValidateFn = (year: string, colName: string): string =>

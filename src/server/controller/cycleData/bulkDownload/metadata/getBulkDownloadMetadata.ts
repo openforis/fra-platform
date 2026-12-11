@@ -11,11 +11,7 @@ import { getForestRestoration } from 'server/controller/cycleData/bulkDownload/m
 import { getNDPYear } from 'server/controller/cycleData/bulkDownload/metadata/_files/ndpYear'
 import { getNonWoodForestProducts } from 'server/controller/cycleData/bulkDownload/metadata/_files/nonWoodForestProducts'
 import { getTierData } from 'server/controller/cycleData/bulkDownload/metadata/_files/tierData'
-import {
-  BulkDownloadMetadata,
-  PropsBulkDownload,
-  PropsBulkDownloadFileBuilder,
-} from 'server/controller/cycleData/bulkDownload/types'
+import { BulkDownloadMetadata, PropsBulkDownload, PropsBulkDownloadFileBuilder } from 'server/controller/cycleData/bulkDownload/types'
 
 type Props = PropsBulkDownload & { includeClimaticDomain?: boolean }
 
@@ -42,9 +38,7 @@ export const getBulkDownloadMetadata = async (props: Props): Promise<BulkDownloa
     getNonWoodForestProducts(propsFileBuilder),
     getForestPolicy(propsFileBuilder),
     getNDPYear(propsFileBuilder),
-    ...(is2020
-      ? []
-      : [getDegradedForest(propsFileBuilder), getForestRestoration(propsFileBuilder), getTierData(propsFileBuilder)]),
+    ...(is2020 ? [] : [getDegradedForest(propsFileBuilder), getForestRestoration(propsFileBuilder), getTierData(propsFileBuilder)]),
   ]
 
   return { colForestArea, files }

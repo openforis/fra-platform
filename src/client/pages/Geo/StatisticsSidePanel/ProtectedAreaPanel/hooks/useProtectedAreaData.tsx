@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Numbers } from 'utils/numbers'
-
 import { ProtectedAreaEstimations } from 'meta/geo/protectedArea/estimations'
 import { protectedAreaSources } from 'meta/geo/protectedArea/sources'
+import { Numbers } from 'utils/numbers'
 
 import { useGeoProtectedAreas, useGeoStatistics } from 'client/store/geo/statistics/hooks/statistics'
 import { StatisticsTableData } from 'client/pages/Geo/StatisticsSidePanel/StatisticsTable/types'

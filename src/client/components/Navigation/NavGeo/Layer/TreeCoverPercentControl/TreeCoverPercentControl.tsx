@@ -27,8 +27,7 @@ const TreeCoverPercentControl: React.FC<Props> = (props) => {
   useFetchNewLayerOption(sectionKey, layerKey, 'gteTreeCoverPercent', layer)
 
   const handlePercentageChange = useCallback<(percentage: number) => void>(
-    (percentage) =>
-      dispatch(LayersActions.setOptionsProperty({ layerKey, key: 'gteTreeCoverPercent', value: percentage })),
+    (percentage) => dispatch(LayersActions.setOptionsProperty({ layerKey, key: 'gteTreeCoverPercent', value: percentage })),
     [dispatch, layerKey]
   )
 

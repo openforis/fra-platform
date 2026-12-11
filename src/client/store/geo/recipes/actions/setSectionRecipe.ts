@@ -1,11 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { Objects } from 'utils/objects'
 
 import { CountryIso } from 'meta/area/countryIso'
 import { ForestKey } from 'meta/geo/forest/key'
 import { Recipe } from 'meta/geo/layer/recipe'
 import { LayerSectionKey } from 'meta/geo/layer/sectionKey'
 import { sectionsMap } from 'meta/geo/sections'
+import { Objects } from 'utils/objects'
 
 import { LayersActions } from 'client/store/geo/layers/actions'
 import { LayersSelectors } from 'client/store/geo/layers/selectors'

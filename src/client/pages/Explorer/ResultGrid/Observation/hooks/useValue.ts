@@ -25,10 +25,7 @@ export const useValue = (props: ObservationProps): Returned => {
 
   const selectedUnits = useExplorerUnits()
 
-  const measure = useMemo<Measure | undefined>(
-    () => measures?.find((m) => m.name === measureName),
-    [measureName, measures]
-  )
+  const measure = useMemo<Measure | undefined>(() => measures?.find((m) => m.name === measureName), [measureName, measures])
 
   return useMemo<Returned>(() => {
     if (Objects.isEmpty(data)) return ''

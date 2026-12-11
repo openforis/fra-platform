@@ -1,6 +1,5 @@
 import './ActivityListItem.scss'
 import React from 'react'
-
 import classNames from 'classnames'
 
 import { KioskActivity } from 'meta/kiosk/activity'

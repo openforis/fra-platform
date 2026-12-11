@@ -26,10 +26,7 @@ test.describe('National data point: extent of forest - failure', () => {
   test.describe('empty national class name', () => {
     test.use({ ndpSeeds: [{ countryIso, nationalClasses: [namedClassWithArea], year: seededYear }] })
 
-    test('NC clears the national class name and sees the error in both 1a and 1b', async ({
-      authenticatedPage,
-      ndp,
-    }) => {
+    test('NC clears the national class name and sees the error in both 1a and 1b', async ({ authenticatedPage, ndp }) => {
       const page = authenticatedPage
       expect(ndp.id).toBeTruthy()
 
@@ -91,10 +88,7 @@ test.describe('National data point: extent of forest - failure', () => {
   test.describe('percentages over 100', () => {
     test.use({ ndpSeeds: [{ countryIso, nationalClasses: [namedClassWithArea], year: seededYear }] })
 
-    test('NC enters forest and other wooded land percentages over 100 and sees the error in 1a', async ({
-      authenticatedPage,
-      ndp,
-    }) => {
+    test('NC enters forest and other wooded land percentages over 100 and sees the error in 1a', async ({ authenticatedPage, ndp }) => {
       const page = authenticatedPage
       expect(ndp.id).toBeTruthy()
 
@@ -106,11 +100,7 @@ test.describe('National data point: extent of forest - failure', () => {
 
       const percentageCell = page.locator('td.fra-table__cell.validation-error')
       await expect(percentageCell.first()).toBeVisible({ timeout: Timeouts.medium })
-      await TooltipUtils.expectValidationTooltip(
-        page,
-        percentageCell.first(),
-        `${className} should be not greater than 100%`
-      )
+      await TooltipUtils.expectValidationTooltip(page, percentageCell.first(), `${className} should be not greater than 100%`)
 
       // Check for error flag in navigation for 1a - 1b show not have an error
       await NavigationUtils.subSectionHasError(page, extentOfForestPath, true)

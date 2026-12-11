@@ -34,9 +34,7 @@ test.describe('Section descriptions: data sources - delete rows', () => {
     await DescriptionsApi.clear(browser, x12BiomassStock)
   })
 
-  test('NC deletes empty data sources and sees the errors of the other data sources stay', async ({
-    authenticatedPage,
-  }) => {
+  test('NC deletes empty data sources and sees the errors of the other data sources stay', async ({ authenticatedPage }) => {
     // Each step opens its own page, like each test did, so its waits only see its own requests
     const context = authenticatedPage.context()
 
@@ -51,15 +49,9 @@ test.describe('Section descriptions: data sources - delete rows', () => {
 
       await DescriptionUtils.getDescriptionToggleEditButton(page, dataSourcesTitle, 'Edit').click()
       await addDataSource(page, keptReference.html)
-      await DescriptionUtils.save(page, () =>
-        DataSourceUtils.selectOption(page, keptReference.text, 'type', typeOption)
-      )
-      await DescriptionUtils.save(page, () =>
-        DataSourceUtils.selectOption(page, keptReference.text, 'variables', variableOption)
-      )
-      await DescriptionUtils.save(page, () =>
-        DataSourceUtils.selectOption(page, keptReference.text, 'year', yearOption)
-      )
+      await DescriptionUtils.save(page, () => DataSourceUtils.selectOption(page, keptReference.text, 'type', typeOption))
+      await DescriptionUtils.save(page, () => DataSourceUtils.selectOption(page, keptReference.text, 'variables', variableOption))
+      await DescriptionUtils.save(page, () => DataSourceUtils.selectOption(page, keptReference.text, 'year', yearOption))
 
       await addDataSource(page, deletedReference.html)
       const deletedTypeCell = await DataSourceUtils.getTypeCell(page, deletedReference.text)

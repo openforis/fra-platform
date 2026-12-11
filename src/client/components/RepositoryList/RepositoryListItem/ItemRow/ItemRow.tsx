@@ -41,11 +41,7 @@ const ItemRow: React.FC<Props> = (props) => {
   let actionCell: React.ReactNode = allowEditing ? <div /> : null
   if (selectable) {
     actionCell = (
-      <ButtonCheckBox
-        checked={selectedUuids.includes(item.uuid)}
-        onClick={() => onSelect(item)}
-        variant={ButtonCheckboxVariant.checkbox}
-      />
+      <ButtonCheckBox checked={selectedUuids.includes(item.uuid)} onClick={() => onSelect(item)} variant={ButtonCheckboxVariant.checkbox} />
     )
   } else if (allowEditing && onOpenPanel && canEdit) {
     actionCell = (
@@ -66,9 +62,7 @@ const ItemRow: React.FC<Props> = (props) => {
       <div className="repository-list-item__name" style={{ paddingLeft: depth * 20 + 20 }}>
         <RepositoryLink datum={item} />
       </div>
-      {showColumns && (
-        <div className="repository-list-item__created-at">{Dates.getRelativeDate(item.createdAt, t)}</div>
-      )}
+      {showColumns && <div className="repository-list-item__created-at">{Dates.getRelativeDate(item.createdAt, t)}</div>}
       {showColumns && !selectable && (
         <div
           className="repository-list-item__icon-wrapper"

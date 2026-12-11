@@ -13,9 +13,7 @@ import { hansenPercentages } from 'meta/geo/hansen'
  * @param {ForestEstimations} fetchedForestEstimations Forest Estimations object.
  * @public
  */
-export const buildForestEstimationsDataTable = (
-  fetchedForestEstimations: ForestEstimations
-): Array<ForestEstimationEntry> => {
+export const buildForestEstimationsDataTable = (fetchedForestEstimations: ForestEstimations): Array<ForestEstimationEntry> => {
   const estimationsData: Array<ForestEstimationEntry> = []
   const fra1ALandArea = fetchedForestEstimations.data.fra1aLandArea
   const reportedFra1aForestArea = fetchedForestEstimations.data.fra1aForestArea
@@ -32,9 +30,7 @@ export const buildForestEstimationsDataTable = (
 
     if (key !== ForestKey.Hansen) {
       const sourceLabelKey = metadata.titleKey ?? key
-      const area = fetchedForestEstimations.data[
-        metadata.forestAreaDataProperty as keyof ForestEstimationsData
-      ] as number
+      const area = fetchedForestEstimations.data[metadata.forestAreaDataProperty as keyof ForestEstimationsData] as number
 
       if (typeof area === 'undefined') return
 
@@ -47,9 +43,7 @@ export const buildForestEstimationsDataTable = (
     } else {
       hansenPercentages.forEach((number: number) => {
         const sourceLabelKey = 'geo.sections.forest.layerTitles.hansenGfc2020WithPercent'
-        const area = fetchedForestEstimations.data[
-          (metadata.forestAreaDataProperty + number) as keyof ForestEstimationsData
-        ] as number
+        const area = fetchedForestEstimations.data[(metadata.forestAreaDataProperty + number) as keyof ForestEstimationsData] as number
 
         if (typeof area === 'undefined') return
 

@@ -71,10 +71,7 @@ test.describe('Country status: submit to review - with errors', () => {
     tableSeeds: [andExtentOfForest],
   })
 
-  test('Admin enters an invalid value, opens send to review and sees the errors warning', async ({
-    authenticatedPage,
-    country,
-  }) => {
+  test('Admin enters an invalid value, opens send to review and sees the errors warning', async ({ authenticatedPage, country }) => {
     const page = authenticatedPage
     expect(country.props.status).toBe(CountryStatus.editing)
 

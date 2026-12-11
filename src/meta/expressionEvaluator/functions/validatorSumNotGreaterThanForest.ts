@@ -11,13 +11,8 @@ export const validatorSumNotGreaterThanForest: ExpressionFunction<Context> = {
   name: ValidatorName.sumNotGreaterThanForest,
   minArity: 2,
   executor: () => {
-    return (
-      forestArea?: string,
-      value?: string,
-      _messages?: Array<NodeValueValidationMessage>
-    ): NodeValueValidation => {
-      const valid =
-        Objects.isEmpty(forestArea) || Objects.isEmpty(value) || Numbers.greaterThanWithTolerance(forestArea, value)
+    return (forestArea?: string, value?: string, _messages?: Array<NodeValueValidationMessage>): NodeValueValidation => {
+      const valid = Objects.isEmpty(forestArea) || Objects.isEmpty(value) || Numbers.greaterThanWithTolerance(forestArea, value)
 
       const messages: Array<NodeValueValidationMessage> = valid
         ? undefined

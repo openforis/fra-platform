@@ -33,8 +33,5 @@ export const usePreviousSection = (sectionName?: string): SubSection => {
   const sections = useSections()
   const currentSection = useSection(sectionName)
 
-  return useMemo<SubSection>(
-    () => SubSections.getPrevious({ subSection: currentSection, sections }),
-    [currentSection, sections]
-  )
+  return useMemo<SubSection>(() => SubSections.getPrevious({ subSection: currentSection, sections }), [currentSection, sections])
 }

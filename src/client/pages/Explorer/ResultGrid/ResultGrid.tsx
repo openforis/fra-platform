@@ -74,22 +74,14 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
           <DataCell key={`corner-${idx}`} className="corner-cell primary-x-header" firstCol={idx === 0} header />
         ))}
       {!hasSecondaryXVariable && (
-        <YTitles
-          countryOptionFields={countryOptionFields}
-          hasSecondaryXVariable={hasSecondaryXVariable}
-          yAxisSelection={yAxisSelection}
-        />
+        <YTitles countryOptionFields={countryOptionFields} hasSecondaryXVariable={hasSecondaryXVariable} yAxisSelection={yAxisSelection} />
       )}
 
       {/* Cells export always on the X axis - empty top header row, the title is in the row above the data */}
       {!Objects.isEmpty(cellsExportAlways) &&
         cellsExportAlwaysAxis === Axis.x &&
         cellsExportAlways.map(({ dimensionName, measureName }) => (
-          <DataCell
-            key={`${measureName}-${dimensionName}-x-cell-export-always-corner`}
-            className="export-always-x-header"
-            header
-          />
+          <DataCell key={`${measureName}-${dimensionName}-x-cell-export-always-corner`} className="export-always-x-header" header />
         ))}
 
       {/* Primary X headers, repeated on every column, e.g. Forest area | Forest area */}
@@ -118,22 +110,14 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
       )}
 
       {hasSecondaryXVariable && (
-        <YTitles
-          countryOptionFields={countryOptionFields}
-          hasSecondaryXVariable={hasSecondaryXVariable}
-          yAxisSelection={yAxisSelection}
-        />
+        <YTitles countryOptionFields={countryOptionFields} hasSecondaryXVariable={hasSecondaryXVariable} yAxisSelection={yAxisSelection} />
       )}
 
       {/* Cells export always on the X axis - Headers */}
       {!Objects.isEmpty(cellsExportAlways) &&
         cellsExportAlwaysAxis === Axis.x &&
         cellsExportAlways.map(({ dimensionName, measureName }) => (
-          <DataCell
-            key={`${measureName}-${dimensionName}-x-cell-export-always-header`}
-            className="secondary-x-header"
-            header
-          >
+          <DataCell key={`${measureName}-${dimensionName}-x-cell-export-always-header`} className="secondary-x-header" header>
             <MeasureTitle measureName={measureName} />
           </DataCell>
         ))}
@@ -275,13 +259,9 @@ export const ResultGrid: React.FC<ExplorerGridProps> = (props: ExplorerGridProps
                 AxisType,
                 string | CountryEntry
               >
-              const countryIso = _getCombinationStringValue<CountryIso>(
-                colMap[AxisType.countries] ?? rowMap[AxisType.countries]
-              )
+              const countryIso = _getCombinationStringValue<CountryIso>(colMap[AxisType.countries] ?? rowMap[AxisType.countries])
               const measureName = _getCombinationStringValue(colMap[AxisType.measures] ?? rowMap[AxisType.measures])
-              const dimensionName = _getCombinationStringValue(
-                colMap[AxisType.dimensions] ?? rowMap[AxisType.dimensions]
-              )
+              const dimensionName = _getCombinationStringValue(colMap[AxisType.dimensions] ?? rowMap[AxisType.dimensions])
 
               return (
                 <Observation

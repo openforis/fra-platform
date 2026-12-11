@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { SystemOfMeasurementName, systemsOfMeasurement } from 'meta/measurement/systemOfMeasurement'
 import { UUID } from 'meta/uuid/uuid'
+import { Objects } from 'utils/objects'
 
 import { DB } from 'server/db/db'
 import { SystemOfMeasurementRepository } from 'server/db/repository/measurement/systemOfMeasurement'

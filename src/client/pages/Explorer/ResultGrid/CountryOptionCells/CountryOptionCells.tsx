@@ -18,13 +18,7 @@ const CountryOptionCells: React.FC<Props> = (props) => {
   return (
     <>
       {countryOptionFields.map((field) => (
-        <DataCell
-          key={field.key}
-          className="country-option"
-          dataTestId={DataTestId.explorerCountryOption}
-          header
-          lastRow={lastRow}
-        >
+        <DataCell key={field.key} className="country-option" dataTestId={DataTestId.explorerCountryOption} header lastRow={lastRow}>
           {field.getValue(countryEntry)}
         </DataCell>
       ))}

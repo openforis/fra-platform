@@ -49,9 +49,7 @@ const _expectValues = async (page: Page, values: TableValues): Promise<void> => 
 test.describe('Section tables: 1d - paste', () => {
   test.use({ tableSeeds: [{ ...x13ForestAreaChange, values: _toSeedValues(seededValues) }] })
 
-  test('NC pastes a block of cells and sees only those cells change, also after reloading the page', async ({
-    authenticatedPage,
-  }) => {
+  test('NC pastes a block of cells and sees only those cells change, also after reloading the page', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await _loadTable(page, () => page.goto(x13ForestAreaChangePath))
@@ -77,9 +75,7 @@ test.describe('Section tables: 1d - paste', () => {
     await _expectValues(page, expectedValues)
   })
 
-  test('NC pastes a whole table and sees every cell filled, also after reloading the page', async ({
-    authenticatedPage,
-  }) => {
+  test('NC pastes a whole table and sees every cell filled, also after reloading the page', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await _loadTable(page, () => page.goto(x13ForestAreaChangePath))
@@ -102,9 +98,7 @@ test.describe('Section tables: 1d - paste', () => {
     await _expectValues(page, pastedValues)
   })
 
-  test('NC pastes empty cells over filled ones and sees them cleared, also after reloading the page', async ({
-    authenticatedPage,
-  }) => {
+  test('NC pastes empty cells over filled ones and sees them cleared, also after reloading the page', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await _loadTable(page, () => page.goto(x13ForestAreaChangePath))

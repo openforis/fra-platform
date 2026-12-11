@@ -65,9 +65,7 @@ const OriginalData: React.FC<Props> = (props) => {
             sectionName: extentOfForest.name,
           })}
         >
-          {`${extentOfForest.anchor} ${t(
-            `nationalDataPoint.forestCategoriesLabel${cycle.name !== '2020' ? '2025' : ''}`
-          )}`}
+          {`${extentOfForest.anchor} ${t(`nationalDataPoint.forestCategoriesLabel${cycle.name !== '2020' ? '2025' : ''}`)}`}
           <ValidationErrorIndicator show={!extentOfForestDisabled && extentOfForestHasErrors} />
         </NavLink>
         <NavLink

@@ -1,6 +1,5 @@
 import './Options.scss'
 import React from 'react'
-
 import classNames from 'classnames'
 
 import { useCanViewGeo } from 'client/store/user/hooks/auth'

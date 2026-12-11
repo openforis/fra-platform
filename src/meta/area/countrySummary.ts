@@ -10,12 +10,5 @@ export type CountrySummary = {
   usersCount: number
 } & Pick<
   Country,
-  | 'countryIso'
-  | 'lastInAccepted'
-  | 'lastEdit'
-  | 'lastInApproval'
-  | 'lastInReview'
-  | 'lastInPublished'
-  | 'lastUpdate'
-  | 'lastEditOdp'
+  'countryIso' | 'lastInAccepted' | 'lastEdit' | 'lastInApproval' | 'lastInReview' | 'lastInPublished' | 'lastUpdate' | 'lastEditOdp'
 >

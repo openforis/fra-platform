@@ -67,9 +67,7 @@ test.describe('Section descriptions: data sources - required fields', () => {
       await DescriptionUtils.save(page, () => DataSourceUtils.selectOption(page, reference.text, 'type', typeOption))
       await expect(typeCell).not.toHaveClass(/validation-error/, { timeout: Timeouts.medium })
 
-      await DescriptionUtils.save(page, () =>
-        DataSourceUtils.selectOption(page, reference.text, 'variables', variableOption)
-      )
+      await DescriptionUtils.save(page, () => DataSourceUtils.selectOption(page, reference.text, 'variables', variableOption))
       await expect(variablesCell).not.toHaveClass(/validation-error/, { timeout: Timeouts.medium })
       await DataSourceUtils.expectCellError(page, yearCell)
       await NavigationUtils.subSectionHasError(page, x13BiomassStockPath, true)

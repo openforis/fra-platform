@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { ForestKey } from 'meta/geo/forest/key'
 import { LayerSectionKey } from 'meta/geo/layer/sectionKey'
 import { sectionsMap } from 'meta/geo/sections'
+import { Objects } from 'utils/objects'
 
 import { useGeoLayers } from 'client/store/geo/layers/hooks/layers'
 

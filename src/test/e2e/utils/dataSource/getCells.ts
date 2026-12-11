@@ -2,8 +2,7 @@ import { Locator, Page } from '@playwright/test'
 
 import { getFieldCell, getReferenceCellByText, getRowClass, getTable } from './_cells'
 
-export const getReferenceEditor = (page: Page, text: string): Locator =>
-  getReferenceCellByText(page, text).locator('.jodit-wysiwyg')
+export const getReferenceEditor = (page: Page, text: string): Locator => getReferenceCellByText(page, text).locator('.jodit-wysiwyg')
 
 export const getReferenceValidationError = (page: Page, text: string): Locator =>
   getTable(page).locator('.editorWYSIWYG.validation-error', { hasText: text })

@@ -13,11 +13,7 @@ type Props = {
 
 const tableName = 'table_6_1'
 const colName = 'total_forest_area'
-const ownerships: Array<VariableName> = [
-  'in_private_ownership_1990',
-  'in_public_ownership_1990',
-  'other_types_of_ownership_unknown_1990',
-]
+const ownerships: Array<VariableName> = ['in_private_ownership_1990', 'in_public_ownership_1990', 'other_types_of_ownership_unknown_1990']
 const areaClasses: Array<ColName> = ['less_10_ha_area', '_11_500_ha_area', 'more_500_ha_area']
 const numberClasses: Array<ColName> = ['less_10_ha_number', '_11_500_ha_number', 'more_500_ha_number']
 
@@ -62,8 +58,7 @@ export const buildCases = (props: Props): Array<TableValidationTestCase> => {
   const { ownership, variableName } = props
   const cell = { colName, tableName, variableName }
   const equalToSum = `${ValidatorName.equalToSum} (${variableName})`
-  const ownerData = (raws: Array<string>): Array<NodeUpdate> =>
-    ownerships.map((owner, index) => datum(owner, raws[index]))
+  const ownerData = (raws: Array<string>): Array<NodeUpdate> => ownerships.map((owner, index) => datum(owner, raws[index]))
   const areaData = (raws: Array<string>): Array<NodeUpdate> =>
     areaClasses.map((areaClass, index) => datum(variableName, raws[index], areaClass))
   const numberData = (raws: Array<string>): Array<NodeUpdate> =>

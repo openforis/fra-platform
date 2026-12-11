@@ -38,9 +38,7 @@ const ndp1bPath = SectionUtils.ndpPath({
 
 const randomString = Date.now().toString()
 const extentOfForestInvalidLinks = LinkBuilder.buildInvalidLinksHtml(`ndp-extent-of-forest-${randomString}`)
-const forestCharacteristicsInvalidLinks = LinkBuilder.buildInvalidLinksHtml(
-  `ndp-forest-characteristics-${randomString}`
-)
+const forestCharacteristicsInvalidLinks = LinkBuilder.buildInvalidLinksHtml(`ndp-forest-characteristics-${randomString}`)
 const referenceInvalidLinks = LinkBuilder.buildInvalidLinksHtml(`ndp-reference-${randomString}`)
 const linksStatusInvalidLinks = LinkBuilder.buildInvalidLinksHtml(`ndp-links-status-${randomString}`)
 
@@ -110,10 +108,7 @@ test.describe('National data point: metadata - failure', () => {
     await NavigationUtils.subSectionHasError(page, extentOfForestPath, false)
   })
 
-  test('NC enters invalid links in the data source reference and sees validation errors', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('NC enters invalid links in the data source reference and sees validation errors', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 
@@ -144,10 +139,7 @@ test.describe('National data point: metadata - failure', () => {
     await NavigationUtils.subSectionHasError(page, forestCharacteristicsPath, true)
   })
 
-  test('Admin opens a 1a comments link from the links status and sees it focused in the comments', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('Admin opens a 1a comments link from the links status and sees it focused in the comments', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 

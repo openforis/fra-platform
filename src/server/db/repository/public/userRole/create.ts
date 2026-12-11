@@ -1,5 +1,3 @@
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { Assessment } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
@@ -9,6 +7,7 @@ import { RoleName } from 'meta/user/role/name'
 import { UserRoleBaseProps, UserRoleExtendedProps } from 'meta/user/role/props'
 import { UserRole } from 'meta/user/role/role'
 import { User } from 'meta/user/user'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 
@@ -24,16 +23,7 @@ type Props = {
 }
 
 export const create = async (props: Props, client: BaseProtocol = DB): Promise<UserRole<RoleName>> => {
-  const {
-    assessmentUuid,
-    countryIso,
-    cycleUuid,
-    invitationUuid,
-    permissions,
-    props: roleProps = {},
-    role,
-    userUuid,
-  } = props
+  const { assessmentUuid, countryIso, cycleUuid, invitationUuid, permissions, props: roleProps = {}, role, userUuid } = props
 
   return client.one<UserRole<RoleName>>(
     `

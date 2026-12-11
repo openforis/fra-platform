@@ -1,12 +1,11 @@
 import { useMemo } from 'react'
-
 import BigNumber from 'bignumber.js'
 import * as Diff from 'diff'
 import { Change } from 'diff'
-import { Numbers } from 'utils/numbers'
-import { Objects } from 'utils/objects'
 
 import { ODPs } from 'meta/assessment/odps'
+import { Numbers } from 'utils/numbers'
+import { Objects } from 'utils/objects'
 
 import { useLastApprovedOriginalDataPoint } from 'client/store/data/history/hooks/lastApprovedOriginalDataPoint'
 import { useODPDisplayHistory } from 'client/pages/OriginalDataPoint/components/hooks/useODPDisplayHistory'
@@ -41,19 +40,14 @@ export const usePlantationForestPercentAndAreaChange = (props: Props): Returned 
     const forestPlantationIntroducedPercentPrev = canCalculate ? nationalClass.forestPlantationIntroducedPercent : null
     const formattedForestPlantationIntroducedPercentPrev = Numbers.format(forestPlantationIntroducedPercentPrev, 3)
 
-    const formattedForestPlantationIntroducedPercentCurrent = Numbers.format(
-      forestPlantationIntroducedPercentCurrent,
-      3
-    )
+    const formattedForestPlantationIntroducedPercentCurrent = Numbers.format(forestPlantationIntroducedPercentCurrent, 3)
 
     const forestPlantationIntroducedPercent = Diff.diffLines(
       formattedForestPlantationIntroducedPercentPrev ?? '',
       formattedForestPlantationIntroducedPercentCurrent ?? ''
     )
 
-    const plantationIntroducedAreaPrev = canCalculate
-      ? ODPs.calculateNationalClassPlantationForestPercentArea(nationalClass)
-      : null
+    const plantationIntroducedAreaPrev = canCalculate ? ODPs.calculateNationalClassPlantationForestPercentArea(nationalClass) : null
     const formattedPlantationIntroducedAreaPrev = Numbers.format(plantationIntroducedAreaPrev)
 
     const formattedPlantationIntroducedAreaCurrent = Numbers.format(plantationIntroducedAreaCurrent)

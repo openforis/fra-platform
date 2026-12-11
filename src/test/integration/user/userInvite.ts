@@ -101,9 +101,7 @@ export default (): void => {
       // verify user status is active, and he is only collaborator of X01
       expect(invitedUser.status).toBe(UserStatus.active)
 
-      const filteredRoles = invitedUser.roles.filter(
-        (role) => role.countryIso === 'X01' && role.role === RoleName.COLLABORATOR
-      )
+      const filteredRoles = invitedUser.roles.filter((role) => role.countryIso === 'X01' && role.role === RoleName.COLLABORATOR)
       expect(filteredRoles.length).toBe(1)
     })
 

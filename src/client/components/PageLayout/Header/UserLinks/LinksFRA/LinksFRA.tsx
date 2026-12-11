@@ -38,11 +38,7 @@ const LinksFRA: React.FC = () => {
       )}
 
       {!user && !isLogin && (
-        <Link
-          key="admin-link"
-          className="app-header__menu-item"
-          to={Routes.Login.generatePath({ assessmentName, cycleName })}
-        >
+        <Link key="admin-link" className="app-header__menu-item" to={Routes.Login.generatePath({ assessmentName, cycleName })}>
           {t('common.login')}
         </Link>
       )}

@@ -28,10 +28,7 @@ export const useGetLocationLabel = (props: Props): Returned => {
   const sections = useSections()
   const cycle = useCycle()
 
-  const subSections = useMemo<Array<SubSection>>(
-    () => sections?.flatMap((section) => section.subSections ?? []) ?? [],
-    [sections]
-  )
+  const subSections = useMemo<Array<SubSection>>(() => sections?.flatMap((section) => section.subSections ?? []) ?? [], [sections])
 
   return useCallback<Returned>(
     ({ countryIso, location }) => {

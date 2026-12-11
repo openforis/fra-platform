@@ -4,9 +4,7 @@ import { GroupBase, GroupHeadingProps, MultiValue } from 'react-select'
 
 import { Option } from 'client/components/Inputs/Select/types'
 
-type Props =
-  | GroupHeadingProps<Option, true>
-  | { data: GroupBase<Option>; selectProps: SelectProps<Option, boolean, GroupBase<Option>> }
+type Props = GroupHeadingProps<Option, true> | { data: GroupBase<Option>; selectProps: SelectProps<Option, boolean, GroupBase<Option>> }
 
 type Returned = {
   handleGroupSelectionToggle: () => void

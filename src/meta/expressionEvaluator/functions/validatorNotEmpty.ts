@@ -11,8 +11,7 @@ export const validatorNotEmpty: ExpressionFunction<Context> = {
   minArity: 1,
   executor: () => {
     return (value?: string, decimalValues?: Array<number>): NodeValueValidation => {
-      const shouldCheckEmpty =
-        decimalValues && decimalValues.length > 0 && decimalValues.some((val) => val !== null && val !== undefined)
+      const shouldCheckEmpty = decimalValues && decimalValues.length > 0 && decimalValues.some((val) => val !== null && val !== undefined)
 
       const isEmpty = shouldCheckEmpty ? Objects.isEmpty(value) : false
       const valid = !isEmpty

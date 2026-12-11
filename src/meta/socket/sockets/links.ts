@@ -11,7 +11,5 @@ type Props = {
 export const getLinksVerificationEvent = (props: Props): string => {
   const { assessmentName, countryIso, cycleName } = props
 
-  return countryIso
-    ? `${assessmentName}-${cycleName}-${countryIso}-linksVerification`
-    : `${assessmentName}-${cycleName}-linksVerification`
+  return countryIso ? `${assessmentName}-${cycleName}-${countryIso}-linksVerification` : `${assessmentName}-${cycleName}-linksVerification`
 }

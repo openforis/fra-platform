@@ -21,9 +21,7 @@ const ForestCharacteristics: React.FC<Props> = (props) => {
     <>
       <TitleDefault subSection={subSection} />
 
-      {useOriginalDataPoint && hasOdps && print && !onlyTables && (
-        <OriginalDataPointsPrint sectionName={subSection.props.name} />
-      )}
+      {useOriginalDataPoint && hasOdps && print && !onlyTables && <OriginalDataPointsPrint sectionName={subSection.props.name} />}
     </>
   )
 }

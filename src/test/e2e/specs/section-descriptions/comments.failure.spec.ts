@@ -14,8 +14,7 @@ const commentsTitle = 'Comments'
 const randomString = Date.now().toString()
 
 const commentsEditor = (page: Page): Locator => DescriptionUtils.getDescriptionEditor(page, commentsTitle)
-const commentsValidationError = (page: Page): Locator =>
-  DescriptionUtils.getDescriptionValidationError(page, commentsTitle)
+const commentsValidationError = (page: Page): Locator => DescriptionUtils.getDescriptionValidationError(page, commentsTitle)
 const commentsToggleEditButton = (page: Page, name: 'Done' | 'Edit'): Locator =>
   DescriptionUtils.getDescriptionToggleEditButton(page, commentsTitle, name)
 

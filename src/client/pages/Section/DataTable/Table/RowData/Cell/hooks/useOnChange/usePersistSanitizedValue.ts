@@ -1,10 +1,9 @@
 import { useCallback } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { ColType } from 'meta/assessment/col'
 import { Cols } from 'meta/assessment/cols'
 import { NodeValue } from 'meta/assessment/node'
+import { Objects } from 'utils/objects'
 
 import { NodeValuesActions } from 'client/store/data/tableData/nodeValues/actions'
 import { useAppDispatch } from 'client/store/hooks'

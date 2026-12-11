@@ -12,13 +12,7 @@ const CreateContact: React.FC = () => {
 
   return (
     <div>
-      <Button
-        disabled={loading}
-        iconName={IconName.smallAdd}
-        label={t('common.add')}
-        onClick={onClick}
-        size={ButtonSize.xs}
-      />
+      <Button disabled={loading} iconName={IconName.smallAdd} label={t('common.add')} onClick={onClick} size={ButtonSize.xs} />
     </div>
   )
 }

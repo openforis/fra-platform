@@ -22,20 +22,9 @@ const Pie: React.FC<Props> = (props) => {
   return (
     <ResponsiveContainer height={300} width="100%">
       <PieChart>
-        <PieComponent
-          data={data}
-          dataKey="value"
-          labelLine={false}
-          nameKey="variableName"
-          outerRadius={80}
-          paddingAngle={1}
-        >
+        <PieComponent data={data} dataKey="value" labelLine={false} nameKey="variableName" outerRadius={80} paddingAngle={1}>
           {data.map((cell) => (
-            <Cell
-              key={`cell-${cell.variableName}`}
-              fill={cell.color}
-              name={Labels.getLabel({ label: cell.label, t })}
-            />
+            <Cell key={`cell-${cell.variableName}`} fill={cell.color} name={Labels.getLabel({ label: cell.label, t })} />
           ))}
         </PieComponent>
         {/* eslint-disable-next-line react/jsx-props-no-spreading */}

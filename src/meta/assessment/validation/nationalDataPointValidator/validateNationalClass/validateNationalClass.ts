@@ -1,8 +1,5 @@
 import { ODPNationalClass, OriginalDataPoint } from 'meta/assessment/originalDataPoint'
-import {
-  NDPNationalClassValidation,
-  NDPNationalClassValidationField,
-} from 'meta/assessment/validation/nationalDataPoint'
+import { NDPNationalClassValidation, NDPNationalClassValidationField } from 'meta/assessment/validation/nationalDataPoint'
 import { validateArea } from 'meta/assessment/validation/nationalDataPointValidator/validateNationalClass/rules/validateArea'
 import { validateName } from 'meta/assessment/validation/nationalDataPointValidator/validateNationalClass/rules/validateName'
 import {

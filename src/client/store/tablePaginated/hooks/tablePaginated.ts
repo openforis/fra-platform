@@ -1,8 +1,7 @@
-import { Objects } from 'utils/objects'
-
 import { TablePaginatedCompareFn } from 'meta/tablePaginated/compareFn'
 import { TablePaginatedFilterValues } from 'meta/tablePaginated/filters/filter'
 import { TablePaginatedOrderBy } from 'meta/tablePaginated/orderBy'
+import { Objects } from 'utils/objects'
 
 import { useAppSelector } from 'client/store/hooks'
 
@@ -20,9 +19,7 @@ type UseTablePaginatedDataProps<Datum extends object> = {
   filterFn?: (datum: Datum) => boolean
 }
 
-export const useTablePaginatedData = <Datum extends object>(
-  props: UseTablePaginatedDataProps<Datum>
-): Array<Datum> | undefined => {
+export const useTablePaginatedData = <Datum extends object>(props: UseTablePaginatedDataProps<Datum>): Array<Datum> | undefined => {
   const { compareFn, filterFn, path } = props
   let data = useAppSelector((state) => TablePaginatedSelectors.getData(state, path) as Array<Datum> | undefined)
 
@@ -41,12 +38,9 @@ export const useTablePaginatedFilterValue = <FilterValueType extends TablePagina
   path: string,
   fieldName: string
 ): FilterValueType | undefined =>
-  useAppSelector(
-    (state) => TablePaginatedSelectors.getFilterValue(state, path, fieldName) as FilterValueType | undefined
-  )
+  useAppSelector((state) => TablePaginatedSelectors.getFilterValue(state, path, fieldName) as FilterValueType | undefined)
 
 export const useTablePaginatedOrderBy = (path: string): TablePaginatedOrderBy | undefined =>
   useAppSelector((state) => TablePaginatedSelectors.getOrderBy(state, path))
 
-export const useTablePaginatedPage = (path: string): number =>
-  useAppSelector((state) => TablePaginatedSelectors.getPage(state, path))
+export const useTablePaginatedPage = (path: string): number => useAppSelector((state) => TablePaginatedSelectors.getPage(state, path))

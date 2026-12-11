@@ -23,9 +23,7 @@ export const useOnChange = (props: Props): Returned => {
 
   return useCallback<Returned>(
     (value: CommentableDescriptionValue) => {
-      dispatch(
-        DescriptionsActions.updateDescription({ assessmentName, cycleName, countryIso, sectionName, name, value })
-      )
+      dispatch(DescriptionsActions.updateDescription({ assessmentName, cycleName, countryIso, sectionName, name, value }))
     },
     [assessmentName, countryIso, cycleName, dispatch, name, sectionName]
   )

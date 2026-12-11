@@ -14,7 +14,5 @@ export const generateExplorerMetadata = async (props: Props, client: BaseProtoco
 
   const explorerMetadata = await ExplorerRedisRepository.getManyMetadata({ assessment, cycle, force: true }, client)
 
-  Logger.info(
-    `${assessmentName}-${cycleName}: "${Object.keys(explorerMetadata).length} explorer metadata sections" generated`
-  )
+  Logger.info(`${assessmentName}-${cycleName}: "${Object.keys(explorerMetadata).length} explorer metadata sections" generated`)
 }

@@ -29,10 +29,7 @@ const _withDefaults = (props: PropsGetLastApproved & { data: RecordAssessmentDat
   return data
 }
 
-export const getLastApproved = async (
-  props: PropsGetLastApproved,
-  client: BaseProtocol = DB
-): Promise<RecordAssessmentData> => {
+export const getLastApproved = async (props: PropsGetLastApproved, client: BaseProtocol = DB): Promise<RecordAssessmentData> => {
   const { assessment, countryISOs, cycle } = props
   const [countryIso] = countryISOs
 

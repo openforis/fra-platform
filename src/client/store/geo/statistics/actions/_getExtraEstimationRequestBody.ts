@@ -1,11 +1,10 @@
-import { Objects } from 'utils/objects'
-
 import { ForestAgreementAreaEstimationRequestBody } from 'meta/api/request/geo/forestAgreement'
 import { CountryIso } from 'meta/area/countryIso'
 import { ForestKey } from 'meta/geo/forest/key'
 import { LayerSectionKey } from 'meta/geo/layer/sectionKey'
 import { LayerSource } from 'meta/geo/layer/source'
 import { sectionsMap } from 'meta/geo/sections'
+import { Objects } from 'utils/objects'
 
 import { buildLayerData } from 'client/store/geo/layers/actions/_getLayerRequestBody'
 import { GeoLayersState } from 'client/store/geo/layers/state'

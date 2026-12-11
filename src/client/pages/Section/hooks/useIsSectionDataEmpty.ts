@@ -13,10 +13,7 @@ export const useIsSectionDataEmpty = (tableSections: Array<TableSection>): boole
   const data = useRecordAssessmentData()
 
   const [sectionDataEmpty, setSectionDataEmpty] = useState(false)
-  const sectionTableNames = useMemo(
-    () => tableSections.flatMap((ts) => ts.tables.flatMap((t) => t.props.name)),
-    [tableSections]
-  )
+  const sectionTableNames = useMemo(() => tableSections.flatMap((ts) => ts.tables.flatMap((t) => t.props.name)), [tableSections])
 
   const dataLoaded = useMemo(
     () => Boolean(data?.[assessmentName]?.[cycleName]?.[countryIso]),

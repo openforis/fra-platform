@@ -41,7 +41,5 @@ export default async (client: BaseProtocol): Promise<void> => {
     { cycleUuid: cycle.uuid, pattern: `%${wrongColumn}%`, rightColumn, tableName, variableName, wrongColumn },
     (result) => result.rowCount
   )
-  Logger.info(
-    `step-update-validations-panEuropean-table-2-4-forest-2022: cycle ${cycle.name}: ${rowCount} rows updated`
-  )
+  Logger.info(`step-update-validations-panEuropean-table-2-4-forest-2022: cycle ${cycle.name}: ${rowCount} rows updated`)
 }

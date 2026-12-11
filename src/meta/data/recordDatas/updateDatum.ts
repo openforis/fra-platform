@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { NodeValue } from 'meta/assessment/node'
 import { RecordAssessmentData } from 'meta/data/recordData'
+import { Objects } from 'utils/objects'
 
 import { Props } from './props'
 

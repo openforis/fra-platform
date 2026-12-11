@@ -52,9 +52,7 @@ export const useRoleValidationSchema = (): ZodObject => {
             .email(t('form.errors.invalid', { field: t('editUser.secondaryEmail') }))
             .optional()
             .or(z.literal('')),
-          primaryPhoneNumber: z
-            .string()
-            .min(1, { error: t('form.errors.required', { field: t('editUser.primaryPhoneNumber') }) }),
+          primaryPhoneNumber: z.string().min(1, { error: t('form.errors.required', { field: t('editUser.primaryPhoneNumber') }) }),
           secondaryPhoneNumber: z.string().optional().or(z.literal('')),
           contactPreference: z
             .object({

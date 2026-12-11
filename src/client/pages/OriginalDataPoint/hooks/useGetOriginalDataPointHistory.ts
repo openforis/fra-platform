@@ -22,14 +22,5 @@ export const useGetOriginalDataPointHistory = (): void => {
     if (!historyLastApprovedIsActive || historyLastApprovedODPFetched) return
 
     dispatch(HistoryActions.getOriginalDataPointHistory({ assessmentName, countryIso, cycleName, sectionName, year }))
-  }, [
-    assessmentName,
-    countryIso,
-    cycleName,
-    dispatch,
-    historyLastApprovedIsActive,
-    historyLastApprovedODPFetched,
-    sectionName,
-    year,
-  ])
+  }, [assessmentName, countryIso, cycleName, dispatch, historyLastApprovedIsActive, historyLastApprovedODPFetched, sectionName, year])
 }

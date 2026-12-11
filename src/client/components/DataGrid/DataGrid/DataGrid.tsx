@@ -1,6 +1,5 @@
 import './DataGrid.scss'
 import React, { CSSProperties, forwardRef, HTMLAttributes, PropsWithChildren, useMemo } from 'react'
-
 import classNames from 'classnames'
 
 type Props = PropsWithChildren<Pick<HTMLAttributes<HTMLDivElement>, 'className' | 'id'>> &

@@ -10,10 +10,7 @@ type Props<QueryResultRow> = QueryToCsvStreamProps<QueryResultRow> & {
   res: Response
 }
 
-export const queryToCsvResponseStream = async <QueryResultRow>(
-  props: Props<QueryResultRow>,
-  client: BaseProtocol = DB
-): Promise<void> => {
+export const queryToCsvResponseStream = async <QueryResultRow>(props: Props<QueryResultRow>, client: BaseProtocol = DB): Promise<void> => {
   const { fileName, query, queryParams, res, rowTransformer } = props
 
   res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`)

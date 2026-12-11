@@ -4,10 +4,7 @@ import { BaseProtocol, DB } from 'server/db/db'
 import { UserAdapter } from 'server/db/repository/adapter/user'
 import { getOne } from 'server/db/repository/public/user/getOne'
 
-export const create = async (
-  props: { user: { email: string; props: Partial<UserProps> } },
-  client: BaseProtocol = DB
-): Promise<User> => {
+export const create = async (props: { user: { email: string; props: Partial<UserProps> } }, client: BaseProtocol = DB): Promise<User> => {
   const {
     user: { email, props: userProperties },
   } = props

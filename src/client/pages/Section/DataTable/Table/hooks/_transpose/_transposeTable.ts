@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { TableName, TableNames } from 'meta/assessment/table'
+import { Objects } from 'utils/objects'
 
 import { _transposeData } from './_transposeData'
 import { _transposeHeaders } from './_transposeHeaders'
@@ -22,8 +21,7 @@ export const transposeTable = (props: PropsTranspose): ReturnedTranspose => {
   const table = Objects.cloneDeep(_table)
   const path = ['props', 'style', cycleUUID, 'gridTemplateColumns']
   const gridTemplateColumns =
-    customGridTemplateColumns[tableName] ??
-    `minmax(100px, max-content) repeat(${headers.length}, minmax(min-content, 1fr))`
+    customGridTemplateColumns[tableName] ?? `minmax(100px, max-content) repeat(${headers.length}, minmax(min-content, 1fr))`
   Objects.setInPath({ obj: table, path, value: gridTemplateColumns })
 
   return { headers, table, rowsData, rowsHeader }

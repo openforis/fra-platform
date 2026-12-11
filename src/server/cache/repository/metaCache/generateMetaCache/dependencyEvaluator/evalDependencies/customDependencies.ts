@@ -1,12 +1,7 @@
 import { AllColumnsDependencyKey } from 'meta/assessment/metaCache'
 import { TableNames } from 'meta/assessment/table'
 
-import {
-  ExpressionNodeType,
-  IdentifierExpression,
-  LiteralExpression,
-  MemberExpression,
-} from 'lib/expressionEvaluator/node'
+import { ExpressionNodeType, IdentifierExpression, LiteralExpression, MemberExpression } from 'lib/expressionEvaluator/node'
 
 export const customDependencies: Record<string, MemberExpression> = {
   maxForestArea: {

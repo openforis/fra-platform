@@ -30,9 +30,7 @@ export const useUsages = (usages: Array<FileUsage> | undefined): Returned => {
 
     return usages.reduce<Returned>((acc, usage) => {
       const locations =
-        usage.locations?.map((location) =>
-          t(location.key, { assessmentName: assessment.props.name, cycleName: cycle.name })
-        ) ?? []
+        usage.locations?.map((location) => t(location.key, { assessmentName: assessment.props.name, cycleName: cycle.name })) ?? []
 
       if (usage.sectionName === SectionNames.nationalDataPoint) {
         acc.push({

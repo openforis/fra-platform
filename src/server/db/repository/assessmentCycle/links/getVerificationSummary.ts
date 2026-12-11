@@ -24,10 +24,9 @@ export const getVerificationSummary = async (props: Props, client: BaseProtocol 
   const schemaCycle = Schemas.getSchemaAssessmentCycle({ assessmentName, cycleName })
 
   const params = { countryIso }
-  const whereConditions = [
-    `(props->>'deleted')::boolean is distinct from true`,
-    countryIso && `country_iso = $(countryIso)`,
-  ].filter(Boolean)
+  const whereConditions = [`(props->>'deleted')::boolean is distinct from true`, countryIso && `country_iso = $(countryIso)`].filter(
+    Boolean
+  )
 
   return client.one(
     `

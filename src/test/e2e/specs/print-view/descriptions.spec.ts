@@ -57,9 +57,7 @@ test.describe('Print view: descriptions - no validation UI', () => {
       const rowSaved = DOMUtils.waitForResponse(page, ApiEndPoint.CycleData.Descriptions.many(), 'PUT')
       const referenceEditor = await DataSourceUtils.addRow(page)
       await rowSaved
-      await DescriptionUtils.save(page, () =>
-        DescriptionUtils.pasteIntoEditorWysiwygLinksOnly(page, referenceEditor, reference.html)
-      )
+      await DescriptionUtils.save(page, () => DescriptionUtils.pasteIntoEditorWysiwygLinksOnly(page, referenceEditor, reference.html))
 
       const commentsError = DescriptionUtils.getDescriptionValidationError(page, commentsTitle)
       await expect(commentsError).toBeVisible({ timeout: Timeouts.extraLong })

@@ -1,5 +1,5 @@
-import * as fastCsv from 'fast-csv'
 import fs from 'node:fs'
+import * as fastCsv from 'fast-csv'
 
 const OPTS = {
   headers: true,

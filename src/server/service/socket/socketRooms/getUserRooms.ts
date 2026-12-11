@@ -8,8 +8,6 @@ export const getUserRooms = (user: User): Array<string> => {
 
   if (Users.isAdministrator(user)) return [userRoom, adminRoom]
 
-  const countryRooms = user.roles.map<string>((role) =>
-    getCountryRoom({ countryIso: role.countryIso, cycleUuid: role.cycleUuid })
-  )
+  const countryRooms = user.roles.map<string>((role) => getCountryRoom({ countryIso: role.countryIso, cycleUuid: role.cycleUuid }))
   return [userRoom, ...countryRooms]
 }

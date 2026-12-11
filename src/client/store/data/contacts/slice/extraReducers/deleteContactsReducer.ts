@@ -1,4 +1,5 @@
 import { ActionReducerMapBuilder } from '@reduxjs/toolkit'
+
 import { Objects } from 'utils/objects'
 
 import { deleteContact } from 'client/store/data/contacts/actions/deleteContact'

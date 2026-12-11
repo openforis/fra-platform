@@ -20,9 +20,7 @@ export const validatorEqualToSum: ExpressionFunction<Context> = {
       table = '',
       subcategories: string | Array<string> = ''
     ): NodeValueValidation => {
-      const valid =
-        Objects.isEmpty(value) ||
-        Numbers.eqWithTolerance(value, Numbers.sum(otherValues?.filter((v) => !Objects.isEmpty(v))))
+      const valid = Objects.isEmpty(value) || Numbers.eqWithTolerance(value, Numbers.sum(otherValues?.filter((v) => !Objects.isEmpty(v))))
 
       const subcategoryLabels: ValidationMessageParam = Array.isArray(subcategories)
         ? subcategories.map<ValidationMessageParamKey>((subcategory) => ({ key: subcategory }))

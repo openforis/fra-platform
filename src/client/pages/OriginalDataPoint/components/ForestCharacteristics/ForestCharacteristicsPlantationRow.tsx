@@ -79,11 +79,7 @@ const ForestCharacteristicsPlantationRow: React.FC<Props> = (props) => {
     <tr className={classNameRowComments}>
       <th className="fra-table__category-cell">{name}</th>
       <th className="fra-table__calculated-sub-cell fra-table__divider">
-        {displayHistory ? (
-          <DiffText changes={changes?.plantationIntroducedArea} />
-        ) : (
-          Numbers.format(plantationIntroduced)
-        )}
+        {displayHistory ? <DiffText changes={changes?.plantationIntroducedArea} /> : Numbers.format(plantationIntroduced)}
       </th>
       <td
         className={classNames('fra-table__cell', { 'validation-error': !Objects.isEmpty(errorTooltip) })}

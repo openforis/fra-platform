@@ -8,11 +8,7 @@ import { LayerSource } from 'meta/geo/layer/source'
 export const getForestAssetData = (layer: LayerSource): { year?: number; img: Image; metadata: any } => {
   switch (layer.key) {
     case ForestKey.JAXA: {
-      const imgForestJAXA = ImageCollection('JAXA/ALOS/PALSAR/YEARLY/FNF')
-        .filterDate('2017-01-01', '2017-12-31')
-        .mosaic()
-        .eq(1)
-        .selfMask()
+      const imgForestJAXA = ImageCollection('JAXA/ALOS/PALSAR/YEARLY/FNF').filterDate('2017-01-01', '2017-12-31').mosaic().eq(1).selfMask()
 
       return {
         year: 2017,
@@ -87,11 +83,7 @@ export const getForestAssetData = (layer: LayerSource): { year?: number; img: Im
       const lossyear = imcHansen.select('lossyear')
       const hlost = lossyear.gte(1).and(lossyear.lte(20))
       const hgain = imcHansen.select('gain')
-      const imgForestHansen = hforest2000
-        .gte(layer.options.gteTreeCoverPercent)
-        .where(hgain.eq(1), 1)
-        .where(hlost.eq(1), 0)
-        .selfMask()
+      const imgForestHansen = hforest2000.gte(layer.options.gteTreeCoverPercent).where(hgain.eq(1), 1).where(hlost.eq(1), 0).selfMask()
 
       return {
         year: 2020,

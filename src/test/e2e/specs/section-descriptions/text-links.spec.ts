@@ -3,11 +3,7 @@ import { enTranslation } from 'i18n/resources/en'
 
 import { DescriptionsApi } from 'test/e2e/api/descriptions'
 import { Timeouts } from 'test/e2e/config/timeouts'
-import {
-  x12CarbonStockClassification,
-  x12CarbonStockEstimation,
-  x12CarbonStockPath,
-} from 'test/e2e/data/sectionDescriptions'
+import { x12CarbonStockClassification, x12CarbonStockEstimation, x12CarbonStockPath } from 'test/e2e/data/sectionDescriptions'
 import { expect, test } from 'test/e2e/fixtures/auth'
 import { DescriptionUtils } from 'test/e2e/utils/description'
 import { DOMUtils } from 'test/e2e/utils/dom'
@@ -162,9 +158,7 @@ test.describe('Section descriptions: text links - fix and remove', () => {
 
       expect(descriptionValidations?.estimationAndForecasting?.valid).toBe(true)
       expect(descriptionValidations?.nationalClassificationAndDefinitions?.valid).toBe(true)
-      await expect(DescriptionUtils.getDescriptionEditor(page, classificationTitle)).toContainText(
-        classificationPlainText
-      )
+      await expect(DescriptionUtils.getDescriptionEditor(page, classificationTitle)).toContainText(classificationPlainText)
       await NavigationUtils.subSectionHasError(page, x12CarbonStockPath, false)
 
       await page.close()

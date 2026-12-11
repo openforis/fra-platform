@@ -15,8 +15,4 @@ export type VerifyDescriptionLinksJobProps = {
   notifyClients?: boolean
 }
 
-export type VerifyDescriptionLinksJob = Job<
-  VerifyDescriptionLinksJobProps,
-  void,
-  typeof VerifyLinksJobName.verifyDescriptionLinks
->
+export type VerifyDescriptionLinksJob = Job<VerifyDescriptionLinksJobProps, void, typeof VerifyLinksJobName.verifyDescriptionLinks>

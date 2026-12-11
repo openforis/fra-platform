@@ -49,9 +49,7 @@ export default async (client: BaseProtocol): Promise<void> => {
           { cycleUuid: cycle.uuid, phase, tableName, validateFn: getValidateFn(year, phase), variableNames },
           (result) => result.rowCount
         )
-        Logger.info(
-          `step-update-validations-panEuropean-table-1-3a2-labels: ${year} ${phase}: ${rowCount} columns updated`
-        )
+        Logger.info(`step-update-validations-panEuropean-table-1-3a2-labels: ${year} ${phase}: ${rowCount} columns updated`)
       })
     )
   )

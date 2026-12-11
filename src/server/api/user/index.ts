@@ -37,20 +37,9 @@ export const UserApi = {
     express.delete(ApiEndPoint.User.role(), AuthMiddleware.requireRemoveUserRole, removeRole)
     express.delete(ApiEndPoint.User.invitation(), AuthMiddleware.requireInviteUser, removeInvitation)
     express.get(ApiEndPoint.User.invitation(), getInvitation)
-    express.post(
-      ApiEndPoint.User.invitationAccept(),
-      multer().single('profilePicture'),
-      FormDataBodyMiddleware.parseBody,
-      acceptInvitation
-    )
+    express.post(ApiEndPoint.User.invitationAccept(), multer().single('profilePicture'), FormDataBodyMiddleware.parseBody, acceptInvitation)
     express.get(ApiEndPoint.User.invitationSendEmail(), AuthMiddleware.requireInviteUser, sendInvitationEmail)
-    express.post(
-      ApiEndPoint.User.invite(),
-      multer().none(),
-      FormDataBodyMiddleware.parseBody,
-      AuthMiddleware.requireInviteUser,
-      invite
-    )
+    express.post(ApiEndPoint.User.invite(), multer().none(), FormDataBodyMiddleware.parseBody, AuthMiddleware.requireInviteUser, invite)
 
     express.get(ApiEndPoint.User.resetPassword(), getResetPassword)
 

@@ -11,8 +11,7 @@ describe('Htmls.sanitize', () => {
   })
 
   test('removes script, event handlers and javascript: links', () => {
-    const input =
-      '<p>text</p><img src="x" onerror="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)">link</a>'
+    const input = '<p>text</p><img src="x" onerror="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)">link</a>'
     const output = Htmls.sanitize(input)
 
     expect(output).toContain('<p>text</p>')

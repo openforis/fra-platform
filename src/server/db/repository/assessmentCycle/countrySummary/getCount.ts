@@ -1,16 +1,12 @@
-import { Objects } from 'utils/objects'
-
 import { TablePaginatedCount } from 'meta/tablePaginated/count'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 import { getBaseQuery } from 'server/db/repository/assessmentCycle/countrySummary/_queries/getBaseQuery'
 import { CountrySummaryGetManyProps } from 'server/db/repository/assessmentCycle/countrySummary/countrySummaryGetManyProps'
 import { getPropsToQueryParams } from 'server/db/repository/assessmentCycle/countrySummary/utils/getPropsToQueryParams'
 
-export const getCount = async (
-  props: CountrySummaryGetManyProps,
-  client: BaseProtocol = DB
-): Promise<TablePaginatedCount> => {
+export const getCount = async (props: CountrySummaryGetManyProps, client: BaseProtocol = DB): Promise<TablePaginatedCount> => {
   const { assessment, cycle } = props
 
   const baseQuery = getBaseQuery({ assessment, cycle })

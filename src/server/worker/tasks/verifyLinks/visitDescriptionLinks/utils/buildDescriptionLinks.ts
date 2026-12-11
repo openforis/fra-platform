@@ -1,11 +1,7 @@
 import { CountryIso } from 'meta/area/countryIso'
 import { Assessment } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
-import {
-  CommentableDescription,
-  CommentableDescriptionKey,
-  DescriptionCountryValues,
-} from 'meta/assessment/descriptionValue'
+import { CommentableDescription, CommentableDescriptionKey, DescriptionCountryValues } from 'meta/assessment/descriptionValue'
 import { DescriptionLinkLocationPath } from 'meta/cycleData/links/descriptionLink'
 import { LinkToVisit } from 'meta/cycleData/links/link'
 import { Routes } from 'meta/routes/routes'

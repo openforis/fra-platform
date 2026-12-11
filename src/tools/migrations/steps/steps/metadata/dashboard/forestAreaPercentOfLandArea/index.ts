@@ -1,11 +1,10 @@
-import type { RowsMetadata } from 'tools/migrations/steps/steps/metadata/dashboard/utils'
-import { getTable } from 'tools/migrations/steps/steps/metadata/dashboard/utils'
-import { unit } from 'tools/migrations/steps/steps/metadata/dashboard/utils/unit'
-
 import { Cycle } from 'meta/assessment/cycle'
 import { ChartColor } from 'meta/chart/color'
 import { DashboardItemType } from 'meta/dashboard/item'
 import { DashboardPieChart } from 'meta/dashboard/pieChart'
+import type { RowsMetadata } from 'tools/migrations/steps/steps/metadata/dashboard/utils'
+import { getTable } from 'tools/migrations/steps/steps/metadata/dashboard/utils'
+import { unit } from 'tools/migrations/steps/steps/metadata/dashboard/utils/unit'
 
 const cols: Record<string, Array<string>> = {
   '2020': ['2020'],
@@ -31,9 +30,7 @@ const rowMetadata = (region: boolean): RowsMetadata => [
     id: 2,
     variableName: 'otherLand',
     label: { key: `statisticalFactsheets.rowName.otherLand` },
-    calculateFn: `${tableName}.totalLandArea ${region ? '/ 1000' : ''} - ${tableName}.forestArea ${
-      region ? '/ 1000' : ''
-    }`,
+    calculateFn: `${tableName}.totalLandArea ${region ? '/ 1000' : ''} - ${tableName}.forestArea ${region ? '/ 1000' : ''}`,
     // calculateFn: `100 - (100 * (${tableName}.forestArea / ${tableName}.totalLandArea))`,
     calculationDependencies: [
       { tableName, variableName: 'forestArea' },

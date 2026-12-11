@@ -10,8 +10,7 @@ import { Objects } from 'utils/objects'
 import { NationalDataPointValidationState } from 'client/store/data/validations/nationalDataPoints/state'
 import { RootState } from 'client/store/types'
 
-const _getState = (state: RootState): NationalDataPointValidationState | undefined =>
-  state.data.validations.nationalDataPoints
+const _getState = (state: RootState): NationalDataPointValidationState | undefined => state.data.validations.nationalDataPoints
 
 const _getCountryValidations = createSelector(
   [
@@ -28,8 +27,7 @@ const getValidations = createSelector([_getCountryValidations], (validations) =>
 const getValidation = createSelector(
   [
     getValidations,
-    (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, _countryIso: CountryIso, uuid: UUID) =>
-      uuid,
+    (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, _countryIso: CountryIso, uuid: UUID) => uuid,
   ],
   (validations, uuid): NDPValidation => validations?.[uuid] ?? {}
 )
@@ -37,13 +35,7 @@ const getValidation = createSelector(
 const getValidationByOdpId = createSelector(
   [
     getValidations,
-    (
-      _state: RootState,
-      _assessmentName: AssessmentName,
-      _cycleName: CycleName,
-      _countryIso: CountryIso,
-      odpId?: number
-    ) => odpId,
+    (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, _countryIso: CountryIso, odpId?: number) => odpId,
   ],
   (validations, odpId): NDPValidation => {
     if (Objects.isNil(odpId)) return {}
@@ -52,10 +44,7 @@ const getValidationByOdpId = createSelector(
   }
 )
 
-const validationsFetched = createSelector(
-  [_getCountryValidations],
-  (validations): boolean => !Objects.isNil(validations)
-)
+const validationsFetched = createSelector([_getCountryValidations], (validations): boolean => !Objects.isNil(validations))
 
 const getNationalClassValidation = createSelector(
   [

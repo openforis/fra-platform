@@ -1,12 +1,11 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { Table } from 'meta/assessment/table'
 import { Tables } from 'meta/assessment/tables'
 import { RecordAssessmentData } from 'meta/data/recordData'
 import { RecordAssessmentDatas } from 'meta/data/recordDatas'
+import { Objects } from 'utils/objects'
 
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
@@ -32,8 +31,6 @@ export const useAreChartVariablesEmpty = (props: Props): boolean => {
 
     const variableNames = chartRows.map((row) => row.props.variableName)
 
-    return variableNames.every((variableName) =>
-      RecordAssessmentDatas.isVariableDataEmpty({ ...baseProps, variableName })
-    )
+    return variableNames.every((variableName) => RecordAssessmentDatas.isVariableDataEmpty({ ...baseProps, variableName }))
   }, [assessmentName, countryIso, cycle, cycleName, data, table])
 }

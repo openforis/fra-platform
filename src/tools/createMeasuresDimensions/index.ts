@@ -127,10 +127,7 @@ const _createMeasuresAndDimensionsForTables = async (props: Props): Promise<void
 const createAllMeasuresDimensions = async (): Promise<void> => {
   const assessmentName = AssessmentNames.fra
 
-  const { assessment, cycle: cycle2025 } = await AssessmentController.getOneWithCycle(
-    { assessmentName, cycleName: '2025' },
-    client
-  )
+  const { assessment, cycle: cycle2025 } = await AssessmentController.getOneWithCycle({ assessmentName, cycleName: '2025' }, client)
   const cycleLatest = Assessments.getCycle({ assessment, cycleName: 'latest' })
 
   const systemEntries = Object.entries(systemsOfMeasurement)

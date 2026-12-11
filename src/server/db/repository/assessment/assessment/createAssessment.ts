@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { AssessmentBase } from 'meta/assessment/assessment'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 import { getOne } from 'server/db/repository/assessment/assessment/getOne'

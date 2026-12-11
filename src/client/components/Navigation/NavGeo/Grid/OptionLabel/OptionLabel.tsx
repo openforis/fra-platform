@@ -1,6 +1,5 @@
 import './OptionLabel.scss'
 import React, { HTMLAttributes, PropsWithChildren } from 'react'
-
 import classNames from 'classnames'
 
 type Props = PropsWithChildren<Pick<HTMLAttributes<HTMLDivElement>, 'className'>>

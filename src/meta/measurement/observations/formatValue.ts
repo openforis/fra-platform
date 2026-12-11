@@ -1,6 +1,5 @@
-import { Numbers } from 'utils/numbers'
-
 import { SystemOfMeasurementName } from 'meta/measurement/systemOfMeasurement'
+import { Numbers } from 'utils/numbers'
 
 type Props = {
   systemName: SystemOfMeasurementName

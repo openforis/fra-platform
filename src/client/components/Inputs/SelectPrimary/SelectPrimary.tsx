@@ -1,7 +1,7 @@
 import './SelectPrimary.scss'
 import React from 'react'
-
 import classNames from 'classnames'
+
 import { Objects } from 'utils/objects'
 
 import Select from 'client/components/Inputs/Select'

@@ -1,9 +1,8 @@
 import { useMemo } from 'react'
-
 import classNames from 'classnames'
-import { Objects } from 'utils/objects'
 
 import { Cols } from 'meta/assessment/cols'
+import { Objects } from 'utils/objects'
 
 import { useAssessmentCountry } from 'client/store/area/hooks/country'
 import { useCycle } from 'client/store/meta/hooks/cycles'

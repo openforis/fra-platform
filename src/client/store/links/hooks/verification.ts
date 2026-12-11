@@ -13,9 +13,7 @@ export const useIsVerificationInProgress = (
   countryIso?: CountryIso
 ): boolean | undefined => {
   const countryKey = getLinksVerificationKey(countryIso)
-  return useAppSelector((state) =>
-    LinksSelectors.getIsVerificationInProgress(state, assessmentName, cycleName, countryKey)
-  )
+  return useAppSelector((state) => LinksSelectors.getIsVerificationInProgress(state, assessmentName, cycleName, countryKey))
 }
 
 export const useVerificationSummary = (
@@ -33,7 +31,5 @@ export const useVerificationSummaryStatus = (
   countryIso?: CountryIso
 ): LinksVerificationSummaryStatus | undefined => {
   const countryKey = getLinksVerificationKey(countryIso)
-  return useAppSelector((state) =>
-    LinksSelectors.getVerificationSummaryStatus(state, assessmentName, cycleName, countryKey)
-  )
+  return useAppSelector((state) => LinksSelectors.getVerificationSummaryStatus(state, assessmentName, cycleName, countryKey))
 }

@@ -20,10 +20,7 @@ export const getForestLayer = async (props: Props): Promise<LayerConfig> => {
 
   if (layer.key === ForestKey.Agreement) {
     style = {
-      palette: asset.metadata.palette.slice(
-        layer.options.agreement.gteAgreementLevel - 1,
-        layer.options.agreement.layers.length
-      ),
+      palette: asset.metadata.palette.slice(layer.options.agreement.gteAgreementLevel - 1, layer.options.agreement.layers.length),
       min: layer.options.agreement.gteAgreementLevel,
       max: layer.options.agreement.layers.length,
     }

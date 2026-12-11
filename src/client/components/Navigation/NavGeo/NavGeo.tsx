@@ -18,10 +18,7 @@ type SectionsExpanded = Record<string, boolean>
 
 const satelliteMosaicKey = 'geo-nav-section-satelliteMosaic'
 const sectionKeys = [satelliteMosaicKey, ...sections.map((section) => section.titleKey)]
-const initialStateSectionsExpanded = sectionKeys.reduce<SectionsExpanded>(
-  (acc, section) => ({ ...acc, [section]: false }),
-  {}
-)
+const initialStateSectionsExpanded = sectionKeys.reduce<SectionsExpanded>((acc, section) => ({ ...acc, [section]: false }), {})
 
 const NavGeo: React.FC<Props> = (props) => {
   const { toggleExpanded } = props

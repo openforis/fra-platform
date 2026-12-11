@@ -14,18 +14,12 @@ type Props = {
   tableName: string
 }
 
-export const getNodeValuesEstimations = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<Record<string, NodeValuesEstimation>> => {
+export const getNodeValuesEstimations = async (props: Props, client: BaseProtocol = DB): Promise<Record<string, NodeValuesEstimation>> => {
   const { assessment, countryIso, cycle, tableName } = props
 
   const table = await TableRepository.getOne({ assessment, cycle, tableName })
 
-  const tableEstimations = await NodeValueEstimationRepository.getMany(
-    { assessment, cycle, countryIso, tableUuid: table.uuid },
-    client
-  )
+  const tableEstimations = await NodeValueEstimationRepository.getMany({ assessment, cycle, countryIso, tableUuid: table.uuid }, client)
 
   return tableEstimations.reduce((acc, curr) => ({ ...acc, [curr.uuid]: curr }), {})
 }

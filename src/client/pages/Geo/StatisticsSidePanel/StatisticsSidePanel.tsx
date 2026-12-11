@@ -67,13 +67,7 @@ const StatisticsSidePanel: React.FC = () => {
         const { Component, icon, titleKey } = Stats[key]
 
         return (
-          <GeoSection
-            key={key}
-            expanded={sectionsExpanded[key]}
-            icon={icon}
-            labelKey={titleKey}
-            setExpanded={makeSetExpanded(key)}
-          >
+          <GeoSection key={key} expanded={sectionsExpanded[key]} icon={icon} labelKey={titleKey} setExpanded={makeSetExpanded(key)}>
             <Component year={year} />
           </GeoSection>
         )

@@ -1,6 +1,6 @@
 import { RefObject, useLayoutEffect, useMemo } from 'react'
-
 import * as d3 from 'd3'
+
 import { Objects } from 'utils/objects'
 
 import { useIsPrintRoute } from 'client/hooks/routes'

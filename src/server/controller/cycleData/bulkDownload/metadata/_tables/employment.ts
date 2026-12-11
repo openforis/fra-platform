@@ -47,10 +47,7 @@ const getDatum: BulkDownloadGetDatum = (props) => {
   })
 }
 
-export const getVariables = (
-  variables: Array<EmploymentVariable>,
-  tableName: TableName
-): Array<ColNodeYearsFactory> => {
+export const getVariables = (variables: Array<EmploymentVariable>, tableName: TableName): Array<ColNodeYearsFactory> => {
   return variables.flatMap<ColNodeYearsFactory>((variable) => {
     const { csvColumn, variableName } = variable
 

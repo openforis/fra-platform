@@ -15,8 +15,7 @@ const cycleName = CycleNames._2025
 
 const seededYear = 2015
 const otherYear = 2016
-const ndpPath = (year: number): string =>
-  SectionUtils.ndpPath({ countryIso, sectionName: SectionNames.extentOfForest, year })
+const ndpPath = (year: number): string => SectionUtils.ndpPath({ countryIso, sectionName: SectionNames.extentOfForest, year })
 
 const recentActivityPath = `/assessments/fra/${cycleName}/${countryIso}/home/recentActivity`
 
@@ -24,10 +23,7 @@ const goToCreatedActivityLink = async (page: Page): Promise<Locator> => {
   await CountryApi.refreshRecentActivity(page, { countryIso, cycleName })
   await page.goto(recentActivityPath)
 
-  return page
-    .locator('.landing__activity-item', { hasText: 'added' })
-    .getByRole('link', { name: 'National data point' })
-    .first()
+  return page.locator('.landing__activity-item', { hasText: 'added' }).getByRole('link', { name: 'National data point' }).first()
 }
 
 test.describe('Recent activity: national data point links', () => {
@@ -55,10 +51,7 @@ test.describe('Recent activity: national data point links', () => {
       await NdpApi.removeIfExists(authenticatedPage, movedSeed)
     })
 
-    test('a national data point moved to another year links to its current year', async ({
-      authenticatedPage,
-      ndp,
-    }) => {
+    test('a national data point moved to another year links to its current year', async ({ authenticatedPage, ndp }) => {
       const page = authenticatedPage
       expect(ndp.id).toBeTruthy()
 

@@ -3,10 +3,7 @@ import { Assessment } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
 import { LinksVerificationSummary } from 'meta/cycleData/links/link'
 
-import {
-  getLastVerificationExecutedAt,
-  getLatestDate,
-} from 'server/controller/cycleData/links/utils/getLastVerificationExecutedAt'
+import { getLastVerificationExecutedAt, getLatestDate } from 'server/controller/cycleData/links/utils/getLastVerificationExecutedAt'
 import { BaseProtocol, DB } from 'server/db/db'
 import { LinkRepository } from 'server/db/repository/assessmentCycle/links'
 import { ActivityLogRepository } from 'server/db/repository/public/activityLog'
@@ -21,19 +18,14 @@ type Props = {
 // lastExecutedAt resolution:
 // 1. Global: latest of successful queue job finish time and activity_log linksCheckComplete time.
 // 2. Country: latest of (global) and country-scoped job/activity_log completion.
-export const getVerificationSummary = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<LinksVerificationSummary> => {
+export const getVerificationSummary = async (props: Props, client: BaseProtocol = DB): Promise<LinksVerificationSummary> => {
   const { assessment, countryIso, cycle } = props
 
   const [summary, globalActivityLog, globalJobStatus, countryActivityLog, countryJobStatus] = await Promise.all([
     LinkRepository.getVerificationSummary({ assessment, countryIso, cycle }, client),
     ActivityLogRepository.getLastLinksCheckCompleteTime({ assessment, cycle }, client),
     new VerifyLinksJob({ assessment, cycle }).getStatus(),
-    countryIso
-      ? ActivityLogRepository.getLastLinksCheckCompleteTime({ assessment, countryIso, cycle }, client)
-      : undefined,
+    countryIso ? ActivityLogRepository.getLastLinksCheckCompleteTime({ assessment, countryIso, cycle }, client) : undefined,
     countryIso ? new VerifyLinksJob({ assessment, countryIso, cycle }).getStatus() : undefined,
   ])
 

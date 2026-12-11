@@ -39,16 +39,14 @@ type GetDescriptionKeysProps = {
 const _getDescriptionKeys = (props: GetDescriptionKeysProps): Array<CommentableDescriptionKey> => {
   const { countryIso, descriptionValues } = props
 
-  return Object.entries(descriptionValues[countryIso] ?? {}).flatMap<CommentableDescriptionKey>(
-    ([sectionName, sectionValues]) => {
-      // NDP data sources are stored as descriptions, but their links belong to the NDP flow.
-      if (sectionName === SectionNames.nationalDataPoint) return []
-      return Object.keys(sectionValues).map<CommentableDescriptionKey>((name) => ({
-        name: name as CommentableDescriptionName,
-        sectionName,
-      }))
-    }
-  )
+  return Object.entries(descriptionValues[countryIso] ?? {}).flatMap<CommentableDescriptionKey>(([sectionName, sectionValues]) => {
+    // NDP data sources are stored as descriptions, but their links belong to the NDP flow.
+    if (sectionName === SectionNames.nationalDataPoint) return []
+    return Object.keys(sectionValues).map<CommentableDescriptionKey>((name) => ({
+      name: name as CommentableDescriptionName,
+      sectionName,
+    }))
+  })
 }
 
 export const buildCountryLinks = (props: Props): CountryLinks => {

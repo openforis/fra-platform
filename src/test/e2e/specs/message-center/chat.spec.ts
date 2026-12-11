@@ -36,10 +36,7 @@ const reply = 'Yes, I will check it today'
 test.describe('Message center: chat - NC to NC', () => {
   test.use({ userSeed: { assessmentName, countryIso, cycleName, role: RoleName.NATIONAL_CORRESPONDENT } })
 
-  test('NC messages another NC from their card and sees the message, and the other NC gets an email', async ({
-    otherUser,
-    user,
-  }) => {
+  test('NC messages another NC from their card and sees the message, and the other NC gets an email', async ({ otherUser, user }) => {
     const nc = user
     const otherNc = otherUser
 

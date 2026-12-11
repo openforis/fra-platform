@@ -15,11 +15,7 @@ import { tableSectionParams } from 'test/integration/mock/tableSection'
 
 // Populate cycle with section, subsection, tablesection, table, row, calculated row and columns
 // This is required for renameCycle which expects the base cycle metadata and cache to exist
-export const initialiseCycle = async (props: {
-  assessment: Assessment
-  cycle: Cycle
-  user: User
-}): Promise<Section> => {
+export const initialiseCycle = async (props: { assessment: Assessment; cycle: Cycle; user: User }): Promise<Section> => {
   const { assessment, cycle, user } = props
   const cycles = [cycle.uuid]
 

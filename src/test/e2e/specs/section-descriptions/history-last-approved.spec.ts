@@ -26,10 +26,7 @@ test.describe('Section descriptions: history last approved', () => {
     await DescriptionsApi.clear(browser, autSpecificForestCategories)
   })
 
-  test('Admin sees the accepted description as last approved and the later edit as a change', async ({
-    authenticatedPage,
-    country,
-  }) => {
+  test('Admin sees the accepted description as last approved and the later edit as a change', async ({ authenticatedPage, country }) => {
     const page = authenticatedPage
     expect(country.props.status).toBe(CountryStatus.editing)
 

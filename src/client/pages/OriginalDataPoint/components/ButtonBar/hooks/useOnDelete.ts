@@ -33,9 +33,7 @@ export const useOnDelete = (props: Props): Returned => {
     })
     if (!confirmed) return
 
-    dispatch(
-      OriginalDataPointActions.deleteOriginalDataPoint({ assessmentName, countryIso, cycleName, originalDataPoint })
-    )
+    dispatch(OriginalDataPointActions.deleteOriginalDataPoint({ assessmentName, countryIso, cycleName, originalDataPoint }))
     navigate(sectionLink)
   }, [assessmentName, countryIso, cycleName, dispatch, navigate, openConfirmDialog, originalDataPoint, sectionLink, t])
 }

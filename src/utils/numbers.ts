@@ -85,8 +85,7 @@ const lessThanOrEqualTo = (x: BigNumberInput, y: BigNumberInput) => applyCompari
 
 const greaterThan = (x: BigNumberInput, y: BigNumberInput) => applyComparison(x, y, 'gt')
 
-const greaterThanWithTolerance = (x: BigNumberInput, y: BigNumberInput, tolerance = -1) =>
-  greaterThanOrEqualTo(sub(x, y), tolerance)
+const greaterThanWithTolerance = (x: BigNumberInput, y: BigNumberInput, tolerance = -1) => greaterThanOrEqualTo(sub(x, y), tolerance)
 
 const lessThan = (x: BigNumberInput, y: BigNumberInput) => applyComparison(x, y, 'lt')
 
@@ -97,14 +96,12 @@ const abs = (x: number | BigNumber): BigNumber | null => {
 
 const eq = (x: BigNumberInput, y: BigNumberInput) => applyComparison(x, y, 'eq')
 
-const eqWithTolerance = (x: BigNumberInput, y: BigNumberInput, tolerance = 1) =>
-  lessThanOrEqualTo(abs(sub(x, y)), tolerance)
+const eqWithTolerance = (x: BigNumberInput, y: BigNumberInput, tolerance = 1) => lessThanOrEqualTo(abs(sub(x, y)), tolerance)
 
 const toFixed = (value: string | number | BigNumber, precision = 2): string | null =>
   Objects.isEmpty(value) ? null : toBigNumber(value).toFixed(precision)
 
-const toString = (value: number | BigNumber): null | string =>
-  Objects.isEmpty(value) ? null : toBigNumber(value).toString()
+const toString = (value: number | BigNumber): null | string => (Objects.isEmpty(value) ? null : toBigNumber(value).toString())
 
 const format = (value: number | BigNumber | string, precision = 2): string | null =>
   Objects.isEmpty(value)

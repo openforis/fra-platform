@@ -25,8 +25,7 @@ const cloneProps = (props: { cycleSource: Cycle; cycleTarget: Cycle; table: Tabl
     _props.columnsExportAlways[cycleTargetUuid] = Objects.cloneDeep(_props.columnsExportAlways[cycleSourceUuid])
   if (!Objects.isNil(_props.disableErrorMessage?.[cycleSourceUuid]))
     _props.disableErrorMessage[cycleTargetUuid] = Objects.cloneDeep(_props.disableErrorMessage[cycleSourceUuid])
-  if (!Objects.isNil(_props.style?.[cycleSourceUuid]))
-    _props.style[cycleTargetUuid] = Objects.cloneDeep(_props.style[cycleSourceUuid])
+  if (!Objects.isNil(_props.style?.[cycleSourceUuid])) _props.style[cycleTargetUuid] = Objects.cloneDeep(_props.style[cycleSourceUuid])
   if (!Objects.isNil(_props.visibility?.[cycleSourceUuid]))
     _props.visibility[cycleTargetUuid] = Objects.cloneDeep(_props.visibility[cycleSourceUuid])
 

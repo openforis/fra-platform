@@ -21,9 +21,4 @@ export type ForestAgreementAreaEstimationRequestBody = {
   scale: number
 }
 
-export type ForestAgreementAreaEstimationRequest = Request<
-  never,
-  never,
-  ForestAgreementAreaEstimationRequestBody,
-  never
->
+export type ForestAgreementAreaEstimationRequest = Request<never, never, ForestAgreementAreaEstimationRequestBody, never>

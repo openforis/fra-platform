@@ -33,20 +33,8 @@ const Layer: React.FC<LayerProps> = (props) => {
 
   return (
     <>
-      <ToggleControl
-        backgroundColor={backgroundColor}
-        checked={selected}
-        label={title}
-        onCheckboxClick={toggleLayer}
-        status={status}
-      />
-      <InputRange
-        disabled={!selected}
-        onChange={onOpacityChange}
-        size={InputRangeSize.xs}
-        unit="%"
-        value={opacity * 100}
-      />
+      <ToggleControl backgroundColor={backgroundColor} checked={selected} label={title} onCheckboxClick={toggleLayer} status={status} />
+      <InputRange disabled={!selected} onChange={onOpacityChange} size={InputRangeSize.xs} unit="%" value={opacity * 100} />
 
       {ControlComponent && (
         <OptionsGrid className="geo-options-grid__one-col layer-controls">

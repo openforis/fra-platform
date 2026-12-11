@@ -8,14 +8,7 @@ const tableName = 'table_2_5'
 const colName = 'totalAreaOfDegradedLand'
 const variableName = 'forest_1990'
 const cell = { colName, tableName, variableName }
-const agents: Array<ColName> = [
-  'agentOne',
-  'agentTwo',
-  'agentThree',
-  'agentFour',
-  'agentFive',
-  'unknownMixedDegradation',
-]
+const agents: Array<ColName> = ['agentOne', 'agentTwo', 'agentThree', 'agentFour', 'agentFive', 'unknownMixedDegradation']
 
 const datum = (raw: string, col = colName): NodeUpdate => ({ ...cell, colName: col, value: { raw } })
 

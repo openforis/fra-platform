@@ -23,8 +23,7 @@ export const useNeedsGuardCheck = (props: Props): Returned => {
 
   return useMemo<Returned>(() => {
     const isTransitionToApproval = status.status === CountryStatus.approval && status.direction === 'next'
-    const canSendToApproval =
-      CountryStatuses.getAllowedTransition({ country, cycle, user }).next === CountryStatus.approval
+    const canSendToApproval = CountryStatuses.getAllowedTransition({ country, cycle, user }).next === CountryStatus.approval
 
     return hasRouteParams && canSendToApproval && isTransitionToApproval
   }, [country, cycle, hasRouteParams, status.direction, status.status, user])

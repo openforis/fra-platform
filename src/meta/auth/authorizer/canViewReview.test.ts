@@ -94,9 +94,7 @@ describe('canViewReview', () => {
       role: RoleName.COLLABORATOR,
       permissions,
     })
-    expect(canViewReview({ country: mockCountry, section: mockSection, user: mockUser, cycle: mockCycle })).toBe(
-      expected
-    )
+    expect(canViewReview({ country: mockCountry, section: mockSection, user: mockUser, cycle: mockCycle })).toBe(expected)
   })
 
   test('should return false for collaborator without specific section permission', () => {

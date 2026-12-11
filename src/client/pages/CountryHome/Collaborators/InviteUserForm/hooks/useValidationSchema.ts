@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-
 import { z } from 'zod'
 
 import { FormSchemas } from 'client/components/Form/formSchemas'
@@ -16,9 +15,7 @@ export const useValidationSchema = (): FormValidationSchema => {
       language: z.string().min(1, { error: t('form.errors.required', { field: t('common.language') }) }),
       permissions: FormSchemas.getPermissions(t),
       role: z.string().min(1, { error: t('form.errors.required', { field: t('editUser.role') }) }),
-      surname: z
-        .string()
-        .min(2, { error: t('form.errors.mustBeAtLeastNCharacters', { field: t('editUser.surname'), n: 2 }) }),
+      surname: z.string().min(2, { error: t('form.errors.mustBeAtLeastNCharacters', { field: t('editUser.surname'), n: 2 }) }),
     })
   }, [t])
 }

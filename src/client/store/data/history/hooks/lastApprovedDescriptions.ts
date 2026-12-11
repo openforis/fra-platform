@@ -1,18 +1,14 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { CommentableDescriptionName, CommentableDescriptionValue } from 'meta/assessment/descriptionValue'
+import { Objects } from 'utils/objects'
 
 import { HistorySelectors } from 'client/store/data/history/selectors'
 import { useAppSelector } from 'client/store/hooks'
 import { useSectionRouteParams } from 'client/hooks/routeParams'
 
-export const useLastApprovedHistoryDescriptions = (): Record<
-  CommentableDescriptionName,
-  CommentableDescriptionValue
-> => {
+export const useLastApprovedHistoryDescriptions = (): Record<CommentableDescriptionName, CommentableDescriptionValue> => {
   const { assessmentName, countryIso, cycleName, sectionName } = useSectionRouteParams<CountryIso>()
 
   return useAppSelector((state) =>

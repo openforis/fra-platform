@@ -1,10 +1,10 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios'
-import { Functions } from 'utils/functions'
 
 import { ApiEndPoint } from 'meta/api/endpoint'
 import { CycleDataParams } from 'meta/api/request/cycleData/cycleData'
 import { CommentableDescriptionValue } from 'meta/assessment/descriptionValue'
+import { Functions } from 'utils/functions'
 
 type Props = CycleDataParams & { name: string; value: CommentableDescriptionValue }
 

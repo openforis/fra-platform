@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 
-import { useIsPrintRoute } from 'client/hooks/routes'
 import { useCycleRouteParams } from 'client/hooks/routeParams'
+import { useIsPrintRoute } from 'client/hooks/routes'
 
 export const useIsFooterVisible = (): boolean => {
   const { assessmentName, cycleName } = useCycleRouteParams()

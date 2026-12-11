@@ -57,9 +57,7 @@ export class VerifyLinksJob extends Job {
 
   public async setRunning(jobId?: string): Promise<void> {
     const startedAt = new Date().toISOString()
-    const details: Partial<JobStatusPayload> = Objects.isEmpty(jobId)
-      ? { jobId, queuedAt: undefined, startedAt }
-      : { jobId, startedAt }
+    const details: Partial<JobStatusPayload> = Objects.isEmpty(jobId) ? { jobId, queuedAt: undefined, startedAt } : { jobId, startedAt }
     await this.setStatus(JobStatus.running, details)
   }
 

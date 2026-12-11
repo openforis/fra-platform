@@ -22,10 +22,7 @@ export enum ButtonType {
 }
 
 type HtmlButtonProps = ButtonHTMLAttributes<HTMLButtonElement>
-export type ButtonProps = Pick<
-  HtmlButtonProps,
-  'className' | 'disabled' | 'onClick' | 'onMouseEnter' | 'onMouseLeave'
-> & {
+export type ButtonProps = Pick<HtmlButtonProps, 'className' | 'disabled' | 'onClick' | 'onMouseEnter' | 'onMouseLeave'> & {
   bgTransparent?: boolean
   dataTooltipContent?: string | null
   dataTooltipDelayHide?: number

@@ -34,11 +34,7 @@ const MethodsUsed: React.FC<Props> = (props: Props) => {
       <DataCell header>{t('nationalDataPoint.methodsUsed')}</DataCell>
       <DataCell dataTestId={DataTestId.ndpDataSourcesV1MethodsUsed} lastCol>
         {displayHistory ? (
-          <ODPDiffText
-            className="input-text disabled"
-            originalDataPoint={originalDataPoint}
-            path={['dataSources', '0', 'type']}
-          />
+          <ODPDiffText className="input-text disabled" originalDataPoint={originalDataPoint} path={['dataSources', '0', 'type']} />
         ) : (
           <Select disabled={disabled} isMulti onChange={onChange} options={options} value={dataSource?.type ?? []} />
         )}

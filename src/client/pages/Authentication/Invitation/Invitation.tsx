@@ -44,12 +44,7 @@ const Invitation: React.FC = () => {
   const isInvitedUser = Boolean(user) && data.user.uuid === user.uuid
 
   if (!isInvitedUser) {
-    return (
-      <Navigate
-        replace
-        to={Routes.Login.generatePath({ assessmentName, cycleName }, { invitationUuid: userInvitation.uuid })}
-      />
-    )
+    return <Navigate replace to={Routes.Login.generatePath({ assessmentName, cycleName }, { invitationUuid: userInvitation.uuid })} />
   }
 
   const showForm = UserRoles.isInvitationInfoRequired(userInvitation.role, assessmentName)

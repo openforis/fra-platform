@@ -7,9 +7,4 @@ export type CycleDataParams = CountryParams & {
   sectionName: SectionName
 }
 
-export type CycleDataRequest<QueryParams = unknown, Body = unknown> = Request<
-  never,
-  never,
-  Body,
-  QueryParams & CycleDataParams
->
+export type CycleDataRequest<QueryParams = unknown, Body = unknown> = Request<never, never, Body, QueryParams & CycleDataParams>

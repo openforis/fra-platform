@@ -18,14 +18,7 @@ const Submit: React.FC<SubmitProps> = (props) => {
 
   if (disabled) return null
 
-  return (
-    <Button
-      disabled={!isDirty || isSubmitting}
-      htmlButtonType="submit"
-      label={label ?? t('common.submit')}
-      size={ButtonSize.l}
-    />
-  )
+  return <Button disabled={!isDirty || isSubmitting} htmlButtonType="submit" label={label ?? t('common.submit')} size={ButtonSize.l} />
 }
 
 export default Submit

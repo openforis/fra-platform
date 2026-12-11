@@ -16,9 +16,5 @@ export const canVerifyLinks = (props: Props): boolean => {
 
   const isCountry = !Objects.isEmpty(countryIso) && Areas.isISOCountry(countryIso)
   if (!isCountry) return Users.isAdministrator(user)
-  return (
-    Users.isAdministrator(user) ||
-    Users.isReviewer(user, countryIso, cycle) ||
-    Users.isRegionalFocalPoint(user, countryIso, cycle)
-  )
+  return Users.isAdministrator(user) || Users.isReviewer(user, countryIso, cycle) || Users.isRegionalFocalPoint(user, countryIso, cycle)
 }

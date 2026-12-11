@@ -10,7 +10,5 @@ type Returned = Array<Contact>
 export const useContacts = (): Returned => {
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
 
-  return useAppSelector<Returned>((state) =>
-    ContactsSelectors.getContacts(state, assessmentName, cycleName, countryIso)
-  )
+  return useAppSelector<Returned>((state) => ContactsSelectors.getContacts(state, assessmentName, cycleName, countryIso))
 }

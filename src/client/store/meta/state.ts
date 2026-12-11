@@ -11,10 +11,7 @@ export enum DashboardAreaType {
 
 type DashboardState = Record<
   AssessmentName,
-  Record<
-    CycleName,
-    { [DashboardAreaType.Region]?: Array<DashboardItem>; [DashboardAreaType.Country]?: Array<DashboardItem> }
-  >
+  Record<CycleName, { [DashboardAreaType.Region]?: Array<DashboardItem>; [DashboardAreaType.Country]?: Array<DashboardItem> }>
 >
 
 export interface MetaState {
