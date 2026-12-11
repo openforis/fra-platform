@@ -17,9 +17,7 @@ const Files: React.FC<Props> = (props) => {
           <React.Fragment key={fileSummary.repositoryItemUuid}>
             <FileDownload acceptedFiles={acceptedFiles} fileSummary={fileSummary} />
 
-            <ButtonDelete
-              onClick={() => onChange(value.filter((f) => f.repositoryItemUuid !== fileSummary.repositoryItemUuid))}
-            />
+            <ButtonDelete onClick={() => onChange(value.filter((f) => f.repositoryItemUuid !== fileSummary.repositoryItemUuid))} />
           </React.Fragment>
         )
       })}

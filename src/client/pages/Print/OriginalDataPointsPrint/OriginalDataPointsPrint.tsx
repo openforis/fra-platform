@@ -1,11 +1,10 @@
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Objects } from 'utils/objects'
-
 import { OriginalDataPoint } from 'meta/assessment/originalDataPoint'
 import { SectionNames } from 'meta/assessment/section'
 import { TableNames } from 'meta/assessment/table'
+import { Objects } from 'utils/objects'
 
 import { DataCell, DataGrid } from 'client/components/DataGrid'
 import EditorWYSIWYG from 'client/components/EditorWYSIWYG'
@@ -38,9 +37,7 @@ const OriginalDataPointsPrint: React.FC<Props> = (props) => {
   return (
     <div className="print-break-after">
       <h2 className="headline">
-        {isExtentOfForest
-          ? i18n.t('nationalDataPoint.nationalData')
-          : i18n.t('nationalDataPoint.nationalDataReferToSection1a')}
+        {isExtentOfForest ? i18n.t('nationalDataPoint.nationalData') : i18n.t('nationalDataPoint.nationalDataReferToSection1a')}
       </h2>
 
       {isExtentOfForest && (

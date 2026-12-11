@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { Col, ColType } from 'meta/assessment/col'
 import { Row, RowType } from 'meta/assessment/row'
+import { Objects } from 'utils/objects'
 
 import { PropsTranspose, ReturnedTranspose } from './_types'
 

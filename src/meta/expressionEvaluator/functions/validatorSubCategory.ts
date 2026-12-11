@@ -11,12 +11,7 @@ export const validatorSubCategory: ExpressionFunction<Context> = {
   name: ValidatorName.subCategory,
   minArity: 2,
   executor: () => {
-    return (
-      categoryValue?: string,
-      subCategoryValues?: Array<string>,
-      tolerance?: number,
-      messageKey?: string
-    ): NodeValueValidation => {
+    return (categoryValue?: string, subCategoryValues?: Array<string>, tolerance?: number, messageKey?: string): NodeValueValidation => {
       const nonEmptySubCategoryValues = subCategoryValues?.filter((v) => !Objects.isEmpty(v)) ?? []
       const valid =
         Objects.isEmpty(categoryValue) ||

@@ -7,8 +7,7 @@ import { getMessageTopicRooms } from './getMessageTopicRooms'
 const countryIso = 'X01' as CountryIso
 const cycle = { uuid: 'cycle-2025-uuid' } as Cycle
 
-const getTopic = (props: { key: string; type: MessageTopicType }): MessageTopic =>
-  ({ countryIso, ...props }) as MessageTopic
+const getTopic = (props: { key: string; type: MessageTopicType }): MessageTopic => ({ countryIso, ...props }) as MessageTopic
 
 describe('getMessageTopicRooms', () => {
   test('chat key goes to its two users even when the topic type is not chat', () => {

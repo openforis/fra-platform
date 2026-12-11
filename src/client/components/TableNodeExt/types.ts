@@ -16,7 +16,4 @@ export type NodeExtCell<Type extends NodeExtCellType, Props extends NodeExtCellP
 
 export type NodeExtCellPropsSelect = NodeExtCellProps<{ options: OptionsOrGroups }>
 
-export type NodeExtCellSelect = NodeExtCell<
-  NodeExtCellType.select | NodeExtCellType.multiselect,
-  NodeExtCellPropsSelect
->
+export type NodeExtCellSelect = NodeExtCell<NodeExtCellType.select | NodeExtCellType.multiselect, NodeExtCellPropsSelect>

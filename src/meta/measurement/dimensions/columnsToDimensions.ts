@@ -29,11 +29,12 @@ export const columnToDimensions: Record<TableName, Record<ColName, DimensionName
   },
 }
 
-export const dimensionToColumns: Record<DimensionName, ColName> = Object.values(columnToDimensions).reduce<
-  Record<DimensionName, ColName>
->((acc, dimensions) => {
-  Object.entries(dimensions).forEach(([columnName, dimensionName]) => {
-    acc[dimensionName as DimensionName] = columnName as ColName
-  })
-  return acc
-}, {})
+export const dimensionToColumns: Record<DimensionName, ColName> = Object.values(columnToDimensions).reduce<Record<DimensionName, ColName>>(
+  (acc, dimensions) => {
+    Object.entries(dimensions).forEach(([columnName, dimensionName]) => {
+      acc[dimensionName as DimensionName] = columnName as ColName
+    })
+    return acc
+  },
+  {}
+)

@@ -13,10 +13,7 @@ type Body = {
   role?: { props?: UserRoleBaseProps | UserRoleExtendedProps }
 }
 
-export const acceptInvitation = async (
-  req: CountryRequest<{ invitationUuid: string }, Body>,
-  res: Response
-): Promise<void> => {
+export const acceptInvitation = async (req: CountryRequest<{ invitationUuid: string }, Body>, res: Response): Promise<void> => {
   try {
     const { invitationUuid } = req.query
     const userProps = req.body?.user?.props

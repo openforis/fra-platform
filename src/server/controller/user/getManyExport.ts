@@ -30,16 +30,7 @@ type Returned = {
 }
 
 // Fields to remove from the return user row object
-const fieldsToRemove = [
-  'id',
-  'uuid',
-  'userUuid',
-  'createdAt',
-  'cycleUuid',
-  'assessmentUuid',
-  'invitationUuid',
-  'permissions',
-]
+const fieldsToRemove = ['id', 'uuid', 'userUuid', 'createdAt', 'cycleUuid', 'assessmentUuid', 'invitationUuid', 'permissions']
 
 const emptyRow: Record<string, string> = {
   email: '',

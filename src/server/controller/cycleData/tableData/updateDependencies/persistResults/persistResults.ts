@@ -24,9 +24,7 @@ export const persistResults = async (props: Props, client: BaseProtocol = DB): P
       const nodesInsert = await NodeRepository.massiveInsert({ assessment, cycle, nodes: nodesDb }, tx)
 
       // 2. Insert activity logs into DB
-      const activityLogs = nodesInsert.map<
-        ActivityLogDb<ActivityLogTarget<ActivityLogMessage.nodeValueCalculatedUpdate>>
-      >((target) => ({
+      const activityLogs = nodesInsert.map<ActivityLogDb<ActivityLogTarget<ActivityLogMessage.nodeValueCalculatedUpdate>>>((target) => ({
         assessment_uuid: assessment.uuid,
         cycle_uuid: cycle.uuid,
         country_iso: countryIso,

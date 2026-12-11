@@ -194,10 +194,9 @@ export const useRolePropsFields = (props: PropsFormDefinition): FormDefinition['
         shouldShow: (values): boolean => {
           const contactPreference = Objects.getInPath(values, ['role', 'props', 'contactPreference', 'method'])
 
-          return [
-            UserContactPreferenceMethod.primaryPhoneNumber,
-            UserContactPreferenceMethod.secondaryPhoneNumber,
-          ].includes(contactPreference)
+          return [UserContactPreferenceMethod.primaryPhoneNumber, UserContactPreferenceMethod.secondaryPhoneNumber].includes(
+            contactPreference
+          )
         },
       },
       {
@@ -206,9 +205,7 @@ export const useRolePropsFields = (props: PropsFormDefinition): FormDefinition['
         label: 'userManagement.permissions',
         shouldShow: shouldShowPermissions,
         required: true,
-        defaultValue: Objects.isEmpty(role?.permissions)
-          ? UserRoles.getDefaultCollaboratorPermissions()
-          : role.permissions,
+        defaultValue: Objects.isEmpty(role?.permissions) ? UserRoles.getDefaultCollaboratorPermissions() : role.permissions,
       },
     ]
   }, [countryIso, cycle, t, targetUser, user])

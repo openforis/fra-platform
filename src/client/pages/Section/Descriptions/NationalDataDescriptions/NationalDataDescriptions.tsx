@@ -27,11 +27,7 @@ const NationalDataDescriptions: React.FC<Props> = (props) => {
           {withTable && <NationalDataSources meta={dataSourcesMeta} />}
 
           {!withTable && (
-            <CommentableDescription
-              name={CommentableDescriptionName.dataSources}
-              repository
-              title={t('description.dataSourcesPlus')}
-            />
+            <CommentableDescription name={CommentableDescriptionName.dataSources} repository title={t('description.dataSourcesPlus')} />
           )}
         </>
       )}
@@ -45,11 +41,7 @@ const NationalDataDescriptions: React.FC<Props> = (props) => {
       )}
 
       {nationalData.originalData && (
-        <CommentableDescription
-          name={CommentableDescriptionName.originalData}
-          repository
-          title={t('description.originalData')}
-        />
+        <CommentableDescription name={CommentableDescriptionName.originalData} repository title={t('description.originalData')} />
       )}
     </div>
   )

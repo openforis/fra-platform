@@ -1,15 +1,11 @@
-import { Objects } from 'utils/objects'
-
 import { TablePaginatedCount } from 'meta/tablePaginated/count'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 import { InvitationsGetManyProps } from 'server/db/repository/public/userInvitation/invitationsGetManyProps'
 import { getPropsToQueryParams } from 'server/db/repository/public/userInvitation/utils/getPropsToQueryParams'
 
-export const getCount = async (
-  props: InvitationsGetManyProps,
-  client: BaseProtocol = DB
-): Promise<TablePaginatedCount> => {
+export const getCount = async (props: InvitationsGetManyProps, client: BaseProtocol = DB): Promise<TablePaginatedCount> => {
   const { queryParams, whereConditions } = getPropsToQueryParams(props)
 
   return client.one<TablePaginatedCount>(

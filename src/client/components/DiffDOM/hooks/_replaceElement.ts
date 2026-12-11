@@ -9,10 +9,7 @@ export const replaceElement = (info: DiffInfoReplaceElement) => {
   const newValueUpdated: DiffElementNode = {
     nodeName: 'div',
     attributes: { class: 'diff-text' },
-    childNodes: [
-      applyDiffClassToElement(oldValue, DiffType.removed),
-      applyDiffClassToElement(newValue, DiffType.added),
-    ],
+    childNodes: [applyDiffClassToElement(oldValue, DiffType.removed), applyDiffClassToElement(newValue, DiffType.added)],
   }
   // eslint-disable-next-line no-param-reassign
   info.diff.newValue = newValueUpdated

@@ -16,7 +16,4 @@ export type MetadataTargets = {
   [ActivityLogMessage.tableUpdate]: Table
 }
 
-export type ActivityLogTableUpdate = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.tableUpdate>,
-  ActivityLogMessage.tableUpdate
->
+export type ActivityLogTableUpdate = ActivityLog<ActivityLogTarget<ActivityLogMessage.tableUpdate>, ActivityLogMessage.tableUpdate>

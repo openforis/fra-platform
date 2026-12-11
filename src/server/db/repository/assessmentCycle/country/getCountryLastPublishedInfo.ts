@@ -17,10 +17,7 @@ type Props = {
 
 type LastPublishedRecord = Record<CountryIso, LastPublishedInfo>
 
-export const getCountryLastPublishedInfo = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<LastPublishedRecord> => {
+export const getCountryLastPublishedInfo = async (props: Props, client: BaseProtocol = DB): Promise<LastPublishedRecord> => {
   const { assessment, countryIso, cycle } = props
 
   const cycleDateCreated = Dates.parseISO(cycle.props.dateCreated)

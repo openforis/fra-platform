@@ -62,12 +62,7 @@ const SidePanel: React.FC = () => {
         <h1 className="kiosk-side-panel__title">Global Forest Resources Assessment</h1>
         <div className="kiosk-side-panel__language-buttons">
           {languageOptions.map(({ code, label }) => (
-            <button
-              key={code}
-              className="kiosk-side-panel__language-button"
-              onClick={(): void => handleLanguageChange(code)}
-              type="button"
-            >
+            <button key={code} className="kiosk-side-panel__language-button" onClick={(): void => handleLanguageChange(code)} type="button">
               {label}
             </button>
           ))}

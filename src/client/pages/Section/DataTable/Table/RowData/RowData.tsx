@@ -1,9 +1,8 @@
 import React from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { ColType } from 'meta/assessment/col'
 import { Cols } from 'meta/assessment/cols'
+import { Objects } from 'utils/objects'
 
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { DataRow } from 'client/components/DataGrid'

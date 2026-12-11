@@ -22,9 +22,7 @@ const ndp1bPath = SectionUtils.ndpPath({
 const randomString = Date.now().toString()
 const extentOfForestInvalidLinks = LinkBuilder.buildInvalidLinksHtml(`ndp-extent-of-forest-${randomString}`)
 const extentOfForestValidLink = LinkBuilder.buildValidLinkHtml(`ndp-extent-of-forest-${randomString}`)
-const forestCharacteristicsInvalidLinks = LinkBuilder.buildInvalidLinksHtml(
-  `ndp-forest-characteristics-${randomString}`
-)
+const forestCharacteristicsInvalidLinks = LinkBuilder.buildInvalidLinksHtml(`ndp-forest-characteristics-${randomString}`)
 const forestCharacteristicsValidLink = LinkBuilder.buildValidLinkHtml(`ndp-forest-characteristics-${randomString}`)
 const referenceInvalidLinks = LinkBuilder.buildInvalidLinksHtml(`ndp-reference-${randomString}`)
 const referenceValidLink = LinkBuilder.buildValidLinkHtml(`ndp-reference-${randomString}`)
@@ -32,10 +30,7 @@ const referenceValidLink = LinkBuilder.buildValidLinkHtml(`ndp-reference-${rando
 test.describe('National data point: metadata - fix links', () => {
   test.use({ ndpSeeds: [{ countryIso, nationalClasses: [], year: seededYear }] })
 
-  test('NC replaces invalid links in comments with valid ones and sees the errors clear', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('NC replaces invalid links in comments with valid ones and sees the errors clear', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 

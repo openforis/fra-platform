@@ -37,9 +37,7 @@ export const removeDataSource = async (props: Props, client: BaseProtocol = DB):
     const value = values[countryIso][sectionName].dataSources
 
     if (!value) {
-      throw new Error(
-        `Unable to find data source value ${assessment.props.name}-${cycle.name}-${countryIso}-${sectionName}}`
-      )
+      throw new Error(`Unable to find data source value ${assessment.props.name}-${cycle.name}-${countryIso}-${sectionName}}`)
     }
 
     const index = value.dataSources.findIndex((d) => d.uuid === uuid)
@@ -57,10 +55,7 @@ export const removeDataSource = async (props: Props, client: BaseProtocol = DB):
     countryIso,
     cycleName: cycle.name,
   })
-  SocketServer.emitToCountryRooms(
-    { countryIso, cycle, eventName, socketId },
-    { name, sectionName, value: description.value }
-  )
+  SocketServer.emitToCountryRooms({ countryIso, cycle, eventName, socketId }, { name, sectionName, value: description.value })
 
   await DataValidationService.validateDescriptions({ assessment, country, cycle, descriptions: [description] })
 }

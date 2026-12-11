@@ -65,10 +65,7 @@ test.describe('National data point: remove', () => {
       ],
     })
 
-    test('NC deletes one of two invalid national data points and the other keeps its error', async ({
-      authenticatedPage,
-      ndps,
-    }) => {
+    test('NC deletes one of two invalid national data points and the other keeps its error', async ({ authenticatedPage, ndps }) => {
       const page = authenticatedPage
       const [keptNdp, deletedNdp] = ndps
       expect(keptNdp.id).toBeTruthy()

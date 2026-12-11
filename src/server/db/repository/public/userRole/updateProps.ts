@@ -1,10 +1,9 @@
-import { Objects } from 'utils/objects'
-
 import { CollaboratorPermissions } from 'meta/user/role/collaborator'
 import { RoleName } from 'meta/user/role/name'
 import { UserRoleBaseProps, UserRoleExtendedProps } from 'meta/user/role/props'
 import { UserRole } from 'meta/user/role/role'
 import { User } from 'meta/user/user'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 
@@ -18,10 +17,9 @@ type Props = {
 export const updateProps = async (props: Props, client: BaseProtocol = DB): Promise<UserRole<RoleName>> => {
   const { id, permissions, props: properties, role } = props
 
-  const values: Record<
-    string,
-    string | Partial<User> | number | UserRoleBaseProps | UserRoleExtendedProps | CollaboratorPermissions
-  > = { id }
+  const values: Record<string, string | Partial<User> | number | UserRoleBaseProps | UserRoleExtendedProps | CollaboratorPermissions> = {
+    id,
+  }
   const setParts: Array<string> = []
 
   if (permissions) {

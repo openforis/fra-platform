@@ -30,22 +30,17 @@ const getNationalClassTopicLocation = (props: NationalClassTopicProps): TopicLoc
 
 // The Message button on the user's card in the collaborators list
 const getChatButton = (page: Page, fullName: string): Locator =>
-  page
-    .locator('.home-user-card', { hasText: fullName })
-    .getByRole('button', { name: enTranslation.landing.users.message })
+  page.locator('.home-user-card', { hasText: fullName }).getByRole('button', { name: enTranslation.landing.users.message })
 
-const getMessageBoardButton = (page: Page): Locator =>
-  page.getByRole('button', { name: enTranslation.landing.sections.messageBoard })
+const getMessageBoardButton = (page: Page): Locator => page.getByRole('button', { name: enTranslation.landing.sections.messageBoard })
 
 const getTopic = (page: Page): Locator => page.locator('.topic')
 
 const getMessage = (page: Page, text: string): Locator => getTopic(page).locator('.message', { hasText: text })
 
-const getCommentBox = (page: Page): Locator =>
-  getTopic(page).getByPlaceholder(enTranslation.review.writeComment, { exact: true })
+const getCommentBox = (page: Page): Locator => getTopic(page).getByPlaceholder(enTranslation.review.writeComment, { exact: true })
 
-const getResolveButton = (page: Page): Locator =>
-  getTopic(page).getByRole('button', { name: enTranslation.review.resolve, exact: true })
+const getResolveButton = (page: Page): Locator => getTopic(page).getByRole('button', { name: enTranslation.review.resolve, exact: true })
 
 const addComment = async (page: Page, text: string): Promise<void> => {
   const posted = DOMUtils.waitForResponse(page, ApiEndPoint.MessageCenter.topicMessage(), 'POST')

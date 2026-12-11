@@ -1,11 +1,10 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { AssessmentName } from 'meta/assessment/assessment'
 import { Table } from 'meta/assessment/table'
 import { RecordAssessmentDatas } from 'meta/data/recordDatas'
+import { Objects } from 'utils/objects'
 
 import { useHistoryLastApprovedIsActive } from 'client/store/data/history/hooks/lastApproved'
 import { useLastApprovedHistoryTableData } from 'client/store/data/history/hooks/lastApprovedTableData'
@@ -31,10 +30,7 @@ export const useOriginalDataPointYearsWithHistory = (props: Props): Array<ODPCol
     const _odpYears = odpYears ?? []
 
     if (historyLastApprovedIsActive && odp) {
-      const odpYearsMap = _odpYears.reduce<Record<string, ODPColHeader>>(
-        (acc, odpYear) => ({ ...acc, [odpYear.year]: odpYear }),
-        {}
-      )
+      const odpYearsMap = _odpYears.reduce<Record<string, ODPColHeader>>((acc, odpYear) => ({ ...acc, [odpYear.year]: odpYear }), {})
       const tableData = RecordAssessmentDatas.getTableData({ assessmentName, cycleName, countryIso, tableName, data })
       Object.entries(tableData).forEach(([year, value]) => {
         const nodeValues = Object.values(value)

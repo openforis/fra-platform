@@ -21,9 +21,7 @@ export const useSummaryHasErrors = (): boolean => {
 export const useSummarySectionHasErrors = (sectionUuid?: UUID): boolean => {
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
 
-  return useAppSelector((state) =>
-    SummaryValidationSelectors.sectionHasErrors(state, assessmentName, cycleName, countryIso, sectionUuid)
-  )
+  return useAppSelector((state) => SummaryValidationSelectors.sectionHasErrors(state, assessmentName, cycleName, countryIso, sectionUuid))
 }
 
 export const useSummarySubSectionHasErrors = (subSectionUuid?: UUID): boolean => {

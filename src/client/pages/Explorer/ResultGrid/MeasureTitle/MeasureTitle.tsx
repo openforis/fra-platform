@@ -26,10 +26,7 @@ const MeasureTitle: React.FC<Props> = (props) => {
   const inXAxis = xAxisSelection.includes(AxisType.measures)
 
   const selectedUnits = useExplorerUnits()
-  const measure = useMemo<Measure | undefined>(
-    () => measures?.find((m) => m.name === measureName),
-    [measureName, measures]
-  )
+  const measure = useMemo<Measure | undefined>(() => measures?.find((m) => m.name === measureName), [measureName, measures])
   const system = systemsOfMeasurements?.[measure.systemName]
   const selectedUnit = selectedUnits?.[measureName] ?? system?.baseUnitName
   return (

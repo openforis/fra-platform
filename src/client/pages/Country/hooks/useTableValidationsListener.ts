@@ -24,9 +24,7 @@ export const useTableValidationsListener = (): void => {
 
     const listener = (args: TableValidationsListenerArgs): void => {
       const [{ tableValidations }] = args
-      dispatch(
-        TableValidationActions.setNodeValueValidations({ assessmentName, cycleName, countryIso, tableValidations })
-      )
+      dispatch(TableValidationActions.setNodeValueValidations({ assessmentName, cycleName, countryIso, tableValidations }))
     }
 
     SocketClient.on(eventName, listener)

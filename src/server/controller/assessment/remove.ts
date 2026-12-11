@@ -17,9 +17,7 @@ export const remove = async (props: Props, client: BaseProtocol = DB): Promise<R
 
   const schemaName = await AssessmentRepository.removeAssessmentSchema({ assessment })
 
-  const cycleSchemaNames = await Promise.all(
-    assessment.cycles.map((cycle) => CycleRepository.removeSchema({ assessment, cycle }))
-  )
+  const cycleSchemaNames = await Promise.all(assessment.cycles.map((cycle) => CycleRepository.removeSchema({ assessment, cycle })))
 
   return {
     schemaName,

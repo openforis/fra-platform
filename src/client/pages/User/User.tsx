@@ -35,9 +35,7 @@ const User: React.FC = () => {
   const validationSchema = useValidationSchema()
 
   const personalInfoRequired = location?.state?.personalInfoRequired
-  const redirectUrl = personalInfoRequired
-    ? Routes.Country.generatePath({ assessmentName, countryIso, cycleName })
-    : undefined
+  const redirectUrl = personalInfoRequired ? Routes.Country.generatePath({ assessmentName, countryIso, cycleName }) : undefined
 
   const onSuccess = useOnSuccess({ redirectUrl })
   const onCancel = useCallback(() => {

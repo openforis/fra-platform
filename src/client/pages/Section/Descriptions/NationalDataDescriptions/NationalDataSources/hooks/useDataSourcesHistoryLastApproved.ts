@@ -22,8 +22,7 @@ export const useDataSourcesHistoryLastApproved = (props: Props): Returned => {
   return useMemo<Returned>(() => {
     if (!historyLastApprovedIsActive) return undefined
 
-    const dataSourcesHistory =
-      lastApprovedHistoryDescriptions?.[CommentableDescriptionName.dataSources]?.dataSources ?? []
+    const dataSourcesHistory = lastApprovedHistoryDescriptions?.[CommentableDescriptionName.dataSources]?.dataSources ?? []
 
     return DataSources.getHistoryCompares({ dataSources, dataSourcesHistory })
   }, [dataSources, historyLastApprovedIsActive, lastApprovedHistoryDescriptions])

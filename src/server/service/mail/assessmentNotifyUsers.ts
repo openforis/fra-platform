@@ -27,9 +27,7 @@ type CreateMailProps = {
   countryIso: CountryIso
   cycleName: string
 }
-const createMail = async (
-  props: CreateMailProps
-): Promise<{ html: string; subject: string; text: string; to: string }> => {
+const createMail = async (props: CreateMailProps): Promise<{ html: string; subject: string; text: string; to: string }> => {
   const { assessmentName, countryIso, cycleName, message, recipient, status, url, user } = props
 
   const i18n = await I18n.getInstance({ user: recipient })
@@ -52,19 +50,12 @@ const createMail = async (
   const subject = i18n.t('assessment.statusChangeNotification.subject', emailLocalizationParameters)
   const text = i18n.t('assessment.statusChangeNotification.textMessage', emailLocalizationParameters)
   const htmlStyle = `style="white-space: pre-line; max-width: 100%"`
-  const html = `<p ${htmlStyle} >${i18n.t(
-    'assessment.statusChangeNotification.htmlMessage',
-    emailLocalizationParameters
-  )}</p>`
+  const html = `<p ${htmlStyle} >${i18n.t('assessment.statusChangeNotification.htmlMessage', emailLocalizationParameters)}</p>`
 
   return { to, subject, text, html }
 }
 
-const getCountryUsers = async (props: {
-  countryISOs: Array<CountryIso>
-  cycle: Cycle
-  roles: Array<RoleName>
-}): Promise<Array<User>> => {
+const getCountryUsers = async (props: { countryISOs: Array<CountryIso>; cycle: Cycle; roles: Array<RoleName> }): Promise<Array<User>> => {
   const { countryISOs, cycle, roles } = props
 
   return UserRepository.readCountryUsersByRole({ countryISOs, cycle, roles })

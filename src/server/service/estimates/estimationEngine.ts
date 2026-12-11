@@ -89,9 +89,7 @@ export const linearExtrapolationBackwards = (
 ): BigNumber => Numbers.add(yb, Numbers.mul(Numbers.div(Numbers.sub(xb, x), Numbers.sub(xb, xa)), Numbers.sub(ya, yb)))
 
 export const getNextValues = (year: number, values: ValueArray): Array<Deprecated_TableDatum> =>
-  values
-    .filter((v: Deprecated_TableDatum) => v.year > year)
-    .sort((a: Deprecated_TableDatum, b: Deprecated_TableDatum) => a.year - b.year)
+  values.filter((v: Deprecated_TableDatum) => v.year > year).sort((a: Deprecated_TableDatum, b: Deprecated_TableDatum) => a.year - b.year)
 
 export const getPreviousValues = (year: number, values: ValueArray): Array<Deprecated_TableDatum> =>
   values.filter((v) => v.year < year).sort((a, b) => b.year - a.year)

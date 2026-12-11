@@ -7,7 +7,5 @@ import { useSectionRouteParams } from 'client/hooks/routeParams'
 export const useExplorerAxisSelection = (): AxisSelection => {
   const { assessmentName, cycleName, sectionName } = useSectionRouteParams()
 
-  return useAppSelector((state) =>
-    ExplorerSelectionSelectors.getAxisSelection(state, assessmentName, cycleName, sectionName)
-  )
+  return useAppSelector((state) => ExplorerSelectionSelectors.getAxisSelection(state, assessmentName, cycleName, sectionName))
 }

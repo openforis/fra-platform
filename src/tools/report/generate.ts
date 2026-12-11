@@ -34,11 +34,7 @@ const appUriArg = argAppUri ? argAppUri.split('=')[1] : undefined
 
 const appUri = appUriArg || appUriEnv
 
-const generateCountryReport = async (props: {
-  countryIso: CountryIso
-  lang?: Lang
-  outputDir: string
-}): Promise<void> => {
+const generateCountryReport = async (props: { countryIso: CountryIso; lang?: Lang; outputDir: string }): Promise<void> => {
   const { countryIso, lang = Lang.en, outputDir } = props
 
   const buffer = await PdfReport.generate({ appUri, assessmentName, cookies, countryIso, cycleName, lang })

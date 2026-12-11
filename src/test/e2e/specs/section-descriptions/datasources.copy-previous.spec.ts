@@ -54,9 +54,7 @@ test.describe('Section descriptions: data sources - copy previous section', () =
     await test.step("NC can't copy the previous section's data sources while the section has its own", async () => {
       const page = await context.newPage()
 
-      const sourceDataSources = copiedReferences.map<DataSource>((reference) =>
-        buildDataSource(reference.html, ['insects'])
-      )
+      const sourceDataSources = copiedReferences.map<DataSource>((reference) => buildDataSource(reference.html, ['insects']))
       await DescriptionsApi.setValue(page, x12Disturbances, { text: '', dataSources: sourceDataSources })
       const existingDataSource = buildDataSource(existingReference.html, ['total_land_area_affected_by_fire'])
       await DescriptionsApi.setValue(page, x12AreaAffectedByFire, { text: '', dataSources: [existingDataSource] })
@@ -133,16 +131,12 @@ test.describe('Section descriptions: data sources - copy previous section', () =
       const secondVariablesCell = await DataSourceUtils.getVariablesCell(page, secondReference.text)
       await DataSourceUtils.expectCellError(page, firstVariablesCell)
 
-      await DescriptionUtils.save(page, () =>
-        DataSourceUtils.selectOption(page, firstReference.text, 'variables', variableOption)
-      )
+      await DescriptionUtils.save(page, () => DataSourceUtils.selectOption(page, firstReference.text, 'variables', variableOption))
       await expect(firstVariablesCell).not.toHaveClass(/validation-error/, { timeout: Timeouts.medium })
       await DataSourceUtils.expectCellError(page, secondVariablesCell)
       await NavigationUtils.subSectionHasError(page, x12AreaAffectedByFirePath, true)
 
-      await DescriptionUtils.save(page, () =>
-        DataSourceUtils.selectOption(page, secondReference.text, 'variables', variableOption)
-      )
+      await DescriptionUtils.save(page, () => DataSourceUtils.selectOption(page, secondReference.text, 'variables', variableOption))
       await expect(secondVariablesCell).not.toHaveClass(/validation-error/, { timeout: Timeouts.medium })
       await NavigationUtils.subSectionHasError(page, x12AreaAffectedByFirePath, false)
 

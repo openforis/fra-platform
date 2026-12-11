@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { Col, ColProps } from 'meta/assessment/col'
 import { UUID } from 'meta/uuid/uuid'
+import { Objects } from 'utils/objects'
 
 export interface ColDB {
   id: number

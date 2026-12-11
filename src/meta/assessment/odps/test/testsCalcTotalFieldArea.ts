@@ -1,7 +1,6 @@
-import { Numbers } from 'utils/numbers'
-
 import { calcTotalFieldArea } from 'meta/assessment/odps/calc'
 import { ODPNationalClass } from 'meta/assessment/originalDataPoint/odpNationalClass'
+import { Numbers } from 'utils/numbers'
 
 import { odp1 } from './mock/odp1'
 import { odp6 } from './mock/odp6'

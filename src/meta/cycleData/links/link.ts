@@ -1,9 +1,6 @@
 import { CountryIso } from 'meta/area/countryIso'
 import { DescriptionLinkLocation, DescriptionLinkLocationKey } from 'meta/cycleData/links/descriptionLink'
-import {
-  NationalDataPointLinkLocation,
-  NationalDataPointLinkLocationKey,
-} from 'meta/cycleData/links/nationalDataPointLink'
+import { NationalDataPointLinkLocation, NationalDataPointLinkLocationKey } from 'meta/cycleData/links/nationalDataPointLink'
 
 export type LinkLocation = DescriptionLinkLocation | NationalDataPointLinkLocation
 

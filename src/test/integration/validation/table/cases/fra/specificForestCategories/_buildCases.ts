@@ -22,8 +22,7 @@ const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   variableName,
 })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(category, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(category, raws[index]))
 
 const forestArea = (raw: string): NodeUpdate => ({
   colName,
@@ -43,11 +42,7 @@ const sumExceedsForest = (parentValue: number, categoriesSum: number): NodeValue
   name: ValidatorName.sumSubCategoriesNotGreaterThanParent,
   params: {
     categoriesSum: Numbers.format(categoriesSum),
-    categoryLabelKeys: [
-      'specificForestCategories.bamboo',
-      'specificForestCategories.mangroves',
-      'specificForestCategories.rubberWood',
-    ],
+    categoryLabelKeys: ['specificForestCategories.bamboo', 'specificForestCategories.mangroves', 'specificForestCategories.rubberWood'],
     parentLabelKey: 'extentOfForest.forestArea',
     parentTableAnchor: '1a',
     parentValue: Numbers.format(parentValue),
@@ -112,20 +107,14 @@ export const buildCases = (props: Props): Array<TableValidationTestCase> => {
     // An empty cell is still valid when the other categories already exceed the forest area
     {
       cell,
-      data: [
-        forestArea('22409'),
-        ...categories.map((category) => datum(category, category === variableName ? '' : '22000')),
-      ],
+      data: [forestArea('22409'), ...categories.map((category) => datum(category, category === variableName ? '' : '22000'))],
       expected: undefined,
       name: `${sumNotGreaterThanForest}: empty ${variableName} with the other categories over the forest area is valid`,
     },
     // A reported 0 counts as a value, so the sum is checked
     {
       cell,
-      data: [
-        forestArea('22409'),
-        ...categories.map((category) => datum(category, category === variableName ? '0' : '11206')),
-      ],
+      data: [forestArea('22409'), ...categories.map((category) => datum(category, category === variableName ? '0' : '11206'))],
       expected: { messages: [sumExceedsForest(22409, 22412)], valid: false },
       name: `${sumNotGreaterThanForest}: ${variableName} of 0 with the other categories over the forest area is invalid`,
     },

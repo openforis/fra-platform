@@ -16,9 +16,7 @@ const loadModule = createRequire(__filename)
 serverInit()
 
 if (ProcessEnv.nodeEnv === NodeEnv.development) {
-  const { triggerVerifyLinksWorker } = loadModule(
-    './worker/tasks/verifyLinks/triggerVerifyLinksWorker'
-  ) as VerifyLinksWorkerModule
+  const { triggerVerifyLinksWorker } = loadModule('./worker/tasks/verifyLinks/triggerVerifyLinksWorker') as VerifyLinksWorkerModule
 
   void triggerVerifyLinksWorker().catch((error) => {
     Logger.error(`[verifyLinks] failed to start local worker: ${JSON.stringify(error)}`)

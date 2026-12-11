@@ -30,14 +30,7 @@ export const upsert = <T extends NodeExt<unknown>>(props: Props, client: BasePro
               set (props, value) = ($3::jsonb, $6::jsonb)
          returning *
      `,
-    [
-      countryIso,
-      parentUuid,
-      nodeProps ? JSON.stringify(nodeProps) : null,
-      type,
-      uuid,
-      value ? JSON.stringify(value) : null,
-    ],
+    [countryIso, parentUuid, nodeProps ? JSON.stringify(nodeProps) : null, type, uuid, value ? JSON.stringify(value) : null],
     Objects.camelize
   )
 }

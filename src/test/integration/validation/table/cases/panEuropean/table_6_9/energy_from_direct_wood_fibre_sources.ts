@@ -18,8 +18,7 @@ const datum = (name: VariableName, raw: string): NodeUpdate => ({
   variableName: name,
 })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(category, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(category, raws[index]))
 
 // The metadata passes no labels to the formula, so the message carries the validator defaults
 const differentFromDirectSources = (valueRounded: string): TableValidationTestCase['expected'] => ({

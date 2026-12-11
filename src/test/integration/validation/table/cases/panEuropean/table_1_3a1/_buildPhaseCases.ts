@@ -26,8 +26,7 @@ const datum = (variableName: VariableName, colName: ColName, raw: string): NodeU
 const data = (phase: ColName, raws: Array<string>): Array<NodeUpdate> =>
   forestTypes.map((forestType, index) => datum(forestType, phase, raws[index]))
 
-const woodSupply = (phase: ColName, raw: string): NodeUpdate =>
-  datum('available_for_wood_supply_of_which_1990', phase, raw)
+const woodSupply = (phase: ColName, raw: string): NodeUpdate => datum('available_for_wood_supply_of_which_1990', phase, raw)
 
 const differentFromWoodSupply = (phase: ColName, valueRounded: string): TableValidationTestCase['expected'] => ({
   messages: [
@@ -85,9 +84,7 @@ export const buildPhaseCases = (props: Props): Array<TableValidationTestCase> =>
       cell,
       data: [
         woodSupply('intermediate_phase', '1000'),
-        ...forestTypes.map((forestType) =>
-          datum(forestType, 'intermediate_phase', forestType === variableName ? '' : '500')
-        ),
+        ...forestTypes.map((forestType) => datum(forestType, 'intermediate_phase', forestType === variableName ? '' : '500')),
       ],
       expected: undefined,
       name: `${equalToSum}: empty ${variableName} intermediate phase is valid`,

@@ -30,10 +30,7 @@ const _getQueryParams = (location: DescriptionLocation): string => {
   return new URLSearchParams({ assessmentName, countryIso, cycleName, name, sectionName }).toString()
 }
 
-const getValue = async (
-  page: Page,
-  location: DescriptionLocation
-): Promise<CommentableDescriptionValue | undefined> => {
+const getValue = async (page: Page, location: DescriptionLocation): Promise<CommentableDescriptionValue | undefined> => {
   const { countryIso, name, sectionName } = location
 
   const url = `${ApiEndPoint.CycleData.Descriptions.many()}?${_getQueryParams(location)}`
@@ -45,11 +42,7 @@ const getValue = async (
 }
 
 // Saves through the same request as the UI, so the server validates it like any other save
-const setValue = async (
-  page: Page,
-  location: DescriptionLocation,
-  value: CommentableDescriptionValue
-): Promise<void> => {
+const setValue = async (page: Page, location: DescriptionLocation, value: CommentableDescriptionValue): Promise<void> => {
   const url = `${ApiEndPoint.CycleData.Descriptions.many()}?${_getQueryParams(location)}`
   const response = await page.request.put(url, { data: { value } })
 

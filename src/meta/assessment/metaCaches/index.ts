@@ -51,15 +51,13 @@ const _getTableDependants = (props: DependencyTableCacheProps): TableDependencyR
   const { dependencyCache, tableName } = props
   return _getTableDeps({ dependencyRecord: dependencyCache.dependants, tableName }) ?? {}
 }
-const _getDependants = (props: DependencyCacheProps): VariableCacheList =>
-  _getTableDependants(props)?.[props.variableName] ?? []
+const _getDependants = (props: DependencyCacheProps): VariableCacheList => _getTableDependants(props)?.[props.variableName] ?? []
 
 const _getTableDependencies = (props: DependencyTableCacheProps): TableDependencyRecord => {
   const { dependencyCache, tableName } = props
   return _getTableDeps({ dependencyRecord: dependencyCache.dependencies, tableName }) ?? {}
 }
-const _getDependencies = (props: DependencyCacheProps): VariableCacheList =>
-  _getTableDependencies(props)?.[props.variableName] ?? []
+const _getDependencies = (props: DependencyCacheProps): VariableCacheList => _getTableDependencies(props)?.[props.variableName] ?? []
 
 // ****==== getters
 const getMetaCache = (props: CycleProps): AssessmentMetaCache => {

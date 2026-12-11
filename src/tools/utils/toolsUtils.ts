@@ -32,14 +32,7 @@ const confirmVarsAndContinue = async (varNames: Array<string>): Promise<void> =>
   })
 }
 
-const DB_VAR_NAMES = [
-  'DATABASE_URL',
-  'REDIS_QUEUE_URL',
-  'REDIS_DATA_URL',
-  'PGSSL',
-  'REDIS_TLS_REJECT_UNAUTHORIZED',
-  'NODE_ENV',
-]
+const DB_VAR_NAMES = ['DATABASE_URL', 'REDIS_QUEUE_URL', 'REDIS_DATA_URL', 'PGSSL', 'REDIS_TLS_REJECT_UNAUTHORIZED', 'NODE_ENV']
 
 const confirmDBVarsAndContinue = (): Promise<void> => confirmVarsAndContinue(DB_VAR_NAMES)
 

@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { Cycle } from 'meta/assessment/cycle'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 

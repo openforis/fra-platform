@@ -87,11 +87,7 @@ const RepositoryList: React.FC<Props> = (props) => {
       <DataGrid gridTemplateColumns={gridTemplateColumns}>
         <Header />
         <ColumnHeaders />
-        {isLoading ? (
-          <RepositoryListSkeleton />
-        ) : (
-          visibleItems.map((item) => <RepositoryListItem key={item.uuid} item={item} />)
-        )}
+        {isLoading ? <RepositoryListSkeleton /> : visibleItems.map((item) => <RepositoryListItem key={item.uuid} item={item} />)}
       </DataGrid>
       <EditForm onClose={() => setRepositoryItem(undefined)} repositoryItem={repositoryItem} />
     </RepositoryListContext.Provider>

@@ -13,10 +13,7 @@ type Props = {
   cycle: Cycle
 }
 
-export const getManyWithTextLinks = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<Array<CommentableDescription>> => {
+export const getManyWithTextLinks = async (props: Props, client: BaseProtocol = DB): Promise<Array<CommentableDescription>> => {
   const { assessment, countryIso, cycle } = props
 
   const { name: assessmentName } = assessment.props

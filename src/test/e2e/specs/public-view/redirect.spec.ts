@@ -34,9 +34,7 @@ test.describe('Public view: redirects for unreachable URLs', () => {
     await expect(page.locator('.toast.error')).toHaveCount(0)
   })
 
-  test('an admin-only route redirects a public (not logged in) user to the default assessment cycle page', async ({
-    page,
-  }) => {
+  test('an admin-only route redirects a public (not logged in) user to the default assessment cycle page', async ({ page }) => {
     const path = Routes.Admin.generatePath({ assessmentName, cycleName })
 
     await page.goto(path)

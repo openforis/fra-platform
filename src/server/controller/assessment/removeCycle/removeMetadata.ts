@@ -21,17 +21,7 @@ export const removeMetadata = async (props: Props, client: BaseProtocol): Promis
     table_section: ['descriptions', 'labels'],
     table: ['cellsExportAlways', 'columnNames', 'columnsExport', 'columnsExportAlways', 'disableErrorMessage', 'style'],
     row: ['calculateFn', 'calculateIf', 'chart', 'excludeFromDataExport', 'linkToSection', 'validateFns', 'withReview'],
-    col: [
-      'calculateFn',
-      'classNames',
-      'enableIf',
-      'labels',
-      'linkedNodes',
-      'select',
-      'style',
-      'validateFns',
-      'variableNo',
-    ],
+    col: ['calculateFn', 'classNames', 'enableIf', 'labels', 'linkedNodes', 'select', 'style', 'validateFns', 'variableNo'],
   }
 
   const query = tableNames.map((tableName) => {

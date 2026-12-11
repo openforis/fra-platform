@@ -6,7 +6,4 @@ export type FileTargets = {
   [ActivityLogMessage.fileCreate]: { fileName: FileSummary['name']; uuid: FileSummary['uuid'] }
 }
 
-export type ActivityLogFileCreate = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.fileCreate>,
-  ActivityLogMessage.fileCreate
->
+export type ActivityLogFileCreate = ActivityLog<ActivityLogTarget<ActivityLogMessage.fileCreate>, ActivityLogMessage.fileCreate>

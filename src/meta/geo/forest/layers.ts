@@ -1,11 +1,10 @@
-import { Arrays } from 'utils/arrays'
-
 import { forestAgreementRecipes } from 'meta/geo/forest/agreementRecipes'
 import { ForestKey } from 'meta/geo/forest/key'
 import { forestLayersMetadata } from 'meta/geo/forest/layersMetadata'
 import { hansenPercentages } from 'meta/geo/hansen'
 import { LayerSection } from 'meta/geo/layer/section'
 import { LayerSectionKey } from 'meta/geo/layer/sectionKey'
+import { Arrays } from 'utils/arrays'
 
 export const forestLayers: LayerSection = {
   key: LayerSectionKey.Forest,

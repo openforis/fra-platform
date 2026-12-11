@@ -52,11 +52,7 @@ const Login: React.FC = () => {
       />
 
       {!isRegister && (
-        <Link
-          className="btn-help"
-          to={Routes.LoginResetPassword.generatePath({ assessmentName, cycleName })}
-          type="button"
-        >
+        <Link className="btn-help" to={Routes.LoginResetPassword.generatePath({ assessmentName, cycleName })} type="button">
           {t('login.forgotPassword')}
         </Link>
       )}

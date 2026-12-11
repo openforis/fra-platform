@@ -15,12 +15,7 @@ const PhoneNumberInput: React.FC<Props> = (props) => {
 
   return (
     <DataCell noBorder>
-      <InputText
-        disabled={disabled}
-        id={`${id}-phone-number`}
-        onChange={(e): void => onChange(e.target.value)}
-        value={value}
-      />
+      <InputText disabled={disabled} id={`${id}-phone-number`} onChange={(e): void => onChange(e.target.value)} value={value} />
     </DataCell>
   )
 }

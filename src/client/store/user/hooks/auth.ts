@@ -46,10 +46,7 @@ export const useIsEditTableDataEnabled = (sectionName: string): boolean =>
   useIsEditSectionEnabled(sectionName, CollaboratorEditPropertyType.tableData)
 export const useCanEditDescription = (props: { sectionName: SectionName }): boolean =>
   useIsEditSectionEnabled(props.sectionName, CollaboratorEditPropertyType.descriptions)
-export const useIsDescriptionEditable = (props: {
-  sectionName: SectionName
-  name: CommentableDescriptionName
-}): boolean => {
+export const useIsDescriptionEditable = (props: { sectionName: SectionName; name: CommentableDescriptionName }): boolean => {
   const { name, sectionName } = props
 
   const canEdit = useCanEditDescription({ sectionName })

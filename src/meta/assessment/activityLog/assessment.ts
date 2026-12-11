@@ -38,7 +38,4 @@ export type ActivityLogAssessmentStatusUpdate = ActivityLog<
   ActivityLogMessage.assessmentStatusUpdate
 >
 
-export type ActivityLogCyclePublish = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.cyclePublish>,
-  ActivityLogMessage.cyclePublish
->
+export type ActivityLogCyclePublish = ActivityLog<ActivityLogTarget<ActivityLogMessage.cyclePublish>, ActivityLogMessage.cyclePublish>

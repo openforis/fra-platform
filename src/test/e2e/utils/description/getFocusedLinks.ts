@@ -4,5 +4,4 @@ import { HighlightName } from 'client/components/EditorWYSIWYG/highlights/highli
 
 import { getHighlightedLinks } from './_getHighlightedLinks'
 
-export const getFocusedLinks = (page: Page): Promise<Array<string>> =>
-  getHighlightedLinks(page, HighlightName.focusedLink)
+export const getFocusedLinks = (page: Page): Promise<Array<string>> => getHighlightedLinks(page, HighlightName.focusedLink)

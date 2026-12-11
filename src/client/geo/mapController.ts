@@ -99,10 +99,7 @@ export class MapController {
     const layer = new google.maps.ImageMapType({
       name: mapLayerKey,
       getTileUrl: (coord: google.maps.Point, zoom: number): string => {
-        const url = urlTemplate
-          .replace('{x}', String(coord.x))
-          .replace('{y}', String(coord.y))
-          .replace('{z}', String(zoom))
+        const url = urlTemplate.replace('{x}', String(coord.x)).replace('{y}', String(coord.y)).replace('{z}', String(zoom))
         return url
       },
       tileSize: new google.maps.Size(256, 256),

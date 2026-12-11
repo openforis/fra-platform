@@ -1,8 +1,7 @@
-import { Objects } from 'utils/objects'
-
 import { Row, RowProps } from 'meta/assessment/row'
 import { RowCache } from 'meta/assessment/rowCache'
 import { UUID } from 'meta/uuid/uuid'
+import { Objects } from 'utils/objects'
 
 import { ColAdapter, ColDB } from 'server/db/repository/adapter/col'
 

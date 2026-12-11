@@ -38,12 +38,7 @@ const differentFromParent = (
 })
 
 const differentFromTotal = (col: string, valueRounded: string): NodeValueValidationMessage =>
-  differentFromParent(
-    'total_forest_and_other_wooded_land_only',
-    col,
-    ['coniferous_only', 'broadleaved_only'],
-    valueRounded
-  )
+  differentFromParent('total_forest_and_other_wooded_land_only', col, ['coniferous_only', 'broadleaved_only'], valueRounded)
 
 const differentFromConiferousTotal = (valueRounded: string): NodeValueValidationMessage =>
   differentFromParent('coniferous_only', 'total', ['standing', 'lying'], valueRounded)
@@ -91,54 +86,34 @@ export const coniferous2015: Array<TableValidationTestCase> = [
   },
   {
     cell,
-    data: [
-      datum('total_forest_and_other_wooded_land_2015', '1000'),
-      datum(variableName, '600'),
-      datum('broadleaved_2015', '400'),
-    ],
+    data: [datum('total_forest_and_other_wooded_land_2015', '1000'), datum(variableName, '600'), datum('broadleaved_2015', '400')],
     expected: undefined,
     name: `${ValidatorName.equalToSum}: sum equal to the total forest and other wooded land is valid`,
   },
   // The sum allows one unit of tolerance
   {
     cell,
-    data: [
-      datum('total_forest_and_other_wooded_land_2015', '1000'),
-      datum(variableName, '601'),
-      datum('broadleaved_2015', '400'),
-    ],
+    data: [datum('total_forest_and_other_wooded_land_2015', '1000'), datum(variableName, '601'), datum('broadleaved_2015', '400')],
     expected: undefined,
     name: `${ValidatorName.equalToSum}: sum one unit over the total forest and other wooded land is valid`,
   },
   // A sum more than one unit over or below the total is invalid
   {
     cell,
-    data: [
-      datum('total_forest_and_other_wooded_land_2015', '1000'),
-      datum(variableName, '602'),
-      datum('broadleaved_2015', '400'),
-    ],
+    data: [datum('total_forest_and_other_wooded_land_2015', '1000'), datum(variableName, '602'), datum('broadleaved_2015', '400')],
     expected: { messages: [differentFromTotal('total', '1000.00')], valid: false },
     name: `${ValidatorName.equalToSum}: sum over the total forest and other wooded land is invalid`,
   },
   {
     cell,
-    data: [
-      datum('total_forest_and_other_wooded_land_2015', '1000'),
-      datum(variableName, '590'),
-      datum('broadleaved_2015', '400'),
-    ],
+    data: [datum('total_forest_and_other_wooded_land_2015', '1000'), datum(variableName, '590'), datum('broadleaved_2015', '400')],
     expected: { messages: [differentFromTotal('total', '1000.00')], valid: false },
     name: `${ValidatorName.equalToSum}: sum below the total forest and other wooded land is invalid`,
   },
   // Reported zeroes count as values, so zero rows match a total of 0
   {
     cell,
-    data: [
-      datum('total_forest_and_other_wooded_land_2015', '0'),
-      datum(variableName, '0'),
-      datum('broadleaved_2015', '0'),
-    ],
+    data: [datum('total_forest_and_other_wooded_land_2015', '0'), datum(variableName, '0'), datum('broadleaved_2015', '0')],
     expected: undefined,
     name: `${ValidatorName.equalToSum}: all zero values are valid`,
   },

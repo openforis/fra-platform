@@ -65,13 +65,7 @@ const Contacts: React.FC = () => {
 
             {contacts.map((contact, i) => {
               return (
-                <ContactRow
-                  key={contact.uuid}
-                  columns={columns}
-                  contact={contact}
-                  fields={fields}
-                  lastRow={i === contacts.length - 1}
-                />
+                <ContactRow key={contact.uuid} columns={columns} contact={contact} fields={fields} lastRow={i === contacts.length - 1} />
               )
             })}
           </DataGrid>

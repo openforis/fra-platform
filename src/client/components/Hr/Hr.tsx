@@ -1,6 +1,5 @@
 import './Hr.scss'
 import React from 'react'
-
 import classNames from 'classnames'
 
 type Props = {

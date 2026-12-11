@@ -1,11 +1,7 @@
 import { CountryIso } from 'meta/area/countryIso'
 import { Assessment } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
-import {
-  CommentableDescription,
-  CommentableDescriptionName,
-  CommentableDescriptionValue,
-} from 'meta/assessment/descriptionValue'
+import { CommentableDescription, CommentableDescriptionName, CommentableDescriptionValue } from 'meta/assessment/descriptionValue'
 import { DataSource } from 'meta/assessment/descriptionValue/dataSource'
 import { UUID } from 'meta/uuid/uuid'
 import { Htmls } from 'utils/htmls'
@@ -26,8 +22,7 @@ type Props<T extends DescriptionValue> = {
   value: T
 }
 
-const _sanitizeHtml = (html: string | undefined): string | undefined =>
-  typeof html === 'string' ? Htmls.sanitize(html) : html
+const _sanitizeHtml = (html: string | undefined): string | undefined => (typeof html === 'string' ? Htmls.sanitize(html) : html)
 
 // reference is html, comments is plain text
 const _sanitizeDataSource = (dataSource: DataSource): DataSource => ({
@@ -45,10 +40,7 @@ const _sanitizeValue = <T extends DescriptionValue>(value: T): T => {
 
 type UpsertedDescription<T extends DescriptionValue> = Omit<CommentableDescription, 'value'> & { value: T }
 
-export const upsert = async <T extends DescriptionValue>(
-  props: Props<T>,
-  client: BaseProtocol = DB
-): Promise<UpsertedDescription<T>> => {
+export const upsert = async <T extends DescriptionValue>(props: Props<T>, client: BaseProtocol = DB): Promise<UpsertedDescription<T>> => {
   const { assessment, countryIso, cycle, name, sectionName, sectionUuid, value } = props
   const { name: assessmentName } = assessment.props
   const { name: cycleName } = cycle

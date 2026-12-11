@@ -28,10 +28,7 @@ const _getElementText = (element: HTMLElement): string => {
   }
 
   if (children.length > 0) {
-    return childrenArray.reduce(
-      (text, child) => normalizeString(`${text} ${_getElementText(child as HTMLElement)}`),
-      ''
-    )
+    return childrenArray.reduce((text, child) => normalizeString(`${text} ${_getElementText(child as HTMLElement)}`), '')
   }
   return normalizeString(innerText)
 }
@@ -56,8 +53,7 @@ export const getData = (
     Array.from(row.cells).forEach((column) => {
       const { colSpan, rowSpan } = column
       let content = textMode ? _getElementText(column) : column.innerHTML
-      if (formatToNumber)
-        content = Number.isNaN(Number.parseFloat(content.replace(/\s/g, ''))) ? content : content.replace(/\s/g, '')
+      if (formatToNumber) content = Number.isNaN(Number.parseFloat(content.replace(/\s/g, ''))) ? content : content.replace(/\s/g, '')
       // Handle spanning cells
       for (let x = 0; x < rowSpan; x += 1) {
         for (let y = 0; y < colSpan; y += 1) {

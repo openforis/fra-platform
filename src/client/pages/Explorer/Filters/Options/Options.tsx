@@ -63,13 +63,7 @@ const Options: React.FC = () => {
         <Hr className="options-hr" />
 
         <div className="options-actions">
-          <Button
-            iconName={IconName.undo}
-            inverse
-            label={t('common.cancel')}
-            onClick={handleCancel}
-            size={ButtonSize.m}
-          />
+          <Button iconName={IconName.undo} inverse label={t('common.cancel')} onClick={handleCancel} size={ButtonSize.m} />
           <Button
             iconName={IconName.checkbox}
             label={t('common.apply')}

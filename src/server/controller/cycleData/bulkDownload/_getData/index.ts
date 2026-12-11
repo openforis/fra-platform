@@ -2,11 +2,7 @@ import { Country } from 'meta/area/country'
 import { CountryIso } from 'meta/area/countryIso'
 import { Assessments } from 'meta/assessment/assessments'
 
-import {
-  BulkDownloadData,
-  BulkDownloadMetadata,
-  PropsBulkDownload,
-} from 'server/controller/cycleData/bulkDownload/types'
+import { BulkDownloadData, BulkDownloadMetadata, PropsBulkDownload } from 'server/controller/cycleData/bulkDownload/types'
 
 import { _getCycleCountries } from './_getCycleCountries'
 import { _getDescriptions } from './_getDescriptions'

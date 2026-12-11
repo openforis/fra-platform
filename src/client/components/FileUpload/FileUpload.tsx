@@ -2,7 +2,6 @@ import './FileUpload.scss'
 import React from 'react'
 import { useDropzone } from 'react-dropzone'
 import { useTranslation } from 'react-i18next'
-
 import classNames from 'classnames'
 
 import { useFileUploadProgress } from 'client/store/fileUpload/hooks/fileUpload'

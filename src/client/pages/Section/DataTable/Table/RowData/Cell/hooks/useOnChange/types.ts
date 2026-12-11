@@ -16,9 +16,7 @@ export type Props = {
 }
 export type OnChangeNodeValue = (value: NodeValue) => void
 export type OnChange = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void
-export type OnPaste = React.ClipboardEventHandler<
-  HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | HTMLDivElement
->
+export type OnPaste = React.ClipboardEventHandler<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | HTMLDivElement>
 export type Returned = {
   onChange: OnChange
   onChangeNodeValue: OnChangeNodeValue

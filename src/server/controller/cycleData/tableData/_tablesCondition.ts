@@ -13,9 +13,7 @@ export const getTablesCondition = (
   tableNames.forEach((tableName) => {
     tables[tableName] = { columns, variables }
   })
-  const withOdp =
-    mergeOdp &&
-    (tableNames.includes(TableNames.extentOfForest) || tableNames.includes(TableNames.forestCharacteristics))
+  const withOdp = mergeOdp && (tableNames.includes(TableNames.extentOfForest) || tableNames.includes(TableNames.forestCharacteristics))
   if (withOdp) {
     tables[TableNames.originalDataPointValue] = { columns, variables }
   }

@@ -37,9 +37,7 @@ export const getNDPYear: BulkDownloadFileFactory = (props) => {
         colName,
         colType,
         csvColumn:
-          colName === ODPDataSourceMethod.other
-            ? i18n.t('common.other')
-            : i18n.t(`nationalDataPoint.dataSourceMethodsOptions.${colName}`),
+          colName === ODPDataSourceMethod.other ? i18n.t('common.other') : i18n.t(`nationalDataPoint.dataSourceMethodsOptions.${colName}`),
         datumType,
         tableName,
         variableName: 'dataSourceTypes',

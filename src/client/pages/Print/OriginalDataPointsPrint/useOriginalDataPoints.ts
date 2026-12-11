@@ -30,10 +30,7 @@ export const useOriginalDataPoints = (): { originalDataPoints: Array<OriginalDat
     // eslint-disable-next-line
   }, [])
 
-  const originalDataPoints = useMemo(
-    () => data.sort((a: OriginalDataPoint, b: OriginalDataPoint) => a.year - b.year),
-    [data]
-  )
+  const originalDataPoints = useMemo(() => data.sort((a: OriginalDataPoint, b: OriginalDataPoint) => a.year - b.year), [data])
 
   return {
     originalDataPoints,

@@ -1,13 +1,8 @@
-import { Objects } from 'utils/objects'
-
 import { Cycle } from 'meta/assessment/cycle'
 import { TableSection } from 'meta/assessment/tableSection'
+import { Objects } from 'utils/objects'
 
-const cloneProps = (props: {
-  cycleSource: Cycle
-  cycleTarget: Cycle
-  tableSection: TableSection
-}): TableSection['props'] => {
+const cloneProps = (props: { cycleSource: Cycle; cycleTarget: Cycle; tableSection: TableSection }): TableSection['props'] => {
   const { cycleSource, cycleTarget, tableSection } = props
 
   const { uuid: cycleSourceUuid } = cycleSource
@@ -18,8 +13,7 @@ const cloneProps = (props: {
 
   if (!Objects.isNil(_props.descriptions?.[cycleSourceUuid]))
     _props.descriptions[cycleTargetUuid] = Objects.cloneDeep(_props.descriptions[cycleSourceUuid])
-  if (!Objects.isNil(_props.labels?.[cycleSourceUuid]))
-    Objects.cloneDeep((_props.labels[cycleTargetUuid] = _props.labels[cycleSourceUuid]))
+  if (!Objects.isNil(_props.labels?.[cycleSourceUuid])) Objects.cloneDeep((_props.labels[cycleTargetUuid] = _props.labels[cycleSourceUuid]))
 
   return _props
 }

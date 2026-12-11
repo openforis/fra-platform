@@ -54,9 +54,7 @@ const NationalDataSources: React.FC<Props> = (props) => {
 
   const historyActivityCompares = useDataSourcesHistoryActivities({ dataSources })
   const historyCompares = historyLastApprovedCompares ?? historyActivityCompares
-  const displayHistory = Boolean(
-    (historyLastApprovedCompares && historyLastApprovedDescriptionFetched) ?? historyActivityCompares
-  )
+  const displayHistory = Boolean((historyLastApprovedCompares && historyLastApprovedDescriptionFetched) ?? historyActivityCompares)
 
   const options = useMemo<PropsDataSources['options']>(() => {
     return {

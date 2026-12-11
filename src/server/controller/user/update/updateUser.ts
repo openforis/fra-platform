@@ -28,10 +28,7 @@ const toUserEditProps = async (props: Props, client: BaseProtocol): Promise<User
   }
   const { disabled } = userEditForm.user
   if (!Objects.isNil(disabled)) {
-    const targetUser = await UserRepository.getOne(
-      { id: userEditForm.user.id, cycleUuid: cycle.uuid, allowDisabled: true },
-      client
-    )
+    const targetUser = await UserRepository.getOne({ id: userEditForm.user.id, cycleUuid: cycle.uuid, allowDisabled: true }, client)
     if (Authorizer.canDisableUser({ countryIso, cycle, user, target: targetUser })) {
       userEditProps.user.status = disabled ? UserStatus.disabled : UserStatus.active
     }
@@ -47,10 +44,7 @@ export const updateUser = async (props: Props, client: BaseProtocol): Promise<Us
   const { user: userToUpdate } = await toUserEditProps(props, client)
 
   if (profilePicture) {
-    const createdFile = await FileRepository.create(
-      { fileName: profilePicture.originalname, size: profilePicture.size },
-      client
-    )
+    const createdFile = await FileRepository.create({ fileName: profilePicture.originalname, size: profilePicture.size }, client)
     const { uuid: key } = createdFile
 
     await FileStorage.File.upload({ key, body: profilePicture.buffer })

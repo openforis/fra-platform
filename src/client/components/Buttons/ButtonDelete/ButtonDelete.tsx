@@ -10,16 +10,7 @@ type Props = {
 const ButtonDelete: React.FC<Props> = (props) => {
   const { onClick } = props
 
-  return (
-    <Button
-      iconName={IconName.trashSimple}
-      inverse
-      noBorder
-      onClick={onClick}
-      size={ButtonSize.m}
-      type={ButtonType.danger}
-    />
-  )
+  return <Button iconName={IconName.trashSimple} inverse noBorder onClick={onClick} size={ButtonSize.m} type={ButtonType.danger} />
 }
 
 export default ButtonDelete

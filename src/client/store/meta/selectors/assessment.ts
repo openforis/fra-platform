@@ -9,8 +9,7 @@ export const getAssessments = createSelector([getMetaState], (state) => state.as
 
 export const getAssessment = createSelector(
   [getAssessments, (_state: RootState, assessmentName: AssessmentName) => assessmentName],
-  (assessments, assessmentName: AssessmentName) =>
-    assessments.find((assessment) => assessment.props.name === assessmentName)
+  (assessments, assessmentName: AssessmentName) => assessments.find((assessment) => assessment.props.name === assessmentName)
 )
 
 export const getDefaultAssessment = createSelector([getAssessments], (assessments) =>

@@ -11,8 +11,7 @@ export const getRelativeDate = (rawDate: number | string | null, t: TFunction): 
   const timestamp = parseISO(rawDate?.toString())
   const now = new Date()
 
-  const formatDiff = (fn: typeof differenceInWeeks, unit: string): string =>
-    t(`time.${unit}`, { count: fn(now, timestamp) })
+  const formatDiff = (fn: typeof differenceInWeeks, unit: string): string => t(`time.${unit}`, { count: fn(now, timestamp) })
 
   if (differenceInMonths(now, timestamp) > 0) return format(timestamp, 'dd MMMM yyyy')
   if (differenceInWeeks(now, timestamp) > 0) return formatDiff(differenceInWeeks, 'week')

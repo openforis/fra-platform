@@ -63,12 +63,7 @@ const StatusFilter: React.FC<Props> = (props) => {
                 role="option"
                 tabIndex={0}
               >
-                <input
-                  checked={selected}
-                  className="select__toggleAllOption-checkbox"
-                  onChange={emptyFn}
-                  type="checkbox"
-                />
+                <input checked={selected} className="select__toggleAllOption-checkbox" onChange={emptyFn} type="checkbox" />
                 <span className="select__toggleAllOption-label">{t(`assessment.status.${status}.label`)}</span>
               </div>
             )

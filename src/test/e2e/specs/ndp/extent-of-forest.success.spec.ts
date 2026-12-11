@@ -21,10 +21,7 @@ const className = 'Forest land'
 test.describe('National data point: extent of forest - success', () => {
   test.use({ ndpSeeds: [{ countryIso, nationalClasses: [], year: seededYear }] })
 
-  test('NC fills a national class with valid data and sees no validation errors', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('NC fills a national class with valid data and sees no validation errors', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 

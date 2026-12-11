@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { SystemOfMeasurementDB } from 'meta/measurement/systemOfMeasurement'
+import { Objects } from 'utils/objects'
 
 interface SystemOfMeasurementDBRaw {
   base_unit_uuid: string

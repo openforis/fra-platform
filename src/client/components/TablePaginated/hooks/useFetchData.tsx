@@ -59,17 +59,7 @@ export const useFetchData = (props: Props): void => {
       const _props = { assessmentName, countryIso, cycleName, filters, path, sectionName }
       throttledGetCount(_props)
     }
-  }, [
-    assessmentName,
-    counter?.show,
-    countryIso,
-    cycleName,
-    filters,
-    isInitialized,
-    path,
-    sectionName,
-    throttledGetCount,
-  ])
+  }, [assessmentName, counter?.show, countryIso, cycleName, filters, isInitialized, path, sectionName, throttledGetCount])
 
   useEffect(() => {
     if (isInitialized) {
@@ -81,18 +71,5 @@ export const useFetchData = (props: Props): void => {
       }
     }
     return undefined
-  }, [
-    assessmentName,
-    countryIso,
-    cycleName,
-    dispatch,
-    filters,
-    isInitialized,
-    limit,
-    orderBy,
-    page,
-    path,
-    sectionName,
-    throttledGetData,
-  ])
+  }, [assessmentName, countryIso, cycleName, dispatch, filters, isInitialized, limit, orderBy, page, path, sectionName, throttledGetData])
 }

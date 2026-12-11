@@ -1,7 +1,6 @@
 import './LoadingIndicator.scss'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-
 import classNames from 'classnames'
 
 import { useLoadingIndicatorState } from './hooks/useLoadingIndicatorState'

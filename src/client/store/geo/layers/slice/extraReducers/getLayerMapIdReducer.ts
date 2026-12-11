@@ -9,12 +9,7 @@ import { getAgreementLayerCacheKey } from 'client/store/geo/layers/slice/utils'
 import { GeoLayersState, LayerFetchStatus } from 'client/store/geo/layers/state'
 import { mapController } from 'client/geo/mapController'
 
-const _setLayerCache = (
-  state: GeoLayersState,
-  sectionKey: LayerSectionKey,
-  layerKey: LayerKey,
-  tileUrl: string
-): void => {
+const _setLayerCache = (state: GeoLayersState, sectionKey: LayerSectionKey, layerKey: LayerKey, tileUrl: string): void => {
   state[layerKey].options ??= {}
   const layerOptions = state[layerKey].options
 

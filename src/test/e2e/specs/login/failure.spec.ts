@@ -11,8 +11,6 @@ test.describe('Login - failure', () => {
     await AuthUtils.fillLoginForm(page, 'wrongpassword')
 
     await expect(page.getByText("We couldn't find any user matching these credentials.")).toBeVisible()
-    await expect(
-      page.getByText('Make sure you have a valid FRA account or try another authentication method.')
-    ).toBeVisible()
+    await expect(page.getByText('Make sure you have a valid FRA account or try another authentication method.')).toBeVisible()
   })
 })

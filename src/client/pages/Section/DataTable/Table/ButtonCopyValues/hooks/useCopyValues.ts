@@ -1,9 +1,8 @@
 import { useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Objects } from 'utils/objects'
-
 import { TableNames } from 'meta/assessment/table'
+import { Objects } from 'utils/objects'
 
 import { useUser } from 'client/store/user/hooks/user'
 import { useCycleRouteParams } from 'client/hooks/routeParams'

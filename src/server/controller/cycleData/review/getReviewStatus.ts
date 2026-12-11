@@ -19,7 +19,5 @@ type Props = {
 export const getReviewStatus = async (props: Props, client: BaseProtocol = DB): Promise<Array<ReviewStatus>> => {
   const { odpId } = props
 
-  return odpId
-    ? MessageTopicUserRepository.getOdpReviewStatus(props, client)
-    : MessageTopicUserRepository.getReviewStatus(props, client)
+  return odpId ? MessageTopicUserRepository.getOdpReviewStatus(props, client) : MessageTopicUserRepository.getReviewStatus(props, client)
 }

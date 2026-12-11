@@ -64,9 +64,7 @@ const ReducerScaleSelector: React.FC<Props> = (props) => {
         size={ButtonSize.s}
       />
 
-      {errorKey && (
-        <OptionLabel className="geo-options-grid__one-col geo-options-grid__error">{t(errorKey)}</OptionLabel>
-      )}
+      {errorKey && <OptionLabel className="geo-options-grid__one-col geo-options-grid__error">{t(errorKey)}</OptionLabel>}
     </>
   )
 }

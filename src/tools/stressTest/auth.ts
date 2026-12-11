@@ -1,7 +1,7 @@
 import http from 'k6/http'
 
-import { baseUrl, email, password, token } from './config.ts'
 import { Urls } from './utils/urls.ts'
+import { baseUrl, email, password, token } from './config.ts'
 
 // Runs in k6 setup(), once per run. Returns the fra-auth-token cookie value used by every request.
 export const getToken = (): string => {

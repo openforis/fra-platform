@@ -21,10 +21,7 @@ import { _areTableNames } from 'server/middleware/apiContext/validateQueryParams
 import { _areVariables } from 'server/middleware/apiContext/validateQueryParams/_areVariables'
 import { _isBoolean } from 'server/middleware/apiContext/validateQueryParams/_isBoolean'
 
-type Validate = (
-  value: string | Array<string>,
-  params: Record<string, string | Array<string>>
-) => boolean | Promise<boolean>
+type Validate = (value: string | Array<string>, params: Record<string, string | Array<string>>) => boolean | Promise<boolean>
 
 const assessmentNames = Object.values(AssessmentNames)
 const cycleNames = Object.values(CycleNames)

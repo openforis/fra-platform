@@ -3,11 +3,7 @@ import { Cycle } from 'meta/assessment/cycle'
 import { SectionName } from 'meta/assessment/section'
 import { TableName, TableNames } from 'meta/assessment/table'
 import { ExplorerMetadata } from 'meta/explorer/metadata'
-import {
-  SystemOfMeasurement,
-  SystemOfMeasurementName,
-  systemsOfMeasurement,
-} from 'meta/measurement/systemOfMeasurement'
+import { SystemOfMeasurement, SystemOfMeasurementName, systemsOfMeasurement } from 'meta/measurement/systemOfMeasurement'
 import { Objects } from 'utils/objects'
 
 import { buildMeasures } from 'server/cache/repository/explorer/buildMeasures'
@@ -19,12 +15,7 @@ import { DimensionRepository } from 'server/db/repository/measurement/dimension'
 import { MeasureRepository } from 'server/db/repository/measurement/measure'
 import { RedisDataClient } from 'server/service/redis/dataClient'
 
-const skipTables = [
-  'biomassStockTotal',
-  'carbonStockTotal',
-  'growingStockAvg',
-  'totalAreaWithDesignatedManagementObjective',
-]
+const skipTables = ['biomassStockTotal', 'carbonStockTotal', 'growingStockAvg', 'totalAreaWithDesignatedManagementObjective']
 const standaloneTables: Array<TableName> = [
   TableNames.forestPolicy,
   TableNames.growingStockComposition2025,

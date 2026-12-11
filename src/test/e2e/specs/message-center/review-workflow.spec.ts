@@ -38,11 +38,7 @@ test.describe('Message center: review comments - resolve', () => {
     ndpSeeds: [{ countryIso, nationalClasses: [nationalClass], year: seededYear }],
   })
 
-  test('Admin resolves the comments and still sees them resolved after reloading the page', async ({
-    authenticatedPage,
-    country,
-    ndp,
-  }) => {
+  test('Admin resolves the comments and still sees them resolved after reloading the page', async ({ authenticatedPage, country, ndp }) => {
     const page = authenticatedPage
     expect(country.props.status).toBe(CountryStatus.editing)
 
@@ -185,12 +181,7 @@ test.describe('Message center: review comments - admin and NC', () => {
     })
   })
 
-  test('NC sees a new comment from the admin without reloading', async ({
-    authenticatedPage,
-    country,
-    ndp,
-    userPage,
-  }) => {
+  test('NC sees a new comment from the admin without reloading', async ({ authenticatedPage, country, ndp, userPage }) => {
     const ncPage = userPage
     expect(country.props.status).toBe(CountryStatus.editing)
 
@@ -264,12 +255,7 @@ test.describe('Message center: review comments - NC in review', () => {
     },
   })
 
-  test('NC sees the comments but no comment box while the country is in review', async ({
-    authenticatedPage,
-    country,
-    ndp,
-    userPage,
-  }) => {
+  test('NC sees the comments but no comment box while the country is in review', async ({ authenticatedPage, country, ndp, userPage }) => {
     const ncPage = userPage
     expect(country.props.status).toBe(CountryStatus.review)
     const topicLocation = MessageCenterUtils.getNationalClassTopicLocation({ nationalClass, ndp, sectionName })

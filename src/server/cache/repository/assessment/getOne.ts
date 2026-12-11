@@ -2,10 +2,7 @@ import { Assessment, AssessmentName } from 'meta/assessment/assessment'
 import { UUID } from 'meta/uuid/uuid'
 import { Objects } from 'utils/objects'
 
-import {
-  getAssessmentWithMetaCache,
-  PropsMetaCacheCycle,
-} from 'server/cache/repository/assessment/_assessmentWithMetaCache'
+import { getAssessmentWithMetaCache, PropsMetaCacheCycle } from 'server/cache/repository/assessment/_assessmentWithMetaCache'
 import { _cacheAssessment } from 'server/cache/repository/assessment/_cacheAssessment'
 import { getKeyAssessments, getKeyAssessmentsUuid } from 'server/cache/repository/keys'
 import { BaseProtocol, DB } from 'server/db/db'

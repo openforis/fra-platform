@@ -1,5 +1,3 @@
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { Assessment } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
@@ -7,6 +5,7 @@ import { UserInvitation } from 'meta/user/invitation'
 import { CollaboratorPermissions } from 'meta/user/role/collaborator'
 import { RoleName } from 'meta/user/role/name'
 import { User } from 'meta/user/user'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 

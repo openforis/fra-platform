@@ -87,8 +87,7 @@ const nationalDataPointMessages: Array<ActivityLogMessage> = [
   ActivityLogMessage.originalDataPointUpdateYear,
 ]
 
-const _isNationalDataPointActivity = (activity: ActivityLog<unknown>): boolean =>
-  nationalDataPointMessages.includes(activity.message)
+const _isNationalDataPointActivity = (activity: ActivityLog<unknown>): boolean => nationalDataPointMessages.includes(activity.message)
 
 // Deleted NDP get no link
 const _isNationalDataPointLink = (activity: ActivityLog<unknown>): boolean =>
@@ -145,12 +144,7 @@ const isSectionLinkDisabled = (activity: ActivityLog<unknown>): boolean => {
   return ['fileRepository', 'messageBoard', 'odp'].includes(section) || labelSectionKey === 'dashboard.actions.deleted'
 }
 
-const getLabelSection = (props: {
-  activity: ActivityLog<unknown>
-  cycle: Cycle
-  section?: SubSection
-  t: TFunction
-}): string => {
+const getLabelSection = (props: { activity: ActivityLog<unknown>; cycle: Cycle; section?: SubSection; t: TFunction }): string => {
   const { activity, cycle, section, t } = props
 
   const { nationalDataPointYear: year } = activity

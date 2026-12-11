@@ -1,17 +1,13 @@
-import { Objects } from 'utils/objects'
-
 import { CountrySummary } from 'meta/area/countrySummary'
 import { TablePaginatedOrderByDirection } from 'meta/tablePaginated/orderBy'
+import { Objects } from 'utils/objects'
 
 import { BaseProtocol, DB } from 'server/db/db'
 import { getBaseQuery } from 'server/db/repository/assessmentCycle/countrySummary/_queries/getBaseQuery'
 import { CountrySummaryGetManyProps } from 'server/db/repository/assessmentCycle/countrySummary/countrySummaryGetManyProps'
 import { getPropsToQueryParams } from 'server/db/repository/assessmentCycle/countrySummary/utils/getPropsToQueryParams'
 
-const _getOrderClause = (
-  orderBy: string | undefined,
-  orderByDirection: TablePaginatedOrderByDirection | undefined
-): string => {
+const _getOrderClause = (orderBy: string | undefined, orderByDirection: TablePaginatedOrderByDirection | undefined): string => {
   const direction = orderByDirection ?? TablePaginatedOrderByDirection.asc
 
   if (Objects.isEmpty(orderBy) || orderBy === 'country_name') return `order by cs.sort_index ${direction} nulls last`
@@ -19,10 +15,7 @@ const _getOrderClause = (
   return `order by cs.${orderBy} ${direction} nulls last`
 }
 
-export const getMany = async (
-  props: CountrySummaryGetManyProps,
-  client: BaseProtocol = DB
-): Promise<Array<CountrySummary>> => {
+export const getMany = async (props: CountrySummaryGetManyProps, client: BaseProtocol = DB): Promise<Array<CountrySummary>> => {
   const { assessment, cycle, orderBy, orderByDirection } = props
 
   const baseQuery = getBaseQuery({ assessment, cycle })

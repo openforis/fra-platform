@@ -39,14 +39,8 @@ export const useCombinations = (props: Props): Returned => {
     [axisValues]
   )
 
-  const xCombinations = useMemo<Array<Combination>>(
-    () => buildCombinations(xAxisSelection),
-    [buildCombinations, xAxisSelection]
-  )
-  const yCombinations = useMemo<Array<Combination>>(
-    () => buildCombinations(yAxisSelection),
-    [buildCombinations, yAxisSelection]
-  )
+  const xCombinations = useMemo<Array<Combination>>(() => buildCombinations(xAxisSelection), [buildCombinations, xAxisSelection])
+  const yCombinations = useMemo<Array<Combination>>(() => buildCombinations(yAxisSelection), [buildCombinations, yAxisSelection])
 
   return { xCombinations, yCombinations }
 }

@@ -46,10 +46,7 @@ export const addMessage = async (req: Request, res: Response): Promise<void> => 
       })
 
       const statusEvent = Sockets.getTopicStatusEvent({ assessment, cycle, topic: topicUpdated })
-      SocketServer.emitToMessageTopicRooms(
-        { cycle, eventName: statusEvent, topic: topicUpdated },
-        MessageTopicStatus.opened
-      )
+      SocketServer.emitToMessageTopicRooms({ cycle, eventName: statusEvent, topic: topicUpdated }, MessageTopicStatus.opened)
     }
 
     sendRequestReviewUpdateEvents({ assessment, cycle, sectionName, topic })

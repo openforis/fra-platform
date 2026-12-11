@@ -1,12 +1,12 @@
 {
-  "printWidth": 120,
+  "printWidth": 140,
   "singleQuote": true,
   "semi": false,
   "trailingComma": "es5",
   "bracketSpacing": true,
   "endOfLine": "lf",
   "quoteProps": "preserve",
-  "ignorePatterns": ["**/*.md", "**/*.geojson", "src/tools/migrations/steps/steps/data/**"],
+  "ignorePatterns": ["**/*.md", "**/*.geojson", "src/tools/migrations/steps/steps/data/**", "src/i18n/resources/**/*.json", "package.json"],
   "sortImports": {
     "customGroups": [
       { "groupName": "styles", "elementNamePattern": ["*.css", "*.scss", "**/*.css", "**/*.scss"] },

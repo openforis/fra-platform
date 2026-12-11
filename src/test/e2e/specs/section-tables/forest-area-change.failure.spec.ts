@@ -20,9 +20,7 @@ const forestExtentSectionHeader = 'Forest extent, characteristics and changes'
 test.describe('Section tables: 1d - negative forest_expansion and deforestation', () => {
   test.use({ tableSeeds: [x05ForestAreaChange] })
 
-  test('NC enters negative values in forest_expansion and deforestation and sees validation errors', async ({
-    authenticatedPage,
-  }) => {
+  test('NC enters negative values in forest_expansion and deforestation and sees validation errors', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await page.goto(x05ForestAreaChangePath)
@@ -69,14 +67,10 @@ test.describe('Section tables: 1d - negative forest_expansion and deforestation'
 
 test.describe('Section tables: 1d - afforestation exceeds forest_expansion', () => {
   test.use({
-    tableSeeds: [
-      { ...x05ForestAreaChange, values: [{ colName: '2020-2025', value: '100', variableName: 'forest_expansion' }] },
-    ],
+    tableSeeds: [{ ...x05ForestAreaChange, values: [{ colName: '2020-2025', value: '100', variableName: 'forest_expansion' }] }],
   })
 
-  test('NC enters afforestation exceeding forest_expansion and sees subcategory validation error', async ({
-    authenticatedPage,
-  }) => {
+  test('NC enters afforestation exceeding forest_expansion and sees subcategory validation error', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await page.goto(x05ForestAreaChangePath)
@@ -106,14 +100,10 @@ test.describe('Section tables: 1d - afforestation exceeds forest_expansion', () 
 
 test.describe('Section tables: 1d - afforestation and natural_expansion do not sum to forest_expansion', () => {
   test.use({
-    tableSeeds: [
-      { ...x05ForestAreaChange, values: [{ colName: '2020-2025', value: '100', variableName: 'forest_expansion' }] },
-    ],
+    tableSeeds: [{ ...x05ForestAreaChange, values: [{ colName: '2020-2025', value: '100', variableName: 'forest_expansion' }] }],
   })
 
-  test('NC enters sub-categories that do not sum to forest_expansion and sees validation error', async ({
-    authenticatedPage,
-  }) => {
+  test('NC enters sub-categories that do not sum to forest_expansion and sees validation error', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await page.goto(x05ForestAreaChangePath)

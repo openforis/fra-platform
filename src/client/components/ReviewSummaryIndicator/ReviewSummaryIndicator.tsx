@@ -1,6 +1,5 @@
 import './ReviewSummaryIndicator.scss'
 import React from 'react'
-
 import classNames from 'classnames'
 
 import { ReviewStatus } from 'meta/assessment/review'

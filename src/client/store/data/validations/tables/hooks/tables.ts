@@ -19,15 +19,7 @@ export const useNodeValueValidation = (props: { table: Table; row: Row; col: Col
   const { variableName } = row.props
 
   return useAppSelector((state) => {
-    return TableValidationSelectors.getNodeValidation(
-      state,
-      assessmentName,
-      cycleName,
-      countryIso,
-      tableName,
-      colName,
-      variableName
-    )
+    return TableValidationSelectors.getNodeValidation(state, assessmentName, cycleName, countryIso, tableName, colName, variableName)
   })
 }
 
@@ -41,8 +33,6 @@ export const useTableHasErrors = (props: { table: Table }): boolean => {
   )
 
   return useMemo<boolean>(() => {
-    return Object.values(tableValidations).some((validationCols) =>
-      Object.values(validationCols).some((validation) => !validation.valid)
-    )
+    return Object.values(tableValidations).some((validationCols) => Object.values(validationCols).some((validation) => !validation.valid))
   }, [tableValidations])
 }

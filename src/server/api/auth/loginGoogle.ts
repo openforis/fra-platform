@@ -39,8 +39,7 @@ export const loginGoogleCallback = (req: Request, res: Response, next: NextFunct
         setAuthToken(res, user)
 
         const redirectPath = !Objects.isEmpty(msg?.invitationUuid) ? Routes.LoginInvitation.generatePath(msg) : ''
-        const redirectUrl =
-          process.env.NODE_ENV === 'development' ? redirectPath || '/' : `${ProcessEnv.appUri}${redirectPath}`
+        const redirectUrl = process.env.NODE_ENV === 'development' ? redirectPath || '/' : `${ProcessEnv.appUri}${redirectPath}`
 
         res.redirect(redirectUrl)
       })

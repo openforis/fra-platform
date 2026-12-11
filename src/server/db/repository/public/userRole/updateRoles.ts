@@ -61,14 +61,7 @@ export const updateRoles = async (props: Props, client: BaseProtocol = DB): Prom
 
   // insert roles
   const pgp = pgPromise()
-  const columns = [
-    'assessment_uuid',
-    'cycle_uuid',
-    'country_iso',
-    'role',
-    'user_uuid',
-    { name: 'permissions', cast: 'jsonb' },
-  ]
+  const columns = ['assessment_uuid', 'cycle_uuid', 'country_iso', 'role', 'user_uuid', { name: 'permissions', cast: 'jsonb' }]
   const table = { table: 'users_role', schema: 'public' }
   const cs = new pgp.helpers.ColumnSet(columns, { table })
   const inserts = roleEntries.flatMap(([role, countryISOs]) => {

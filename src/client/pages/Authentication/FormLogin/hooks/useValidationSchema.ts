@@ -33,9 +33,7 @@ export const useValidationSchema = (props: Props): FormValidationSchema => {
 
     if (password) {
       // If password 2 is set, we are changing or creating a password - use complex validation
-      schemaObject.password = password2
-        ? passwordValidationSchema(t)
-        : z.string().min(1, { message: t('login.noEmptyPassword') })
+      schemaObject.password = password2 ? passwordValidationSchema(t) : z.string().min(1, { message: t('login.noEmptyPassword') })
     }
 
     if (password2) {

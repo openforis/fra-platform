@@ -13,9 +13,7 @@ const jobOptions: JobsOptions = {
   removeOnFail: 3,
 }
 
-export const scheduleUpdateDependencies = (
-  props: UpdateDependenciesProps
-): Promise<Job<UpdateDependenciesProps>> | undefined => {
+export const scheduleUpdateDependencies = (props: UpdateDependenciesProps): Promise<Job<UpdateDependenciesProps>> | undefined => {
   const { assessment, cycle, nodeUpdates } = props
   const { countryIso, nodes } = nodeUpdates
 

@@ -20,13 +20,10 @@ const useAsyncActionHandlers = [
   }),
 ]
 export const useAsync = (promiseFn: any, promiseArgs: any) => {
-  const [state, _dispatch] = useReducer(
-    (_state: any, { payload, type }: any) => useAsyncActionHandlers[type](payload),
-    {
-      loading: false,
-      loaded: false,
-    }
-  )
+  const [state, _dispatch] = useReducer((_state: any, { payload, type }: any) => useAsyncActionHandlers[type](payload), {
+    loading: false,
+    loaded: false,
+  })
 
   const isMounted = useIsMounted()
 

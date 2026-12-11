@@ -34,11 +34,7 @@ const Item: React.FC<Props> = (props) => {
       </div>
 
       <button className={classNames('history-item__content', { diffActive })} onClick={onClick} type="button">
-        <img
-          alt={Users.getFullName(user)}
-          className="history-item__avatar"
-          src={ApiEndPoint.User.profilePicture(String(user.id))}
-        />
+        <img alt={Users.getFullName(user)} className="history-item__avatar" src={ApiEndPoint.User.profilePicture(String(user.id))} />
 
         <div className="history-item__content-text">
           <div className="history-item__timestamp">{Dates.getRelativeDate(activity.time, t)}</div>

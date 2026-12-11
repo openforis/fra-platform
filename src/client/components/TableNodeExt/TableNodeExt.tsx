@@ -39,12 +39,7 @@ const TableNodeExt: React.FC<Props> = (props) => {
           <React.Fragment key={key}>
             {columns.map((column, j) => {
               return (
-                <DataCell
-                  key={key}
-                  editable={!disabled}
-                  lastCol={j === columns.length - 1}
-                  lastRow={i === data.length - 1}
-                >
+                <DataCell key={key} editable={!disabled} lastCol={j === columns.length - 1} lastRow={i === data.length - 1}>
                   <CellNodeExt column={column} disabled={disabled} nodeExt={nodeExt} onChange={onChange} />
                 </DataCell>
               )

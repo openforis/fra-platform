@@ -1,5 +1,4 @@
 import { MutableRefObject } from 'react'
-
 import { DiffDOM } from 'diff-dom'
 import { objToNode } from 'diff-dom/src/diffDOM/dom/fromVirtual'
 

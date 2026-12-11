@@ -1,6 +1,5 @@
-import { Numbers } from 'utils/numbers'
-
 import { calcTotalArea } from 'meta/assessment/odps/calc'
+import { Numbers } from 'utils/numbers'
 
 import { odp1 } from './mock/odp1'
 import { odp4 } from './mock/odp4'

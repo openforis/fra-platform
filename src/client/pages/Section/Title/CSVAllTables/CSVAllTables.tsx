@@ -43,14 +43,7 @@ const CSVAllTables: React.FC<Props> = (props) => {
 
   if (print) return null
 
-  return (
-    <Button
-      disabled={disabled || isDownloading}
-      iconName={IconName.hitDown}
-      label={t('common.csvAllTables')}
-      onClick={handleClick}
-    />
-  )
+  return <Button disabled={disabled || isDownloading} iconName={IconName.hitDown} label={t('common.csvAllTables')} onClick={handleClick} />
 }
 
 export default CSVAllTables

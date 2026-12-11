@@ -26,10 +26,7 @@ export const create = async (props: Props, client: BaseProtocol = DB): Promise<v
 
   await client.tx(async (t) => {
     // create contact
-    const target = await NodeExtRepository.upsert<NodeExt<ContactProps, null>>(
-      { assessment, cycle, countryIso, nodeExt: contact },
-      t
-    )
+    const target = await NodeExtRepository.upsert<NodeExt<ContactProps, null>>({ assessment, cycle, countryIso, nodeExt: contact }, t)
     const message = ActivityLogMessage.contactCreate
     const section = SectionNames.contacts
     const activityLog: ActivityLogContactCreate = { target, section, message, countryIso, user }

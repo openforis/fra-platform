@@ -34,17 +34,13 @@ export const Urls = {
   ndp: (props: { countryIso: CountryIso; year: number }): string => {
     const { countryIso, year } = props
     return (
-      `${baseUrl}${ApiEndPoint.CycleData.NationalDataPoint.one()}?${cycleParams(countryIso)}` +
-      `&sectionName=extentOfForest&year=${year}`
+      `${baseUrl}${ApiEndPoint.CycleData.NationalDataPoint.one()}?${cycleParams(countryIso)}` + `&sectionName=extentOfForest&year=${year}`
     )
   },
 
   ndpData: (props: { countryIso: CountryIso }): string => {
     const { countryIso } = props
-    return (
-      `${baseUrl}${ApiEndPoint.CycleData.NationalDataPoint.originalData()}?${cycleParams(countryIso)}` +
-      `&sectionName=extentOfForest`
-    )
+    return `${baseUrl}${ApiEndPoint.CycleData.NationalDataPoint.originalData()}?${cycleParams(countryIso)}` + `&sectionName=extentOfForest`
   },
 
   ndps: (props: { countryIso: CountryIso }): string => {
@@ -54,34 +50,24 @@ export const Urls = {
 
   ndpValidations: (props: { countryIso: CountryIso }): string => {
     const { countryIso } = props
-    return (
-      `${baseUrl}${ApiEndPoint.CycleData.Validations.nationalDataPoints()}?${cycleParams(countryIso)}` +
-      `&sectionName=extentOfForest`
-    )
+    return `${baseUrl}${ApiEndPoint.CycleData.Validations.nationalDataPoints()}?${cycleParams(countryIso)}` + `&sectionName=extentOfForest`
   },
 
   // Descriptions are edited in the forestAreaChange section
   description: (props: { countryIso: CountryIso; name: CommentableDescriptionName }): string => {
     const { countryIso, name } = props
     return (
-      `${baseUrl}${ApiEndPoint.CycleData.Descriptions.many()}?${cycleParams(countryIso)}` +
-      `&sectionName=forestAreaChange&name=${name}`
+      `${baseUrl}${ApiEndPoint.CycleData.Descriptions.many()}?${cycleParams(countryIso)}` + `&sectionName=forestAreaChange&name=${name}`
     )
   },
 
   descriptions: (props: { countryIso: CountryIso }): string => {
     const { countryIso } = props
-    return (
-      `${baseUrl}${ApiEndPoint.CycleData.Descriptions.many()}?${cycleParams(countryIso)}` +
-      `&sectionName=forestAreaChange`
-    )
+    return `${baseUrl}${ApiEndPoint.CycleData.Descriptions.many()}?${cycleParams(countryIso)}` + `&sectionName=forestAreaChange`
   },
 
   descriptionValidations: (props: { countryIso: CountryIso }): string => {
     const { countryIso } = props
-    return (
-      `${baseUrl}${ApiEndPoint.CycleData.Validations.descriptions()}?${cycleParams(countryIso)}` +
-      `&sectionName=forestAreaChange`
-    )
+    return `${baseUrl}${ApiEndPoint.CycleData.Validations.descriptions()}?${cycleParams(countryIso)}` + `&sectionName=forestAreaChange`
   },
 }

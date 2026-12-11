@@ -31,10 +31,7 @@ const _getValidSectionNames = async (params: Record<string, string | Array<strin
  * @param values
  * @param params
  */
-export const _areSectionNames = async (
-  values: Array<string>,
-  params: Record<string, string | Array<string>>
-): Promise<boolean> => {
+export const _areSectionNames = async (values: Array<string>, params: Record<string, string | Array<string>>): Promise<boolean> => {
   const validSectionNames = await _getValidSectionNames(params)
   return values.every((value) => validSectionNames.includes(value))
 }

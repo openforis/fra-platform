@@ -47,13 +47,7 @@ const _estimateWithDefaults = (
     changeRates,
     fields: _defaultFields,
   }
-  return EstimationEngine.estimateValues(
-    years,
-    dataset,
-    generateSpec,
-    _defaultTableName,
-    generateSpecToEstimation({ generateSpec })
-  )
+  return EstimationEngine.estimateValues(years, dataset, generateSpec, _defaultTableName, generateSpecToEstimation({ generateSpec }))
 }
 
 const verifyEstimation = (estimated: Array<NodeUpdate>, expected: Array<NodeUpdate>): void => {
@@ -253,13 +247,7 @@ describe('Estimation Engine test:', () => {
     test('Extrapolates with repeat last value', () => {
       const generateSpec: GenerateSpec = {
         method: 'repeatLast',
-        fields: [
-          'naturalForestArea',
-          'primaryForest',
-          'plantationForestArea',
-          'plantationForestIntroducedArea',
-          'otherPlantedForestArea',
-        ],
+        fields: ['naturalForestArea', 'primaryForest', 'plantationForestArea', 'plantationForestIntroducedArea', 'otherPlantedForestArea'],
       }
       const estimated = EstimationEngine.estimateValues(
         years,

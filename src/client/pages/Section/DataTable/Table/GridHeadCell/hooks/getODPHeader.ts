@@ -23,10 +23,7 @@ export const getODPHeader = (props: Props): Returned => {
   if (isODPVisible) {
     odpHeader = odpYears?.find((odp) => odp.year === columnName)
   }
-  if (
-    table.props.name === TableNames.forestCharacteristics &&
-    !country.props.forestCharacteristics.useOriginalDataPoint
-  ) {
+  if (table.props.name === TableNames.forestCharacteristics && !country.props.forestCharacteristics.useOriginalDataPoint) {
     odpHeader = undefined
   }
 

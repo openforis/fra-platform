@@ -65,11 +65,7 @@ export const getTableData = (props: Props, client: BaseProtocol = DB): Promise<R
                  jsonb_object_agg(e.variable_name, e.value) as data
           from ${schemaCycle}.${tableName} e
           where e.country_iso in ($1:csv)
-              ${
-                tableProps?.columns && tableProps?.columns?.length
-                  ? `and e.col_name in ${asQueryStringArray(tableProps.columns)}`
-                  : ''
-              }
+              ${tableProps?.columns && tableProps?.columns?.length ? `and e.col_name in ${asQueryStringArray(tableProps.columns)}` : ''}
               ${
                 tableProps?.variables && tableProps?.variables?.length
                   ? `and e.variable_name in ${asQueryStringArray(tableProps.variables)}`

@@ -73,10 +73,7 @@ type CountrySortIndexUpdate = {
   sortIndex: SortIndex
 }
 
-const getCountrySortIndexes = async (
-  i18nInstances: I18nInstances,
-  client: BaseProtocol = DB
-): Promise<Array<CountrySortIndexUpdate>> => {
+const getCountrySortIndexes = async (i18nInstances: I18nInstances, client: BaseProtocol = DB): Promise<Array<CountrySortIndexUpdate>> => {
   const countryIsos = await client.map(`select country_iso from public.country`, [], (row) => row.country_iso)
   const sortIndexes = _buildSortIndexes(countryIsos, i18nInstances)
 
@@ -91,10 +88,7 @@ type RegionSortIndexUpdate = {
   sortIndex: SortIndex
 }
 
-const getRegionSortIndexes = async (
-  i18nInstances: I18nInstances,
-  client: BaseProtocol = DB
-): Promise<Array<RegionSortIndexUpdate>> => {
+const getRegionSortIndexes = async (i18nInstances: I18nInstances, client: BaseProtocol = DB): Promise<Array<RegionSortIndexUpdate>> => {
   const regionCodes = await client.map(`select region_code from public.region`, [], (row) => row.region_code)
   const sortIndexes = _buildSortIndexes(regionCodes, i18nInstances)
 

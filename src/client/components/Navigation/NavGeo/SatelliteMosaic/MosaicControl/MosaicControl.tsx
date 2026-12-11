@@ -36,9 +36,7 @@ const MosaicControl: React.FC = () => {
               key={key}
               checked={checked}
               label={label}
-              onClick={() =>
-                dispatch(MosaicActions.setOption({ key: 'sources', value: checked ? {} : { [key]: true } }))
-              }
+              onClick={() => dispatch(MosaicActions.setOption({ key: 'sources', value: checked ? {} : { [key]: true } }))}
             />
           )
         })}

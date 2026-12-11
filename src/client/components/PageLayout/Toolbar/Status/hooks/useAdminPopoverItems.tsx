@@ -33,12 +33,7 @@ export const useAdminPopoverItems = (): Array<PopoverItem> => {
     const { deskStudy } = country.props ?? {}
 
     const content = (
-      <ButtonCheckbox
-        checked={deskStudy}
-        label={t('assessment.deskStudy')}
-        onClick={() => {}}
-        variant={ButtonCheckboxVariant.checkbox}
-      />
+      <ButtonCheckbox checked={deskStudy} label={t('assessment.deskStudy')} onClick={() => {}} variant={ButtonCheckboxVariant.checkbox} />
     )
 
     return [{ divider: true }, { content, onClick: toggleDeskStudy }]

@@ -10,22 +10,15 @@ const getState = (state: RootState) => state[ReviewSlice.name]
 // ====== status
 const _getStatus = createSelector(getState, (state) => state.status)
 
-const getStatus = createSelector(
-  [_getStatus, (_state, key: string) => key],
-  (status, key) => status?.[key] ?? ({} as ReviewStatus)
-)
+const getStatus = createSelector([_getStatus, (_state, key: string) => key], (status, key) => status?.[key] ?? ({} as ReviewStatus))
 
 const getStatuses = createSelector(_getStatus, (status) => Object.values(status ?? {}))
 
 // ====== summary
 const _getSummary = createSelector(getState, (state) => state.summary)
 
-const getSummariesBySectionUuid = createSelector(
-  [_getSummary, (_state, sectionUuid: UUID) => sectionUuid],
-  (summary, sectionUuid) =>
-    summary.filter(
-      (reviewSummary) => reviewSummary.parentUuid === sectionUuid || reviewSummary.subSectionUuid === sectionUuid
-    )
+const getSummariesBySectionUuid = createSelector([_getSummary, (_state, sectionUuid: UUID) => sectionUuid], (summary, sectionUuid) =>
+  summary.filter((reviewSummary) => reviewSummary.parentUuid === sectionUuid || reviewSummary.subSectionUuid === sectionUuid)
 )
 
 export const ReviewSelectors = {

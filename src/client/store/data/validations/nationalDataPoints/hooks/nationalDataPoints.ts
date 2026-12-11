@@ -10,9 +10,7 @@ import { useCountryRouteParams } from 'client/hooks/routeParams'
 export const useNationalDataPointValidationsFetched = (): boolean => {
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
 
-  return useAppSelector((state) =>
-    NationalDataPointValidationSelectors.validationsFetched(state, assessmentName, cycleName, countryIso)
-  )
+  return useAppSelector((state) => NationalDataPointValidationSelectors.validationsFetched(state, assessmentName, cycleName, countryIso))
 }
 
 type NationalDataPointValidationProps = {
@@ -31,13 +29,7 @@ export const useNationalDataPointValidation = (props: NationalDataPointValidatio
 
     if (Objects.isNil(odpId)) return {}
 
-    return NationalDataPointValidationSelectors.getValidationByOdpId(
-      state,
-      assessmentName,
-      cycleName,
-      countryIso,
-      odpId
-    )
+    return NationalDataPointValidationSelectors.getValidationByOdpId(state, assessmentName, cycleName, countryIso, odpId)
   })
 }
 

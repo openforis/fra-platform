@@ -1,8 +1,7 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { OriginalDataPoint } from 'meta/assessment/originalDataPoint'
+import { Objects } from 'utils/objects'
 
 import { HistorySelectors } from 'client/store/data/history/selectors'
 import { useAppSelector } from 'client/store/hooks'

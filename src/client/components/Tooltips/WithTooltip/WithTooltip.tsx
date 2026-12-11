@@ -22,14 +22,7 @@ const WithTooltip: React.FC<Props> = (props) => {
   const tooltipId = useRef<string>(UUIDs.getUuid())
 
   return (
-    <div
-      ref={ref}
-      className={className}
-      data-testid={dataTestId}
-      data-tooltip-id={tooltipId.current}
-      id={id}
-      style={style}
-    >
+    <div ref={ref} className={className} data-testid={dataTestId} data-tooltip-id={tooltipId.current} id={id} style={style}>
       {children}
 
       {!Objects.isEmpty(content) && (

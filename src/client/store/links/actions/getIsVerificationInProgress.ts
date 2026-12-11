@@ -14,10 +14,7 @@ type Props = {
   cycleName: CycleName
 }
 
-export const getIsVerificationInProgress = createAsyncThunk<boolean, Props, ThunkApiConfig>(
-  'links/verification/status',
-  async (props) => {
-    const { data } = await axios.get(ApiEndPoint.CycleData.Links.verifyStatus(), { params: props })
-    return data
-  }
-)
+export const getIsVerificationInProgress = createAsyncThunk<boolean, Props, ThunkApiConfig>('links/verification/status', async (props) => {
+  const { data } = await axios.get(ApiEndPoint.CycleData.Links.verifyStatus(), { params: props })
+  return data
+})

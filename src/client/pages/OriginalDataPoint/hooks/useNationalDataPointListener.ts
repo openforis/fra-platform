@@ -50,16 +50,7 @@ export const useNationalDataPointListener = (): void => {
     return (): void => {
       SocketClient.off(eventName, listener)
     }
-  }, [
-    assessmentName,
-    countryIso,
-    cycleName,
-    dispatch,
-    nationalDataPointUuid,
-    nationalDataPointYear,
-    navigate,
-    sectionName,
-  ])
+  }, [assessmentName, countryIso, cycleName, dispatch, nationalDataPointUuid, nationalDataPointYear, navigate, sectionName])
 
   // Handle deletion over websocket
   useEffect(() => {

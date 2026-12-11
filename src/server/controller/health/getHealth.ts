@@ -48,9 +48,7 @@ export const getHealth = async (): Promise<Health> => {
   )
 
   const dependencies = Object.fromEntries(entries) as Health['dependencies']
-  const status = entries.every(([, dependencyStatus]) => dependencyStatus === HealthStatus.ok)
-    ? HealthStatus.ok
-    : HealthStatus.error
+  const status = entries.every(([, dependencyStatus]) => dependencyStatus === HealthStatus.ok) ? HealthStatus.ok : HealthStatus.error
 
   return { dependencies, status }
 }

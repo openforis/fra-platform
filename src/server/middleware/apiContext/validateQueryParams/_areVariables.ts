@@ -34,10 +34,7 @@ const _getValidVariables = async (params: Record<string, string | Array<string>>
  * @param values
  * @param params
  */
-export const _areVariables = async (
-  values: Array<string>,
-  params: Record<string, string | Array<string>>
-): Promise<boolean> => {
+export const _areVariables = async (values: Array<string>, params: Record<string, string | Array<string>>): Promise<boolean> => {
   const validVariables = await _getValidVariables(params)
   return values.every((value) => validVariables.includes(value))
 }

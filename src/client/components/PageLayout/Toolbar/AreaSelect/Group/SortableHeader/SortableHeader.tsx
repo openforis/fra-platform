@@ -25,10 +25,7 @@ const SortableHeader: React.FC<Props> = (props) => {
 
   const current = filters[roleName]?.orderBy
   const active = current?.sortBy === sortByProperty
-  const iconName =
-    active && current?.sortDirection === AreaSelectorSortDirection.asc
-      ? IconName.sortAmountAsc
-      : IconName.sortAmountDesc
+  const iconName = active && current?.sortDirection === AreaSelectorSortDirection.asc ? IconName.sortAmountAsc : IconName.sortAmountDesc
 
   const onClick = useCallback(() => {
     dispatch(AreaSelectorActions.setSortBy({ roleName, sortBy: sortByProperty }))

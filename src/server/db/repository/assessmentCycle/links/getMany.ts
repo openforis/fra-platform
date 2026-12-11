@@ -10,10 +10,7 @@ import { Schemas } from 'server/db/schemas'
 
 type BuildQueryReturned = { query: string; queryParams: LinksQueryParams }
 
-const _getOrderClause = (
-  orderBy: string | undefined,
-  orderByDirection: TablePaginatedOrderByDirection | undefined
-): string => {
+const _getOrderClause = (orderBy: string | undefined, orderByDirection: TablePaginatedOrderByDirection | undefined): string => {
   if (Objects.isEmpty(orderBy)) return 'order by id asc'
 
   const direction = orderByDirection ?? TablePaginatedOrderByDirection.asc

@@ -39,10 +39,7 @@ const growingStock = (raw: string): NodeUpdate => ({
   variableName: 'forest_1990',
 })
 
-const differentFromGrowingStock = (
-  parentValue: number,
-  categoriesSum: number
-): TableValidationTestCase['expected'] => ({
+const differentFromGrowingStock = (parentValue: number, categoriesSum: number): TableValidationTestCase['expected'] => ({
   messages: [
     {
       key: 'generalValidation.sumSubCategoriesNotEqualToParent',
@@ -94,30 +91,21 @@ export const total: Array<TableValidationTestCase> = [
   })),
   {
     cell,
-    data: [
-      growingStock('1100'),
-      ...data(['100', '100', '100', '100', '100', '100', '100', '100', '100', '100', '100']),
-    ],
+    data: [growingStock('1100'), ...data(['100', '100', '100', '100', '100', '100', '100', '100', '100', '100', '100'])],
     expected: undefined,
     name: `${ValidatorName.sumSubCategoriesNotEqualToParent}: sum equal to the growing stock is valid`,
   },
   // The sum allows one unit of tolerance
   {
     cell,
-    data: [
-      growingStock('1100'),
-      ...data(['101', '100', '100', '100', '100', '100', '100', '100', '100', '100', '100']),
-    ],
+    data: [growingStock('1100'), ...data(['101', '100', '100', '100', '100', '100', '100', '100', '100', '100', '100'])],
     expected: undefined,
     name: `${ValidatorName.sumSubCategoriesNotEqualToParent}: sum one unit over the growing stock is valid`,
   },
   // A sum more than one unit over or below the growing stock is invalid
   {
     cell,
-    data: [
-      growingStock('1100'),
-      ...data(['102', '100', '100', '100', '100', '100', '100', '100', '100', '100', '100']),
-    ],
+    data: [growingStock('1100'), ...data(['102', '100', '100', '100', '100', '100', '100', '100', '100', '100', '100'])],
     expected: differentFromGrowingStock(1100, 1102),
     name: `${ValidatorName.sumSubCategoriesNotEqualToParent}: sum over the growing stock is invalid`,
   },

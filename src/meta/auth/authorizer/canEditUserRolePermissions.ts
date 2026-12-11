@@ -16,9 +16,5 @@ export const canEditUserRolePermissions = (props: Props): boolean => {
   const isTargetCollaborator = Users.isCollaborator(target, countryIso, cycle)
   const isISOCountry = Areas.isISOCountry(countryIso)
 
-  return (
-    isISOCountry &&
-    (isAdministrator || isNationalCorrespondent || isAlternateNationalCorrespondent) &&
-    isTargetCollaborator
-  )
+  return isISOCountry && (isAdministrator || isNationalCorrespondent || isAlternateNationalCorrespondent) && isTargetCollaborator
 }

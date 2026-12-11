@@ -12,9 +12,7 @@ export const getLabelKey = (props: Props): string => {
     case CommentableDescriptionName.dataSources:
       return 'description.dataSourcesPlus'
     case CommentableDescriptionName.generalComments:
-      return assessment.props.name === AssessmentNames.panEuropean
-        ? 'panEuropean.panEuCommentsTitle'
-        : 'description.generalCommentsTitle'
+      return assessment.props.name === AssessmentNames.panEuropean ? 'panEuropean.panEuCommentsTitle' : 'description.generalCommentsTitle'
     case CommentableDescriptionName.nationalClassificationAndDefinitions:
       return 'description.nationalClassificationAndDefinitions'
     case CommentableDescriptionName.originalData:

@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { RoleName } from 'meta/user/role/name'
 import { UserStatus } from 'meta/user/user'
+import { Objects } from 'utils/objects'
 
 import { UserQueryParams } from 'server/db/repository/public/user/UserQueryParams'
 import { UsersGetManyProps } from 'server/db/repository/public/user/usersGetManyProps'
@@ -31,9 +30,7 @@ export const getPropsToQueryParams = (props: UsersGetManyProps): Returned => {
   const hasCountries = !Objects.isEmpty(countries)
   if (hasCountries) queryParams.countries = countries
 
-  const allRoles = administrators
-    ? Object.values(RoleName)
-    : Object.values(RoleName).filter((role) => role !== RoleName.ADMINISTRATOR)
+  const allRoles = administrators ? Object.values(RoleName) : Object.values(RoleName).filter((role) => role !== RoleName.ADMINISTRATOR)
 
   const selectedRoles = !Objects.isEmpty(roles) ? roles : allRoles
   if (selectedRoles) queryParams.roles = selectedRoles

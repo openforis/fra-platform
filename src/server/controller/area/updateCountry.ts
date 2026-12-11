@@ -37,17 +37,7 @@ type Props = {
 }
 
 export const updateCountry = async (props: Props, client: BaseProtocol = DB): Promise<Country> => {
-  const {
-    assessment,
-    country,
-    cycle,
-    lastEdit,
-    lastEditOdp,
-    lastUpdate = true,
-    lastUpdateTimestamp,
-    notifyClient = true,
-    user,
-  } = props
+  const { assessment, country, cycle, lastEdit, lastEditOdp, lastUpdate = true, lastUpdateTimestamp, notifyClient = true, user } = props
   const { countryIso } = country
   const targetStatus = country.props.status
 
@@ -85,11 +75,7 @@ export const updateCountry = async (props: Props, client: BaseProtocol = DB): Pr
     )
 
     // update cache for all cycles to keep lastPublished up to date
-    await Promise.all(
-      assessment.cycles.map((c) =>
-        AreaRedisRepository.getOneCountry({ assessment, cycle: c, countryIso, force: true }, t)
-      )
-    )
+    await Promise.all(assessment.cycles.map((c) => AreaRedisRepository.getOneCountry({ assessment, cycle: c, countryIso, force: true }, t)))
 
     // notify client
     if (statusUpdate) {

@@ -31,10 +31,7 @@ const getAbsolutePath = (props: { relativePath: string; parent?: Route<any, any>
   return `${prefix}${relativePath}`
 }
 
-export const createRoute = <
-  PathParams = undefined,
-  QueryParams extends Record<string, unknown> = Record<string, unknown>,
->(
+export const createRoute = <PathParams = undefined, QueryParams extends Record<string, unknown> = Record<string, unknown>>(
   params: Params
 ): Route<PathParams, QueryParams> => {
   const { parent = Root, path: relative } = params

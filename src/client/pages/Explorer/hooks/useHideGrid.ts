@@ -23,9 +23,7 @@ export const useHideGrid = (): boolean => {
   const yAxisVariableCount = yAxisSelection.length
 
   const hideGrid = useMemo<boolean>(
-    () =>
-      [explorerCountryIsos, data, dimensions, measures, tableName].some(Objects.isEmpty) ||
-      xAxisVariableCount + yAxisVariableCount < 3,
+    () => [explorerCountryIsos, data, dimensions, measures, tableName].some(Objects.isEmpty) || xAxisVariableCount + yAxisVariableCount < 3,
     [data, dimensions, explorerCountryIsos, measures, tableName, xAxisVariableCount, yAxisVariableCount]
   )
 

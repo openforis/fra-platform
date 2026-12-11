@@ -68,11 +68,7 @@ const calculateValues = (props: CalculateValuesProps): ODPNationalClass => {
   }
 
   // if previous value for naturally regenerating forest was 0, and now > 0 set primary forest to null
-  if (
-    field === 'forestNaturalPercent' &&
-    Numbers.eq(Numbers.toBigNumber(prevValue), 0) &&
-    Numbers.greaterThan(forestNaturalPercent, 0)
-  ) {
+  if (field === 'forestNaturalPercent' && Numbers.eq(Numbers.toBigNumber(prevValue), 0) && Numbers.greaterThan(forestNaturalPercent, 0)) {
     _forestNaturalForestOfWhichPrimaryForestPercent = null
   }
 

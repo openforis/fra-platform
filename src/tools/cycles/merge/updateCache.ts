@@ -13,9 +13,7 @@ export const updateCache = async (props: PropsMerge, client: BaseProtocol): Prom
   await CacheController.generateData({ assessment, cycle }, client)
 
   await Promise.all(
-    assessment.cycles.map((assessmentCycle) =>
-      CacheController.generateArea({ assessment, cycle: assessmentCycle }, client)
-    )
+    assessment.cycles.map((assessmentCycle) => CacheController.generateArea({ assessment, cycle: assessmentCycle }, client))
   )
 
   await new RefreshMaterializedViews(client).run()

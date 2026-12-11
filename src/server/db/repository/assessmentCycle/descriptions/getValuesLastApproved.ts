@@ -15,10 +15,7 @@ type Props = {
   name?: CommentableDescriptionName
 }
 
-export const getValuesLastApproved = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<DescriptionCountryValues> => {
+export const getValuesLastApproved = async (props: Props, client: BaseProtocol = DB): Promise<DescriptionCountryValues> => {
   const { assessment, countryIso, cycle, sectionName } = props
 
   const { name: assessmentName } = assessment.props

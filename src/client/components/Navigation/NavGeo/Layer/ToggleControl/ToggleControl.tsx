@@ -1,6 +1,5 @@
 import './ToggleControl.scss'
 import React from 'react'
-
 import classNames from 'classnames'
 
 import { LayerFetchStatus } from 'client/store/geo/layers/state'

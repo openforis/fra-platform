@@ -15,10 +15,7 @@ type Props = {
 
 type Returned = { lastCompletedAt: string | null }
 
-export const getLastLinksCheckCompleteTime = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<Returned | null> => {
+export const getLastLinksCheckCompleteTime = async (props: Props, client: BaseProtocol = DB): Promise<Returned | null> => {
   const { assessment, countryIso, cycle } = props
 
   // If countryIso is not provided, we are querying the global assessment/cycle verification run.

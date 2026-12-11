@@ -34,8 +34,7 @@ export class GrowingStockCompositionBuilder extends BulkDownloadFileYearsBuilder
       if (is2020) return RecordAssessmentDatas.getDatum(propsDatum)
 
       const year =
-        RecordAssessmentDatas.getDatum({ ...propsDatum, colName: 'mostRecentYear', variableName: 'mostRecentYear' }) ??
-        years.at(-1)
+        RecordAssessmentDatas.getDatum({ ...propsDatum, colName: 'mostRecentYear', variableName: 'mostRecentYear' }) ?? years.at(-1)
 
       if (year === colName) {
         return RecordAssessmentDatas.getDatum({ ...propsDatum, colName: 'growingStockMillionCubicMeter' })

@@ -31,9 +31,7 @@ export const validatorPrivateOwnership: ExpressionFunction<Context> = {
         }
       }
 
-      const messages: Array<NodeValueValidationMessage> = valid
-        ? undefined
-        : [{ name: ValidatorName.privateOwnership, key }]
+      const messages: Array<NodeValueValidationMessage> = valid ? undefined : [{ name: ValidatorName.privateOwnership, key }]
 
       return { valid, messages }
     }

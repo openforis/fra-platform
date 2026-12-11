@@ -76,11 +76,7 @@ const ForestCharacteristicsNaturallyRegeneratingRow: React.FC<Props> = (props) =
   return (
     <tr className={classNameRowComments}>
       <th className="fra-table__category-cell">
-        {displayHistory ? (
-          <ODPDiffText originalDataPoint={originalDataPoint} path={['nationalClasses', index, 'name']} />
-        ) : (
-          name
-        )}
+        {displayHistory ? <ODPDiffText originalDataPoint={originalDataPoint} path={['nationalClasses', index, 'name']} /> : name}
       </th>
       <th className="fra-table__calculated-sub-cell fra-table__divider">
         {displayHistory ? <DiffText changes={changes?.naturalForestPercentArea} /> : Numbers.format(ofWhichPrimary)}
@@ -117,11 +113,7 @@ const ForestCharacteristicsNaturallyRegeneratingRow: React.FC<Props> = (props) =
           <ReviewIndicator
             subtitle={t('nationalDataPoint.naturallyRegeneratingForest')}
             title={name}
-            topicKey={Topics.getOdpClassReviewTopicKey(
-              originalDataPoint.id,
-              uuid,
-              'naturallyRegeneratingForestoFwhichPrimary'
-            )}
+            topicKey={Topics.getOdpClassReviewTopicKey(originalDataPoint.id, uuid, 'naturallyRegeneratingForestoFwhichPrimary')}
           />
         </td>
       )}

@@ -1,6 +1,6 @@
 import { RefObject, useCallback, useMemo } from 'react'
-
 import * as d3 from 'd3'
+
 import { Arrays } from 'utils/arrays'
 
 import { useIsMounted } from 'client/hooks/mounted'
@@ -52,10 +52,7 @@ export const usePathProps = (props: Props): Returned => {
   )
 
   const hasData = useMemo<boolean>(() => Charts.hasData({ trendsData: { [trendName]: data } }), [data, trendName])
-  const hasDataPrev = useMemo<boolean>(
-    () => Charts.hasData({ trendsData: { [trendName]: dataPrev } }),
-    [dataPrev, trendName]
-  )
+  const hasDataPrev = useMemo<boolean>(() => Charts.hasData({ trendsData: { [trendName]: dataPrev } }), [dataPrev, trendName])
   const hasDiffs = useMemo<boolean>(() => {
     if (mounted.current) {
       return Arrays.difference(data, dataPrev).length > 0 || Arrays.difference(dataPrev, data).length > 0

@@ -27,44 +27,16 @@ export const NationalDataPointApi = {
     express.get(ApiEndPoint.CycleData.NationalDataPoint.history(), AuthMiddleware.requireViewHistory, getLastApproved)
     express.get(ApiEndPoint.CycleData.NationalDataPoint.many(), AuthMiddleware.requireViewCountry, getMany)
     express.get(ApiEndPoint.CycleData.NationalDataPoint.one(), AuthMiddleware.requireViewCountry, getOne)
-    express.get(
-      ApiEndPoint.CycleData.NationalDataPoint.reservedYears(),
-      AuthMiddleware.requireViewCountry,
-      getReservedYears
-    )
+    express.get(ApiEndPoint.CycleData.NationalDataPoint.reservedYears(), AuthMiddleware.requireViewCountry, getReservedYears)
 
     // update
-    express.put(
-      ApiEndPoint.CycleData.NationalDataPoint.copyNationalClasses(),
-      AuthMiddleware.requireEditTableData,
-      copyNationalClasses
-    )
-    express.put(
-      ApiEndPoint.CycleData.NationalDataPoint.dataSources(),
-      AuthMiddleware.requireEditDescriptions,
-      updateDataSources
-    )
-    express.put(
-      ApiEndPoint.CycleData.NationalDataPoint.description(),
-      AuthMiddleware.requireEditDescriptions,
-      updateComments
-    )
-    express.put(
-      ApiEndPoint.CycleData.NationalDataPoint.originalData(),
-      AuthMiddleware.requireEditTableData,
-      updateOriginalData
-    )
+    express.put(ApiEndPoint.CycleData.NationalDataPoint.copyNationalClasses(), AuthMiddleware.requireEditTableData, copyNationalClasses)
+    express.put(ApiEndPoint.CycleData.NationalDataPoint.dataSources(), AuthMiddleware.requireEditDescriptions, updateDataSources)
+    express.put(ApiEndPoint.CycleData.NationalDataPoint.description(), AuthMiddleware.requireEditDescriptions, updateComments)
+    express.put(ApiEndPoint.CycleData.NationalDataPoint.originalData(), AuthMiddleware.requireEditTableData, updateOriginalData)
     express.put(ApiEndPoint.CycleData.NationalDataPoint.year(), AuthMiddleware.requireEditTableData, updateYear)
-    express.put(
-      ApiEndPoint.CycleData.NationalDataPoint.nationalClasses(),
-      AuthMiddleware.requireEditTableData,
-      updateNationalClasses
-    )
-    express.delete(
-      ApiEndPoint.CycleData.NationalDataPoint.nationalClass(),
-      AuthMiddleware.requireEditTableData,
-      deleteNationalClass
-    )
+    express.put(ApiEndPoint.CycleData.NationalDataPoint.nationalClasses(), AuthMiddleware.requireEditTableData, updateNationalClasses)
+    express.delete(ApiEndPoint.CycleData.NationalDataPoint.nationalClass(), AuthMiddleware.requireEditTableData, deleteNationalClass)
 
     // delete
     express.delete(ApiEndPoint.CycleData.NationalDataPoint.one(), AuthMiddleware.requireEditTableData, remove)

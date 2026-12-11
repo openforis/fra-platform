@@ -1,9 +1,8 @@
-import { Arrays } from 'utils/arrays'
-
 import { BurnedAreaKey } from 'meta/geo/burnedArea/key'
 import { burnedAreaLayersMetadata } from 'meta/geo/burnedArea/layersMetadata'
 import { LayerSection } from 'meta/geo/layer/section'
 import { LayerSectionKey } from 'meta/geo/layer/sectionKey'
+import { Arrays } from 'utils/arrays'
 
 export const burnedAreaLayers: LayerSection = {
   key: LayerSectionKey.BurnedArea,

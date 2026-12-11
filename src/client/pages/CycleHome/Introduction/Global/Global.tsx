@@ -21,10 +21,7 @@ const Global: React.FC = () => {
   return (
     <div className="home-area-selector__group">
       <img alt="" src="/img/iconGlobal.svg" />
-      <Link
-        className="home-link"
-        to={Routes.Country.generatePath({ countryIso: GlobalType.WO, assessmentName, cycleName })}
-      >
+      <Link className="home-link" to={Routes.Country.generatePath({ countryIso: GlobalType.WO, assessmentName, cycleName })}>
         {t(`area.${GlobalType.WO}.listName`)}
       </Link>
     </div>

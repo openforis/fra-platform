@@ -31,10 +31,7 @@ const _getValidTableNames = async (params: Record<string, string | Array<string>
  * @param values
  * @param params
  */
-export const _areTableNames = async (
-  values: Array<string>,
-  params: Record<string, string | Array<string>>
-): Promise<boolean> => {
+export const _areTableNames = async (values: Array<string>, params: Record<string, string | Array<string>>): Promise<boolean> => {
   const validTableNames = await _getValidTableNames(params)
   return values.every((value) => validTableNames.includes(value))
 }

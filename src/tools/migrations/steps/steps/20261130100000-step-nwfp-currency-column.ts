@@ -112,19 +112,14 @@ const getNextCol = (row: Row): Col | undefined => {
   return undefined
 }
 
-const addCurrencyCol = async (
-  props: { assessment: Assessment; cycles: Array<Cycle>; row: Row },
-  client: BaseProtocol
-): Promise<void> => {
+const addCurrencyCol = async (props: { assessment: Assessment; cycles: Array<Cycle>; row: Row }, client: BaseProtocol): Promise<void> => {
   const { assessment, cycles, row } = props
 
   const nextCol = getNextCol(row)
   if (!nextCol) return
 
   const colProps = getCurrencyColProps({ cycles, row })
-  const existingCol = row.cols.find(
-    (col) => col.props.colType === colProps.colType && col.props.index === colProps.index
-  )
+  const existingCol = row.cols.find((col) => col.props.colType === colProps.colType && col.props.index === colProps.index)
   const currencyCol = existingCol ?? (await ColRepository.create({ assessment, colProps, cycles, row }, client))
 
   // section metadata orders cols by id
@@ -310,9 +305,7 @@ export default async (client: BaseProtocol): Promise<void> => {
       await updateTotalPlaceholder({ cycle }, t)
       const colCount = await updateValidateFns({ cycle }, t)
       const nodeCount = await copyCurrency({ cycle }, t)
-      Logger.info(
-        `step-nwfp-currency-column: cycle ${cycle.name}: ${colCount} columns updated, ${nodeCount} currency nodes inserted`
-      )
+      Logger.info(`step-nwfp-currency-column: cycle ${cycle.name}: ${colCount} columns updated, ${nodeCount} currency nodes inserted`)
     })
     await hideCurrencyTable({ cycles }, t)
   })
@@ -324,8 +317,6 @@ export default async (client: BaseProtocol): Promise<void> => {
     await Promises.each(countryISOs, (countryIso) =>
       DataRedisRepository.cacheCountryTable({ assessment, countryIso, cycle, force: true, tableName }, client)
     )
-    Logger.info(
-      `step-nwfp-currency-column: cycle ${cycle.name}: data cache refreshed for ${countryISOs.length} countries with a currency`
-    )
+    Logger.info(`step-nwfp-currency-column: cycle ${cycle.name}: data cache refreshed for ${countryISOs.length} countries with a currency`)
   })
 }

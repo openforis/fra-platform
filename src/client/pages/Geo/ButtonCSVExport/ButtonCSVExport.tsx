@@ -18,13 +18,7 @@ const ButtonCSVExport: React.FC<Props> = (props) => {
   const className = useButtonClassName({ iconName: IconName.hitDown, label: 'CSV', size: ButtonSize.xs })
 
   return (
-    <CSVLink
-      className={className}
-      data={csvData.data}
-      filename={`${filename}.csv`}
-      headers={csvData.headers}
-      target="_blank"
-    >
+    <CSVLink className={className} data={csvData.data} filename={`${filename}.csv`} headers={csvData.headers} target="_blank">
       <Icon name={IconName.hitDown} />
       CSV
     </CSVLink>

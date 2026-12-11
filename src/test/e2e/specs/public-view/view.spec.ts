@@ -82,10 +82,7 @@ test.describe('Public view', () => {
   test.describe('Extent of forest (1a)', () => {
     test.use({ tableSeeds: [{ ...extentOfForestLocation, values: extentOfForestValues }] })
 
-    test('a public (not logged in) user sees the seeded values with no errors', async ({
-      browser,
-      seededTableData,
-    }) => {
+    test('a public (not logged in) user sees the seeded values with no errors', async ({ browser, seededTableData }) => {
       const context = await browser.newContext()
       const page = await context.newPage()
 
@@ -105,10 +102,7 @@ test.describe('Public view', () => {
   test.describe('Forest characteristics (1b)', () => {
     test.use({ tableSeeds: [{ ...forestCharacteristicsLocation, values: forestCharacteristicsValues }] })
 
-    test('a public (not logged in) user sees the seeded values with no errors', async ({
-      browser,
-      seededTableData,
-    }) => {
+    test('a public (not logged in) user sees the seeded values with no errors', async ({ browser, seededTableData }) => {
       const context = await browser.newContext()
       const page = await context.newPage()
 
@@ -128,10 +122,7 @@ test.describe('Public view', () => {
   test.describe('Growing stock (2a)', () => {
     test.use({ tableSeeds: [{ ...growingStockLocation, values: growingStockValues }] })
 
-    test('a public (not logged in) user sees the seeded values with no errors', async ({
-      browser,
-      seededTableData,
-    }) => {
+    test('a public (not logged in) user sees the seeded values with no errors', async ({ browser, seededTableData }) => {
       const context = await browser.newContext()
       const page = await context.newPage()
 

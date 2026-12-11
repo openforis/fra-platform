@@ -39,8 +39,7 @@ const StatusConfirm: React.FC<Props> = (props) => {
   const [message, setMessage] = useState<string>('')
   const { assessmentName, cycleName } = useParams<{ assessmentName: AssessmentName; cycleName: string }>()
 
-  const { canSubmit, guardResult, hasGuardFetchError, isBlocked, isLoading, linksStatusUrl } =
-    useLinksVerificationGuard({ status })
+  const { canSubmit, guardResult, hasGuardFetchError, isBlocked, isLoading, linksStatusUrl } = useLinksVerificationGuard({ status })
 
   const updateStatus = (): void => {
     dispatch(
@@ -81,8 +80,7 @@ const StatusConfirm: React.FC<Props> = (props) => {
             <Icon className="assessment-status-confirm__notice-icon" name={IconName.alert} />
             <div className="assessment-status-confirm__notice-content">
               <div className="assessment-status-confirm__notice-text">
-                {guardResult.reason &&
-                  t('linksGuard.blockedMessage', { reason: t(`linksGuard.reason.${guardResult.reason}`) })}
+                {guardResult.reason && t('linksGuard.blockedMessage', { reason: t(`linksGuard.reason.${guardResult.reason}`) })}
               </div>
               <div className="assessment-status-confirm__notice-link">
                 <Trans

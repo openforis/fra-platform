@@ -63,8 +63,7 @@ const ForestCharacteristics: React.FC<Props> = (props) => {
     totalOtherPlantedForestPercentArea,
   })
 
-  const { historyHasNaturallyRegeneratingForest, historyHasPlantationForest } =
-    useHistoryHasNaturallyRegeneratingAndPlantationForest()
+  const { historyHasNaturallyRegeneratingForest, historyHasPlantationForest } = useHistoryHasNaturallyRegeneratingAndPlantationForest()
 
   const { nationalClasses } = originalDataPoint
   const plantationTotal = ODPs.calcTotalSubFieldArea({
@@ -81,9 +80,7 @@ const ForestCharacteristics: React.FC<Props> = (props) => {
   const hasPlantationForest = plantationTotal && Numbers.greaterThanOrEqualTo(plantationTotal, 0)
   //  naturally regenerating forest is not available in Cycle 2020
   const hasNaturallyRegeneratingForest =
-    cycleName !== '2020' &&
-    naturallyRegeneratingForestTotal &&
-    Numbers.greaterThanOrEqualTo(naturallyRegeneratingForestTotal, 0)
+    cycleName !== '2020' && naturallyRegeneratingForestTotal && Numbers.greaterThanOrEqualTo(naturallyRegeneratingForestTotal, 0)
 
   const tableRef = useRef(null)
 
@@ -121,9 +118,7 @@ const ForestCharacteristics: React.FC<Props> = (props) => {
               <tr>
                 <th className="fra-table__header-cell-left">{t('nationalDataPoint.class')}</th>
                 <th className="fra-table__header-cell fra-table__divider">{t('nationalDataPoint.area')}</th>
-                <th className="fra-table__header-cell">
-                  {t('fraForestCharacteristicsClass.naturallyRegeneratingForest')}
-                </th>
+                <th className="fra-table__header-cell">{t('fraForestCharacteristicsClass.naturallyRegeneratingForest')}</th>
                 <th className="fra-table__header-cell">{t('fraForestCharacteristicsClass.plantationForest')}</th>
                 <th className="fra-table__header-cell">{t('fraForestCharacteristicsClass.otherPlantedForest')}</th>
               </tr>
@@ -140,18 +135,10 @@ const ForestCharacteristics: React.FC<Props> = (props) => {
               <tr>
                 <th className="fra-table__header-cell-left">{t('nationalDataPoint.total')}</th>
                 <th className="fra-table__calculated-cell fra-table__divider">
-                  {displayHistory ? (
-                    <DiffText changes={totalsChange?.totalForestPercentArea} />
-                  ) : (
-                    totalForestPercentArea
-                  )}
+                  {displayHistory ? <DiffText changes={totalsChange?.totalForestPercentArea} /> : totalForestPercentArea}
                 </th>
                 <td className="fra-table__calculated-cell">
-                  {displayHistory ? (
-                    <DiffText changes={totalsChange?.totalForestNaturalPercentArea} />
-                  ) : (
-                    totalForestNaturalPercentArea
-                  )}
+                  {displayHistory ? <DiffText changes={totalsChange?.totalForestNaturalPercentArea} /> : totalForestNaturalPercentArea}
                 </td>
                 <td className="fra-table__calculated-cell">
                   {displayHistory ? (

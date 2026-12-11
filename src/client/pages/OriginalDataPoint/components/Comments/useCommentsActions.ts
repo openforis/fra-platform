@@ -35,9 +35,7 @@ export const useCommentsActions = (props: Props): Array<DataRowAction> => {
     if (!showReviewIndicator) return []
 
     const sectionLabel =
-      field === TableNames.forestCharacteristics
-        ? t('nationalDataPoint.forestCharacteristics')
-        : t('extentOfForest.extentOfForest')
+      field === TableNames.forestCharacteristics ? t('nationalDataPoint.forestCharacteristics') : t('extentOfForest.extentOfForest')
     const title = `${t('nationalDataPoint.nationalDataPoint')} – ${sectionLabel}`
     const subtitle = t('review.comments')
 

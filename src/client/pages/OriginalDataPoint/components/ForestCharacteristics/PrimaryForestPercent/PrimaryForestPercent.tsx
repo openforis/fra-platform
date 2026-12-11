@@ -1,10 +1,9 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-
 import classNames from 'classnames'
-import { Numbers } from 'utils/numbers'
 
 import { OriginalDataPoint } from 'meta/assessment/originalDataPoint'
+import { Numbers } from 'utils/numbers'
 
 import DiffText from 'client/components/DiffText'
 import InputPercent from 'client/components/Inputs/InputPercent'

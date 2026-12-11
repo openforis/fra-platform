@@ -15,9 +15,7 @@ const _getCountryLines = (props: CountryRenderProps): string => {
 
   const invalidLinkCount = t('email.invalidLinks.invalidLinkCount', { count: links.length })
   const linkStatusPageInfo = t('email.invalidLinks.linkStatusPageInfo', { countryName })
-  const linkLines = links
-    .map((link) => _getLinkLines({ assessment, countryIso, cycle, link, subSections, t }))
-    .join('\n')
+  const linkLines = links.map((link) => _getLinkLines({ assessment, countryIso, cycle, link, subSections, t })).join('\n')
 
   return `  ${countryName} (${countryIso}): ${invalidLinkCount}\n  ${linkStatusPageInfo}: ${countryLinksUrl}\n${linkLines}`
 }
@@ -25,7 +23,5 @@ const _getCountryLines = (props: CountryRenderProps): string => {
 // Returns the text version of the body of the email
 export const _getTextLines = (props: RenderProps): string => {
   const { assessment, countryEntries, cycle, subSections, t } = props
-  return countryEntries
-    .map((countryEntry) => _getCountryLines({ assessment, countryEntry, cycle, subSections, t }))
-    .join('\n\n')
+  return countryEntries.map((countryEntry) => _getCountryLines({ assessment, countryEntry, cycle, subSections, t })).join('\n\n')
 }

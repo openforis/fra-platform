@@ -20,16 +20,7 @@ type Props = {
 }
 
 export const update = async (props: Props, client: BaseProtocol = DB): Promise<Country> => {
-  const {
-    assessment,
-    country,
-    cycle,
-    lastEdit,
-    lastEditOdp,
-    lastInStatus,
-    lastUpdate,
-    lastUpdateTimestamp = 'now()',
-  } = props
+  const { assessment, country, cycle, lastEdit, lastEditOdp, lastInStatus, lastUpdate, lastUpdateTimestamp = 'now()' } = props
   const { countryIso } = country
   const { status, ...countryProps } = country.props
 
@@ -49,9 +40,7 @@ export const update = async (props: Props, client: BaseProtocol = DB): Promise<C
   const columns = [
     'props',
     'status',
-    ...timestampFields
-      .filter(({ enabled }) => enabled)
-      .map(({ name }) => ({ name, init: (): string => lastUpdateTimestamp })),
+    ...timestampFields.filter(({ enabled }) => enabled).map(({ name }) => ({ name, init: (): string => lastUpdateTimestamp })),
   ]
 
   const { name: assessmentName } = assessment.props

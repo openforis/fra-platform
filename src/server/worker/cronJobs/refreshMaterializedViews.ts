@@ -22,10 +22,7 @@ export class RefreshMaterializedViews extends Job {
     await Promises.each(assessments, (assessment) =>
       Promises.each(assessment.cycles, async (cycle) => {
         const countries = await AreaController.getCountries({ assessment, cycle }, this.#client)
-        const countryISOs = await CountryActivityLogRepository.getCountryISOsOutOfSync(
-          { assessment, countries, cycle },
-          this.#client
-        )
+        const countryISOs = await CountryActivityLogRepository.getCountryISOsOutOfSync({ assessment, countries, cycle }, this.#client)
 
         await Promises.each(countryISOs, async (countryIso) => {
           this.logDebug(`${assessment.props.name} ${cycle.name} ${countryIso} refreshing`)

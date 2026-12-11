@@ -2,12 +2,7 @@ import { enTranslation } from 'i18n/resources/en'
 
 import { DescriptionsApi } from 'test/e2e/api/descriptions'
 import { Timeouts } from 'test/e2e/config/timeouts'
-import {
-  x06Disturbances,
-  x06DisturbancesPath,
-  x06ForestOwnership,
-  x06ForestOwnershipPath,
-} from 'test/e2e/data/sectionDescriptions'
+import { x06Disturbances, x06DisturbancesPath, x06ForestOwnership, x06ForestOwnershipPath } from 'test/e2e/data/sectionDescriptions'
 import { expect, test } from 'test/e2e/fixtures/auth'
 import { DataSourceUtils } from 'test/e2e/utils/dataSource'
 import { DescriptionUtils } from 'test/e2e/utils/description'
@@ -34,9 +29,7 @@ test.describe('Links status: locations - open in the report', () => {
     await DescriptionsApi.clear(browser, x06Disturbances)
   })
 
-  test('Admin opens a comments link from the links status and sees it focused in the comments', async ({
-    authenticatedPage,
-  }) => {
+  test('Admin opens a comments link from the links status and sees it focused in the comments', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await page.goto(x06ForestOwnershipPath)
@@ -45,11 +38,7 @@ test.describe('Links status: locations - open in the report', () => {
     const commentsHtml = `${commentsInvalidLinks.html}<br>${commentsValidLink.html}`
     await DescriptionUtils.save(page, async () => {
       await DescriptionUtils.getDescriptionToggleEditButton(page, commentsTitle, editLabel).click()
-      await DescriptionUtils.pasteIntoEditorWysiwyg(
-        page,
-        DescriptionUtils.getDescriptionEditor(page, commentsTitle),
-        commentsHtml
-      )
+      await DescriptionUtils.pasteIntoEditorWysiwyg(page, DescriptionUtils.getDescriptionEditor(page, commentsTitle), commentsHtml)
       await DescriptionUtils.getDescriptionToggleEditButton(page, commentsTitle, doneLabel).click()
     })
     await expect(DescriptionUtils.getDescriptionValidationError(page, commentsTitle)).toBeVisible({
@@ -59,9 +48,7 @@ test.describe('Links status: locations - open in the report', () => {
     await page.goto(linksStatusPath)
     const sectionPage = await LinksStatusUtils.openLocation(page, commentsInvalidLinks.brokenLinkDisplayUrl)
 
-    await expect
-      .poll(() => DescriptionUtils.getFocusedLinks(sectionPage))
-      .toEqual([commentsInvalidLinks.brokenLinkText])
+    await expect.poll(() => DescriptionUtils.getFocusedLinks(sectionPage)).toEqual([commentsInvalidLinks.brokenLinkText])
   })
 
   test('Admin opens a data source reference link from the links status and sees it focused in the reference', async ({
@@ -85,9 +72,7 @@ test.describe('Links status: locations - open in the report', () => {
     await page.goto(linksStatusPath)
     const sectionPage = await LinksStatusUtils.openLocation(page, referenceInvalidLinks.brokenLinkDisplayUrl)
 
-    await expect
-      .poll(() => DescriptionUtils.getFocusedLinks(sectionPage))
-      .toEqual([referenceInvalidLinks.brokenLinkText])
+    await expect.poll(() => DescriptionUtils.getFocusedLinks(sectionPage)).toEqual([referenceInvalidLinks.brokenLinkText])
     const focusedLink = sectionPage.getByRole('link', { name: referenceInvalidLinks.brokenLinkText, exact: true })
     await expect(focusedLink).toBeInViewport()
   })

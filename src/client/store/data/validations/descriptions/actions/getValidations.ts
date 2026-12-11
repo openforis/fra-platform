@@ -13,18 +13,14 @@ type Props = CountryParams & {
   sectionName: SectionName
 }
 
-export const getValidations = createAsyncThunk<void, Props, ThunkApiConfig>(
-  'validations/descriptions/get',
-  async (props, { dispatch }) => {
-    const { assessmentName, countryIso, cycleName, sectionName } = props
+export const getValidations = createAsyncThunk<void, Props, ThunkApiConfig>('validations/descriptions/get', async (props, { dispatch }) => {
+  const { assessmentName, countryIso, cycleName, sectionName } = props
 
-    const params = { assessmentName, countryIso, cycleName, sectionName }
-    const { data: descriptionValidations } = await axios.get<RecordDescriptionValidations>(
-      ApiEndPoint.CycleData.Validations.descriptions(),
-      { params }
-    )
-    const sectionNames = [sectionName]
+  const params = { assessmentName, countryIso, cycleName, sectionName }
+  const { data: descriptionValidations } = await axios.get<RecordDescriptionValidations>(ApiEndPoint.CycleData.Validations.descriptions(), {
+    params,
+  })
+  const sectionNames = [sectionName]
 
-    dispatch(setValidations({ assessmentName, countryIso, cycleName, descriptionValidations, sectionNames }))
-  }
-)
+  dispatch(setValidations({ assessmentName, countryIso, cycleName, descriptionValidations, sectionNames }))
+})

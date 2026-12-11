@@ -67,9 +67,7 @@ export default async (client: BaseProtocol): Promise<void> => {
             },
             (result) => result.rowCount
           )
-          Logger.info(
-            `step-update-validations-panEuropean-table-6-1-labels: ${variableName} ${measure}: ${rowCount} columns updated`
-          )
+          Logger.info(`step-update-validations-panEuropean-table-6-1-labels: ${variableName} ${measure}: ${rowCount} columns updated`)
         })
       )
     )

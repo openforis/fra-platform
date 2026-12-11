@@ -47,7 +47,5 @@ export default async (client: BaseProtocol): Promise<void> => {
   await CacheController.generateMetadata({ assessment }, client)
 
   const explorerCycles = assessment.cycles.filter((cycle) => explorerCycleNames.includes(cycle.name as CycleNames))
-  await Promise.all(
-    explorerCycles.map((cycle) => CacheController.generateExplorerMetadata({ assessment, cycle }, client))
-  )
+  await Promise.all(explorerCycles.map((cycle) => CacheController.generateExplorerMetadata({ assessment, cycle }, client)))
 }

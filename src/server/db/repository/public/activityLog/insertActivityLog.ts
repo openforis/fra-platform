@@ -28,15 +28,7 @@ export const insertActivityLog = async <Message extends ActivityLogMessage>(
 
   return client.one<ActivityLog<ActivityLogTarget<Message>>>(
     query,
-    [
-      user.id,
-      countryIso,
-      section,
-      message,
-      JSON.stringify(target),
-      assessment ? assessment.uuid : null,
-      cycle ? cycle.uuid : null,
-    ],
+    [user.id, countryIso, section, message, JSON.stringify(target), assessment ? assessment.uuid : null, cycle ? cycle.uuid : null],
     Objects.camelize
   )
 }

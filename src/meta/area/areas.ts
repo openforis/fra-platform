@@ -22,16 +22,14 @@ const getCountryBackgroundImg = (isoCode: AreaCode): string =>
 
 const getTranslationKey = (isoCode: AreaCode): string => `area.${isoCode}.listName`
 
-const isAtlantis = (countryIso: CountryIso | RegionCode): boolean =>
-  countryIso.startsWith('X') || countryIso === RegionCode.AT
+const isAtlantis = (countryIso: CountryIso | RegionCode): boolean => countryIso.startsWith('X') || countryIso === RegionCode.AT
 const isGlobal = (isoCode: CountryIso | RegionCode | Global): boolean => Global.WO === isoCode
 const isSubregion = (isoCode: string): boolean => subregionCodes.includes(isoCode as SubregionCode)
 const isISOCountry = (isoCode: string): boolean => (countryISOs as ReadonlyArray<string>).includes(isoCode)
 const isISOGlobal = (isoCode: string): boolean => isoCode === Global.WO
 const isRegion = (isoCode: string): boolean => regionCodes.includes(isoCode as RegionCode)
 const isFRARegion = (isoCode: string): boolean => fraRegionCodes.includes(isoCode as RegionCode)
-const isAreaCode = (isoCode: string): boolean =>
-  isISOCountry(isoCode) || isGlobal(isoCode as Global) || isRegion(isoCode)
+const isAreaCode = (isoCode: string): boolean => isISOCountry(isoCode) || isGlobal(isoCode as Global) || isRegion(isoCode)
 const getStatus = (country: Country): CountryStatus => {
   const { status } = country?.props ?? {}
 
@@ -63,10 +61,7 @@ const hasVoluntaryUpdates = (props: { assessment: Assessment; country: Country }
 
   const cycleCountryLastPublished = Assessments.getCycle({ assessment, cycleUuid: country.lastPublishedInfo.cycleUuid })
 
-  return Dates.isAfter(
-    Dates.parseISO(cycleCountryLastPublished.props.dateCreated),
-    Dates.parseISO(cycle.props.dateCreated)
-  )
+  return Dates.isAfter(Dates.parseISO(cycleCountryLastPublished.props.dateCreated), Dates.parseISO(cycle.props.dateCreated))
 }
 
 export const Areas = {

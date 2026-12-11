@@ -54,11 +54,7 @@ const NationalClass: React.FC<Props> = (props) => {
     <DataRow actions={actions}>
       <DataCell className={classNames({ 'validation-error': error })} error={error} lastRow={lastRow} tooltip={tooltip}>
         {displayHistory ? (
-          <ODPDiffText
-            className="input-text disabled"
-            originalDataPoint={originalDataPoint}
-            path={['nationalClasses', index, 'name']}
-          />
+          <ODPDiffText className="input-text disabled" originalDataPoint={originalDataPoint} path={['nationalClasses', index, 'name']} />
         ) : (
           <InputText
             disabled={!canEditDescription}
@@ -78,12 +74,7 @@ const NationalClass: React.FC<Props> = (props) => {
             path={['nationalClasses', index, 'definition']}
           />
         ) : (
-          <TextArea
-            disabled={!canEditDescription}
-            onChange={onChangeDefinition}
-            onPaste={onPasteDefinition}
-            value={definition ?? ''}
-          />
+          <TextArea disabled={!canEditDescription} onChange={onChangeDefinition} onPaste={onPasteDefinition} value={definition ?? ''} />
         )}
       </DataCell>
     </DataRow>

@@ -40,10 +40,7 @@ const _getCountries = async (
 ): Promise<Array<Country>> => {
   const { assessment, countryIso, cycle } = props
 
-  const lastPublishedInfo = await CountryRepository.getCountryLastPublishedInfo(
-    { assessment, countryIso, cycle },
-    client
-  )
+  const lastPublishedInfo = await CountryRepository.getCountryLastPublishedInfo({ assessment, countryIso, cycle }, client)
 
   if (countryIso) {
     const country = await CountryRepository.getOne({ assessment, cycle, countryIso }, client)

@@ -59,8 +59,7 @@ export const useOnPaste = (props: Props): OnPaste => {
         for (let i = 0; i < rowsToPaste.length; i += 1) {
           const rowSpec = table.rows[initialRowIndex + i]
 
-          if (!rowSpec || [RowType.calculated, RowType.header, RowType.noticeMessage].includes(rowSpec.props.type))
-            break
+          if (!rowSpec || [RowType.calculated, RowType.header, RowType.noticeMessage].includes(rowSpec.props.type)) break
 
           const columnsToPaste = rowsToPaste[i].getElementsByTagName('td')
 

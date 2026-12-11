@@ -1,11 +1,7 @@
 import React from 'react'
 import classNames from 'classnames'
 
-import {
-  DataSource,
-  DataSourceEditableField,
-  DataSourceValidationErrors,
-} from 'meta/assessment/descriptionValue/dataSource'
+import { DataSource, DataSourceEditableField, DataSourceValidationErrors } from 'meta/assessment/descriptionValue/dataSource'
 import { InvalidLink } from 'meta/assessment/validation/validation'
 import { Objects } from 'utils/objects'
 

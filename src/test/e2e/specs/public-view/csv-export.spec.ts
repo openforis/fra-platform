@@ -9,9 +9,7 @@ const countryIso: CountryIso = 'X03'
 const growingStockPath = SectionUtils.path({ countryIso, sectionName: 'growingStock' })
 
 test.describe('Public view: CSV export', () => {
-  test('a public (not logged in) user can export via a single table button and via "CSV All Tables"', async ({
-    page,
-  }) => {
+  test('a public (not logged in) user can export via a single table button and via "CSV All Tables"', async ({ page }) => {
     await page.goto(growingStockPath)
 
     // 'csv' download button

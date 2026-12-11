@@ -4,12 +4,7 @@ import { Objects } from 'utils/objects'
 
 import { LayerFetchStatus } from 'client/store/geo/layers/state'
 import { MosaicActions } from 'client/store/geo/mosaic/actions'
-import {
-  useMosaicOptions,
-  useMosaicSelected,
-  useMosaicStatus,
-  useMosaicUrlTemplateData,
-} from 'client/store/geo/mosaic/hooks/mosaic'
+import { useMosaicOptions, useMosaicSelected, useMosaicStatus, useMosaicUrlTemplateData } from 'client/store/geo/mosaic/hooks/mosaic'
 import { useAppDispatch } from 'client/store/hooks'
 import { useCountryIso } from 'client/hooks/country'
 

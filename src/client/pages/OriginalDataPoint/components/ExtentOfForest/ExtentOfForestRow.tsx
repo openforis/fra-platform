@@ -76,11 +76,7 @@ const ExtentOfForestRow: React.FC<Props> = (props) => {
   return (
     <tr className={classNameRowComments}>
       <th className="fra-table__category-cell">
-        {displayHistory ? (
-          <ODPDiffText originalDataPoint={originalDataPoint} path={['nationalClasses', index, 'name']} />
-        ) : (
-          name
-        )}
+        {displayHistory ? <ODPDiffText originalDataPoint={originalDataPoint} path={['nationalClasses', index, 'name']} /> : name}
       </th>
       <td
         className={classNames(`fra-table__cell fra-table__divider`, {
@@ -120,11 +116,7 @@ const ExtentOfForestRow: React.FC<Props> = (props) => {
       >
         {displayHistory ? (
           <div className="odp-percent-diff">
-            <ODPDiffText
-              format="percent"
-              originalDataPoint={originalDataPoint}
-              path={['nationalClasses', index, 'forestPercent']}
-            />
+            <ODPDiffText format="percent" originalDataPoint={originalDataPoint} path={['nationalClasses', index, 'forestPercent']} />
             <span>%</span>
           </div>
         ) : (

@@ -9,10 +9,7 @@ export type MessageCenterTargets = {
   [ActivityLogMessage.topicStatusChange]: MessageTopic
 }
 
-export type ActivityLogMessageCreate = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.messageCreate>,
-  ActivityLogMessage.messageCreate
->
+export type ActivityLogMessageCreate = ActivityLog<ActivityLogTarget<ActivityLogMessage.messageCreate>, ActivityLogMessage.messageCreate>
 
 export type ActivityLogMessageMarkDeleted = ActivityLog<
   ActivityLogTarget<ActivityLogMessage.messageMarkDeleted>,

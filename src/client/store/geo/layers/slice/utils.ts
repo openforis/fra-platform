@@ -1,8 +1,7 @@
-import { Objects } from 'utils/objects'
-
 import { LayerKey } from 'meta/geo/layer/key'
 import { LayerSectionKey } from 'meta/geo/layer/sectionKey'
 import { sectionsMap } from 'meta/geo/sections'
+import { Objects } from 'utils/objects'
 
 import { GeoLayersState, LayerState } from 'client/store/geo/layers/state'
 

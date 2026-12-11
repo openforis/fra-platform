@@ -39,9 +39,7 @@ export const serverInit = (): void => {
       limit: '5000kb',
       type: (req) => {
         const contentType = req.headers['content-type']
-        return (
-          Objects.isEmpty(contentType) || contentType.startsWith('application/json') || contentType.includes('+json')
-        )
+        return Objects.isEmpty(contentType) || contentType.startsWith('application/json') || contentType.includes('+json')
       },
     })
   )

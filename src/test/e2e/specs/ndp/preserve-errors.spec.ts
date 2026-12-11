@@ -25,10 +25,7 @@ const validLink = LinkBuilder.buildValidLinkHtml(`ndp-preserve-${randomString}`)
 test.describe('National data point: preserve errors', () => {
   test.use({ ndpSeeds: [{ countryIso, nationalClasses: [], year: seededYear }] })
 
-  test('NC fixes the area and the invalid link error stays until the link is fixed', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('NC fixes the area and the invalid link error stays until the link is fixed', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 
@@ -72,10 +69,7 @@ test.describe('National data point: preserve errors', () => {
     expect(storedValidation?.nationalClasses).toBeUndefined()
   })
 
-  test('NC fixes the invalid link and the area error stays until the area is filled', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('NC fixes the invalid link and the area error stays until the area is filled', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 

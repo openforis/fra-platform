@@ -51,10 +51,7 @@ export const useEnableIf = (props: Props): boolean => {
       })
     } catch (e) {
       // eslint-disable-next-line no-console
-      console.error(
-        `Error evaluating enableIf formula: "${formula}" for col "${colName}" row "${row.props.variableName}"`,
-        e
-      )
+      console.error(`Error evaluating enableIf formula: "${formula}" for col "${colName}" row "${row.props.variableName}"`, e)
       return true
     }
   }

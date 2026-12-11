@@ -84,19 +84,7 @@ const useAffectedNodes = (props: Props): Returned => {
         return !enabled && !!depValue && !!depValue.raw
       })
     },
-    [
-      assessment,
-      assessmentName,
-      colName,
-      countryIso,
-      cycle,
-      cycleName,
-      data,
-      sectionName,
-      table.rows,
-      tableName,
-      variableName,
-    ]
+    [assessment, assessmentName, colName, countryIso, cycle, cycleName, data, sectionName, table.rows, tableName, variableName]
   )
 }
 

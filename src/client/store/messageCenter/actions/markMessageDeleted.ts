@@ -9,9 +9,6 @@ type Params = CycleDataParams & {
   messageId: number
 }
 
-export const markMessageDeleted = createAsyncThunk<void, Params>(
-  'messageCenter/topicMessage/markDeleted',
-  async (params) => {
-    await axios.delete(ApiEndPoint.MessageCenter.topicMessage(), { params })
-  }
-)
+export const markMessageDeleted = createAsyncThunk<void, Params>('messageCenter/topicMessage/markDeleted', async (params) => {
+  await axios.delete(ApiEndPoint.MessageCenter.topicMessage(), { params })
+})

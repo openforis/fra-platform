@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { Axis, AxisType } from 'meta/explorer/selection'
 import { Dimensions } from 'meta/measurement/dimensions'
 import { Measures } from 'meta/measurement/measures'
+import { Objects } from 'utils/objects'
 
 import { useExplorerSectionMetadata } from 'client/store/explorer/metadata/hooks/metadata'
 import { useExplorerAxisSelection } from 'client/store/explorer/selection/hooks/axisSelection'

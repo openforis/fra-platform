@@ -11,10 +11,7 @@ type Props = {
   originalDataPoint: OriginalDataPoint
 }
 
-export const remove = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<Pick<OriginalDataPoint, 'uuid' | 'year'>> => {
+export const remove = async (props: Props, client: BaseProtocol = DB): Promise<Pick<OriginalDataPoint, 'uuid' | 'year'>> => {
   const { assessment, cycle, originalDataPoint } = props
 
   const { name: assessmentName } = assessment.props

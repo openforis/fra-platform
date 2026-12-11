@@ -62,14 +62,9 @@ export const notifyClientUpdate = async (props: Props): Promise<void> => {
 
     const nodeUpdatesUpdated: NodeUpdates = { assessmentName, cycleName, countryIso, nodes: nodesUpdated }
 
-    SocketServer.emitToCountryRooms(
-      { countryIso, cycle, eventName: nodeUpdateEvent },
-      { nodeUpdates: nodeUpdatesUpdated }
-    )
+    SocketServer.emitToCountryRooms({ countryIso, cycle, eventName: nodeUpdateEvent }, { nodeUpdates: nodeUpdatesUpdated })
   } catch (error) {
-    const originalDataPointDetails = originalDataPoints
-      .map(({ uuid, year }) => `uuid: ${uuid}, year: ${year}`)
-      .join('; ')
+    const originalDataPointDetails = originalDataPoints.map(({ uuid, year }) => `uuid: ${uuid}, year: ${year}`).join('; ')
     Logger.error(
       `[notifyClientUpdate] failed to notify client of national data point update (${countryIso}; ${originalDataPointDetails}): ${error}`
     )

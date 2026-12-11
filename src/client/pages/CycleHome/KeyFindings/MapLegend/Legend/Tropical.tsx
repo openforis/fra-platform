@@ -10,15 +10,7 @@ const Tropical: React.FC = () => {
 
   return (
     <svg height="69.395" id="Trees_01" viewBox="0 0 194.82 69.395" width="194.82" xmlns="http://www.w3.org/2000/svg">
-      <line
-        data-name="Line 303"
-        fill="none"
-        id="Line_303"
-        stroke="#707070"
-        strokeWidth="1"
-        transform="translate(0 68.576)"
-        x2="194.791"
-      />
+      <line data-name="Line 303" fill="none" id="Line_303" stroke="#707070" strokeWidth="1" transform="translate(0 68.576)" x2="194.791" />
       <g data-name="Group 10449" id="Group_10449" transform="translate(0.505 0)">
         <g data-name="Group 10438" id="Group_10438" transform="translate(0 0)">
           <g data-name="Group 10421" id="Group_10421" transform="translate(68.565 16.528)">

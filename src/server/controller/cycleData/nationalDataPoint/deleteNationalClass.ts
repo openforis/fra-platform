@@ -40,17 +40,11 @@ export const deleteNationalClass = async (props: Props, client: BaseProtocol = D
     const { countryIso } = updatedOriginalDataPoint
     const section = 'odp'
     const activityLog: ActivityLogNDPUpdate = { target: updatedOriginalDataPoint, section, message, countryIso, user }
-    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog(
-      { activityLog, assessment, cycle },
-      t
-    )
+    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
 
     await CountryService.updateLastEdit({ assessment, cycle, country, user, lastEditOdp: true, lastUpdateTimestamp }, t)
 
-    await updateOriginalDataPointDependentNodes(
-      { assessment, cycle, country, originalDataPoint: updatedOriginalDataPoint, user },
-      t
-    )
+    await updateOriginalDataPointDependentNodes({ assessment, cycle, country, originalDataPoint: updatedOriginalDataPoint, user }, t)
     return updatedOriginalDataPoint
   })
 

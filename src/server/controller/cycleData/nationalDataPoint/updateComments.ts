@@ -28,8 +28,7 @@ type Props = {
 
 const activities: Record<
   OriginalDataPointCommentKey,
-  | ActivityLogMessage.originalDataPointUpdateCommentExtentOfForest
-  | ActivityLogMessage.originalDataPointUpdateCommentForestCharacteristics
+  ActivityLogMessage.originalDataPointUpdateCommentExtentOfForest | ActivityLogMessage.originalDataPointUpdateCommentForestCharacteristics
 > = {
   [TableNames.extentOfForest]: ActivityLogMessage.originalDataPointUpdateCommentExtentOfForest,
   [TableNames.forestCharacteristics]: ActivityLogMessage.originalDataPointUpdateCommentForestCharacteristics,
@@ -40,10 +39,7 @@ export const updateComments = async (props: Props, client: BaseProtocol = DB): P
   const { countryIso } = originalDataPoint
 
   const updatedNationalDataPoint = await client.tx(async (t) => {
-    const updated = await OriginalDataPointRepository.updateDescription(
-      { assessment, cycle, field, originalDataPoint },
-      t
-    )
+    const updated = await OriginalDataPointRepository.updateDescription({ assessment, cycle, field, originalDataPoint }, t)
 
     const message = activities[field]
 
@@ -54,10 +50,7 @@ export const updateComments = async (props: Props, client: BaseProtocol = DB): P
       countryIso,
       user,
     }
-    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog(
-      { activityLog, assessment, cycle },
-      t
-    )
+    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
 
     await CountryService.updateLastEdit({ assessment, cycle, country, user, lastEditOdp: true, lastUpdateTimestamp }, t)
 

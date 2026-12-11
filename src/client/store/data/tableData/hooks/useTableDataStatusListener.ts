@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-
 import { isAnyOf, isFulfilled, isPending, isRejected } from '@reduxjs/toolkit'
 
 import { CountryIso } from 'meta/area/countryIso'

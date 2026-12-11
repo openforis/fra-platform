@@ -34,10 +34,7 @@ test.describe('Section descriptions: data sources - not applicable', () => {
     await DescriptionsApi.clear(browser, x13AreaAffectedByFire)
   })
 
-  test('NC sees not applicable type and year, public user and print view see them empty', async ({
-    authenticatedPage,
-    publicPage,
-  }) => {
+  test('NC sees not applicable type and year, public user and print view see them empty', async ({ authenticatedPage, publicPage }) => {
     const context = authenticatedPage.context()
 
     await test.step('NC sees not applicable in the type and year', async () => {

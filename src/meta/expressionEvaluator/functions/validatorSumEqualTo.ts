@@ -11,11 +11,7 @@ export const validatorSumEqualTo: ExpressionFunction<Context> = {
   name: ValidatorName.sumEqualTo,
   minArity: 2,
   executor: () => {
-    return (
-      categoryValues: Array<string | undefined>,
-      categoryLabelKeys: Array<string>,
-      maxValue: string
-    ): NodeValueValidation => {
+    return (categoryValues: Array<string | undefined>, categoryLabelKeys: Array<string>, maxValue: string): NodeValueValidation => {
       const categoryNonNullValues = categoryValues.filter((v) => !Objects.isEmpty(v))
       const sum = Numbers.sum(categoryNonNullValues)
 

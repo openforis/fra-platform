@@ -43,9 +43,7 @@ const calculate = (props: Props): NodeValue | undefined => {
   const value = RecordAssessmentDatas.getNodeValue(paramsValue)
 
   // verify node value has not been inserted manually (see mirror tables) || calculateIf is verified
-  const canCalculate = row.props.calculateIf?.[cycle.uuid]
-    ? calculateIf(props)
-    : Objects.isEmpty(value) || value.calculated
+  const canCalculate = row.props.calculateIf?.[cycle.uuid] ? calculateIf(props) : Objects.isEmpty(value) || value.calculated
 
   if (canCalculate) {
     const paramsCalculate = { assessments, assessmentName, countryIso, cycleName, data, colName, row, formula }

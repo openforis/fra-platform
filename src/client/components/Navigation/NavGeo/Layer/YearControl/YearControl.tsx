@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-
 import classNames from 'classnames'
 
 import { Layer } from 'meta/geo/layer/layer'
@@ -45,12 +44,7 @@ const YearControl: React.FC<Props> = (props) => {
       })}
     >
       <OptionLabel>{t('common.year')}</OptionLabel>
-      <SelectPrimary
-        isClearable={false}
-        onChange={handleYearChange}
-        options={options}
-        value={layerState?.options?.year?.toString()}
-      />
+      <SelectPrimary isClearable={false} onChange={handleYearChange} options={options} value={layerState?.options?.year?.toString()} />
     </OptionsGrid>
   )
 }

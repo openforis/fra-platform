@@ -58,11 +58,7 @@ const CustomAssetControl: React.FC<Props> = (props) => {
     <DataGrid className="geo-custom-assest-control" gridTemplateColumns="200px auto">
       <DataCell
         editable
-        error={
-          inputError ||
-          layerState?.status === LayerFetchStatus.Failed ||
-          (layerState?.options?.assetId ?? '').length === 0
-        }
+        error={inputError || layerState?.status === LayerFetchStatus.Failed || (layerState?.options?.assetId ?? '').length === 0}
         lastCol
         lastRow
       >

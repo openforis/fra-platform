@@ -12,10 +12,7 @@ export const validatorNotGreaterThanMaxForest: ExpressionFunction<Context> = {
   minArity: 2,
   executor: () => {
     return (maxForestArea?: string, value?: string): NodeValueValidation => {
-      const valid =
-        Objects.isEmpty(maxForestArea) ||
-        Objects.isEmpty(value) ||
-        Numbers.greaterThanWithTolerance(maxForestArea, value)
+      const valid = Objects.isEmpty(maxForestArea) || Objects.isEmpty(value) || Numbers.greaterThanWithTolerance(maxForestArea, value)
 
       const messages: Array<NodeValueValidationMessage> = valid
         ? undefined

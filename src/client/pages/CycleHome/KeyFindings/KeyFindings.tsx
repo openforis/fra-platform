@@ -56,12 +56,7 @@ const KeyFindings: React.FC = () => {
   return (
     <div className="home-key-findings">
       <div className="home-key-findings__map">
-        <img
-          key={cycleName}
-          alt={t(altText[cycleName])}
-          className="map"
-          src={`/img/${assessmentName}/${cycleName}/landing/map.png`}
-        />
+        <img key={cycleName} alt={t(altText[cycleName])} className="map" src={`/img/${assessmentName}/${cycleName}/landing/map.png`} />
       </div>
 
       <div>{t(`home.keyFindings`, translationParameters[cycleName])}</div>

@@ -9,8 +9,6 @@ export const toggleActivitiesCompareItem = createAction<{ datum: ActivityLog<nev
   'data/history/activities/compareItem/toggle'
 )
 
-export const resetActivities = createAction<{ datum: ActivityLog<never>; target: HistoryTarget }>(
-  'data/history/activities/reset'
-)
+export const resetActivities = createAction<{ datum: ActivityLog<never>; target: HistoryTarget }>('data/history/activities/reset')
 
 export const toggleActivities = createAction<HistoryActivitiesItemState>('data/history/activities/toggle')

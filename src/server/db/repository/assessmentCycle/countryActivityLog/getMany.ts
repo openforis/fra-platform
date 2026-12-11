@@ -27,9 +27,7 @@ export const getMany = async (props: Props, client: BaseProtocol = DB): Promise<
   const schemaCycle = Schemas.getSchemaAssessmentCycle({ assessmentName, cycleName })
   const viewName = getMaterializedViewName(countryIso)
 
-  const hasNationalDataPoints = [AssessmentNames.fra, AssessmentNames.fraTest].includes(
-    assessment.props.name as AssessmentNames
-  )
+  const hasNationalDataPoints = [AssessmentNames.fra, AssessmentNames.fraTest].includes(assessment.props.name as AssessmentNames)
 
   const nationalDataPointYear = hasNationalDataPoints
     ? `case

@@ -1,11 +1,7 @@
 import { useEffect } from 'react'
 
 import { BoundariesActions } from 'client/store/geo/boundaries/actions'
-import {
-  useShowUnBoundaries,
-  useUnBoundariesStatus,
-  useUnBoundariesTileUrl,
-} from 'client/store/geo/boundaries/hooks/boundaries'
+import { useShowUnBoundaries, useUnBoundariesStatus, useUnBoundariesTileUrl } from 'client/store/geo/boundaries/hooks/boundaries'
 import { LayerFetchStatus } from 'client/store/geo/layers/state'
 import { useAppDispatch } from 'client/store/hooks'
 

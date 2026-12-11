@@ -2,11 +2,7 @@ import { CountryIso } from 'meta/area/countryIso'
 import { RoleName } from 'meta/user/role/name'
 import { UserRoleBaseProps, UserRoleExtendedProps } from 'meta/user/role/props'
 
-export interface UserRole<
-  Name extends RoleName = RoleName,
-  Props extends UserRoleBaseProps = undefined,
-  Permissions = undefined,
-> {
+export interface UserRole<Name extends RoleName = RoleName, Props extends UserRoleBaseProps = undefined, Permissions = undefined> {
   assessmentUuid?: string
   countryIso?: CountryIso
   createdAt: string

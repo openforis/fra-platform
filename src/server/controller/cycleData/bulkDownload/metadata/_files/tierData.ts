@@ -1,11 +1,7 @@
 import { TableNames } from 'meta/assessment/table'
 
 import { BulkDownloadFileFactory } from 'server/controller/cycleData/bulkDownload/metadata/_types'
-import {
-  BulkDownloadColNode,
-  BulkDownloadDatumType,
-  BulkDownloadRow,
-} from 'server/controller/cycleData/bulkDownload/types'
+import { BulkDownloadColNode, BulkDownloadDatumType, BulkDownloadRow } from 'server/controller/cycleData/bulkDownload/types'
 
 export const getTierData: BulkDownloadFileFactory = (props) => {
   const { includeClimaticDomain } = props

@@ -13,9 +13,7 @@ const datum = (raw: string): NodeUpdate => ({ ...cell, value: { raw } })
 
 // The metadata passes the maximum as the string '100'
 const over100 = {
-  messages: [
-    { key: 'generalValidation.valueNotGreaterThan', name: ValidatorName.notGreaterThan, params: { maxValue: '100' } },
-  ],
+  messages: [{ key: 'generalValidation.valueNotGreaterThan', name: ValidatorName.notGreaterThan, params: { maxValue: '100' } }],
   valid: false,
 }
 

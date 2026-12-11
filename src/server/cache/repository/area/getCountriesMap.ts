@@ -8,10 +8,7 @@ import { getKeyCycle, Keys } from 'server/cache/repository/keys'
 import { BaseProtocol, DB } from 'server/db/db'
 import { RedisDataClient } from 'server/service/redis/dataClient'
 
-export const getCountriesMap = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<Record<CountryIso, Country>> => {
+export const getCountriesMap = async (props: Props, client: BaseProtocol = DB): Promise<Record<CountryIso, Country>> => {
   const { assessment, countryISOs = [], cycle, force = false } = props
 
   const redis = RedisDataClient.getInstance()

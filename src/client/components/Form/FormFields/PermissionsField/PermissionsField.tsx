@@ -52,9 +52,7 @@ const PermissionsField: React.FC<Props> = (props) => {
                   <MultiSelect
                     classNames={{ container: 'form-field-permissions__container' }}
                     disabled={disabled}
-                    onChange={(selectedValues: Array<string>, actionMeta) =>
-                      onChange(getValue(selectedValues, actionMeta))
-                    }
+                    onChange={(selectedValues: Array<string>, actionMeta) => onChange(getValue(selectedValues, actionMeta))}
                     options={options}
                     value={value}
                   />
@@ -78,9 +76,7 @@ const PermissionsField: React.FC<Props> = (props) => {
                   <MultiSelect
                     classNames={{ container: 'form-field-permissions__container' }}
                     disabled={disabled}
-                    onChange={(selectedValues: Array<string>, actionMeta) =>
-                      onChange(getValue(selectedValues, actionMeta))
-                    }
+                    onChange={(selectedValues: Array<string>, actionMeta) => onChange(getValue(selectedValues, actionMeta))}
                     options={options}
                     value={value}
                   />

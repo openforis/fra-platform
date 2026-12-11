@@ -5,8 +5,7 @@ export const getTable = (page: Page): Locator => page.locator('.data-grid.data-s
 export const getReferenceCells = (page: Page): Locator => getTable(page).locator('.datasource-column-reference')
 
 // get data source by text
-export const getReferenceCellByText = (page: Page, text: string): Locator =>
-  getReferenceCells(page).filter({ hasText: text })
+export const getReferenceCellByText = (page: Page, text: string): Locator => getReferenceCells(page).filter({ hasText: text })
 
 export const getRowClass = async (page: Page, text: string): Promise<string> => {
   const className = await getReferenceCellByText(page, text).getAttribute('class')

@@ -13,8 +13,7 @@ const categories: Array<ColName> = ['woodfuel_volume', 'industrial_roundwood_vol
 
 const datum = (raw: string, col = colName): NodeUpdate => ({ ...cell, colName: col, value: { raw } })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(raws[index], category))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(raws[index], category))
 
 // The metadata passes no labels to the formula, so the message carries the validator defaults
 const differentFromTotalVolume = (valueRounded: string): TableValidationTestCase['expected'] => ({

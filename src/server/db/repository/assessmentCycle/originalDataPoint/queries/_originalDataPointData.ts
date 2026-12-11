@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
+import { Objects } from 'utils/objects'
 
 export const getOriginalDataPointData = (props: { selectFrom: string; countryISOs?: Array<CountryIso> }): string => {
   const { countryISOs, selectFrom } = props

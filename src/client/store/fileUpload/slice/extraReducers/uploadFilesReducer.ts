@@ -9,11 +9,8 @@ export const uploadFilesReducer = (builder: ActionReducerMapBuilder<FileUploadSt
     state.progress = { loaded: 0, total: 100 }
   })
 
-  builder.addMatcher(
-    isAnyOf(isFulfilled(FileUploadActions.uploadFiles), isRejected(FileUploadActions.uploadFiles)),
-    (state) => {
-      state.loading = false
-      state.progress = undefined
-    }
-  )
+  builder.addMatcher(isAnyOf(isFulfilled(FileUploadActions.uploadFiles), isRejected(FileUploadActions.uploadFiles)), (state) => {
+    state.loading = false
+    state.progress = undefined
+  })
 }

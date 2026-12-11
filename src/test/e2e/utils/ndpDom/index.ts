@@ -10,14 +10,11 @@ import { NdpPathProps, SectionUtils } from '../section'
 
 const nationalDataPointApi = '/api/cycle-data/national-data-points/national-data-point'
 
-const _nationalClassesGrid = (page: Page): Locator =>
-  page.locator('.data-grid', { has: page.getByText('Definition', { exact: true }) })
+const _nationalClassesGrid = (page: Page): Locator => page.locator('.data-grid', { has: page.getByText('Definition', { exact: true }) })
 
-const _nationalClassesSection = (page: Page): Locator =>
-  page.locator('.odp__section', { has: _nationalClassesGrid(page) })
+const _nationalClassesSection = (page: Page): Locator => page.locator('.odp__section', { has: _nationalClassesGrid(page) })
 
-const getNationalClassNameInputs = (page: Page): Locator =>
-  _nationalClassesGrid(page).locator('.data-cell.firstCol input.input-text')
+const getNationalClassNameInputs = (page: Page): Locator => _nationalClassesGrid(page).locator('.data-cell.firstCol input.input-text')
 
 const _commentsBlock = (page: Page): Locator => page.locator('.data-grid.odp__section.description')
 
@@ -80,8 +77,7 @@ const fillComments = async (page: Page, html: string): Promise<void> => {
   await saved
 }
 
-const getCommentsValidationError = (page: Page): Locator =>
-  _commentsBlock(page).locator('.editorWYSIWYG.validation-error')
+const getCommentsValidationError = (page: Page): Locator => _commentsBlock(page).locator('.editorWYSIWYG.validation-error')
 
 const createNewNationalClassification = async (page: Page, name: string): Promise<void> => {
   const inputs = getNationalClassNameInputs(page)
@@ -150,19 +146,11 @@ const fillNationalClassArea = async (page: Page, className: string, value: strin
 
 // 1a forest%
 const fillNationalClassForestPercent = async (page: Page, className: string, value: string): Promise<void> =>
-  _fillOriginalData(
-    page,
-    _tableRow(page, className).locator('td.fra-table__cell:not(.fra-table__divider) input').nth(0),
-    value
-  )
+  _fillOriginalData(page, _tableRow(page, className).locator('td.fra-table__cell:not(.fra-table__divider) input').nth(0), value)
 
 // 1a owl%
 const fillNationalClassOWLPercent = async (page: Page, className: string, value: string): Promise<void> =>
-  _fillOriginalData(
-    page,
-    _tableRow(page, className).locator('td.fra-table__cell:not(.fra-table__divider) input').nth(1),
-    value
-  )
+  _fillOriginalData(page, _tableRow(page, className).locator('td.fra-table__cell:not(.fra-table__divider) input').nth(1), value)
 
 // 1b natural forest%
 const fillNationalClassNaturalForestPercent = async (page: Page, className: string, value: string): Promise<void> =>
@@ -173,16 +161,11 @@ const fillNationalClassPlantationForestPercent = async (page: Page, className: s
   _fillOriginalData(page, _main1bRow(page, className).locator('td.fra-table__cell input').nth(1), value)
 
 // 1b other planted%
-const fillNationalClassOtherPlantedForestPercent = async (
-  page: Page,
-  className: string,
-  value: string
-): Promise<void> =>
+const fillNationalClassOtherPlantedForestPercent = async (page: Page, className: string, value: string): Promise<void> =>
   _fillOriginalData(page, _main1bRow(page, className).locator('td.fra-table__cell input').nth(2), value)
 
 // 1b sub-tables - rendered conditionally
-const getNaturallyRegeneratingTable = (page: Page): Locator =>
-  page.getByTestId(DataTestId.ndpSubTableNaturallyRegenerating)
+const getNaturallyRegeneratingTable = (page: Page): Locator => page.getByTestId(DataTestId.ndpSubTableNaturallyRegenerating)
 
 const getPlantationTable = (page: Page): Locator => page.getByTestId(DataTestId.ndpSubTablePlantation)
 
@@ -191,23 +174,11 @@ const _subTableRow = (page: Page, table: Locator, className: string): Locator =>
 
 // 1b naturally regenerating sub-table: primary forest%
 const fillNationalClassPrimaryForestPercent = async (page: Page, className: string, value: string): Promise<void> =>
-  _fillOriginalData(
-    page,
-    _subTableRow(page, getNaturallyRegeneratingTable(page), className).locator('td.fra-table__cell input'),
-    value
-  )
+  _fillOriginalData(page, _subTableRow(page, getNaturallyRegeneratingTable(page), className).locator('td.fra-table__cell input'), value)
 
 // 1b plantation sub-table: introduced%
-const fillNationalClassPlantationIntroducedPercent = async (
-  page: Page,
-  className: string,
-  value: string
-): Promise<void> =>
-  _fillOriginalData(
-    page,
-    _subTableRow(page, getPlantationTable(page), className).locator('td.fra-table__cell input'),
-    value
-  )
+const fillNationalClassPlantationIntroducedPercent = async (page: Page, className: string, value: string): Promise<void> =>
+  _fillOriginalData(page, _subTableRow(page, getPlantationTable(page), className).locator('td.fra-table__cell input'), value)
 
 const deleteNationalDataPoint = async (page: Page): Promise<void> => {
   const deleted = DOMUtils.waitForResponse(page, ApiEndPoint.CycleData.NationalDataPoint.one(), 'DELETE')

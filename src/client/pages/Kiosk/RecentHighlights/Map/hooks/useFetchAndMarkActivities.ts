@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-
 import axios from 'axios'
-import { Objects } from 'utils/objects'
 
 import { ApiEndPoint } from 'meta/api/endpoint'
 import { KioskActivity } from 'meta/kiosk/activity'
+import { Objects } from 'utils/objects'
 
 type Props = {
   addMarkers: (activities: Array<KioskActivity>) => void

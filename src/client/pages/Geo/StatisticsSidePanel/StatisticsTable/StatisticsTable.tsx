@@ -54,9 +54,7 @@ const StatisticsTable: React.FC<Props> = (props) => {
                     lastCol={j === columns.length - 1}
                     lastRow={i === tableData.length - 1}
                   >
-                    {entry.color && (
-                      <div className="geo-table__layer-legend" style={{ backgroundColor: entry.color }} />
-                    )}
+                    {entry.color && <div className="geo-table__layer-legend" style={{ backgroundColor: entry.color }} />}
                     {`${entry.value} ${units[j]}`}
                   </DataCell>
                 )

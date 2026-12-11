@@ -42,9 +42,7 @@ test.describe('Section tables: 1a - forestArea change triggers net change error 
     ],
   })
 
-  test('NC edits forestArea in table 1a and sees validation error in forest area change navigation', async ({
-    authenticatedPage,
-  }) => {
+  test('NC edits forestArea in table 1a and sees validation error in forest area change navigation', async ({ authenticatedPage }) => {
     const page = authenticatedPage
     const forestAreaChangeNavItem = NavigationUtils.getNavigationSubSectionItem(page, x07ForestAreaChangePath)
 
@@ -90,9 +88,7 @@ test.describe('Section tables: 1a - forestArea change triggers net change error 
 test.describe('Section tables: 1a - negative forestArea and otherWoodedLand', () => {
   test.use({ tableSeeds: [x06ExtentOfForest] })
 
-  test('NC enters negative values in forestArea and otherWoodedLand and sees validation errors', async ({
-    authenticatedPage,
-  }) => {
+  test('NC enters negative values in forestArea and otherWoodedLand and sees validation errors', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await page.goto(x06ExtentOfForestPath)
@@ -140,9 +136,7 @@ test.describe('Section tables: 1a - negative forestArea and otherWoodedLand', ()
 test.describe('Section tables: 1a - forestArea exceeds total land area', () => {
   test.use({ tableSeeds: [x06ExtentOfForest] })
 
-  test('NC enters forestArea exceeding totalLandArea and sees otherLand validation error', async ({
-    authenticatedPage,
-  }) => {
+  test('NC enters forestArea exceeding totalLandArea and sees otherLand validation error', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await page.goto(x06ExtentOfForestPath)
@@ -193,9 +187,7 @@ test.describe('Section tables: 1a - forestArea differs from FRA 2020 reported va
     ],
   })
 
-  test('NC edits forestArea to mismatch FRA 2020 value and sees cross-cycle validation error', async ({
-    authenticatedPage,
-  }) => {
+  test('NC edits forestArea to mismatch FRA 2020 value and sees cross-cycle validation error', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await page.goto(albSectionPath)

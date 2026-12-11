@@ -1,4 +1,5 @@
 import * as Diff from 'diff'
+
 import { Strings } from 'utils/strings'
 
 export const getTextDiffNode = (currentValue: string, newValue: string): HTMLDivElement => {

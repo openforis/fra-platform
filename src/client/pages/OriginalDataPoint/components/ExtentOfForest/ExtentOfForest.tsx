@@ -32,9 +32,7 @@ const ExtentOfForest: React.FC<Props> = (props) => {
 
   const totalArea = Numbers.format(ODPs.calcTotalArea({ originalDataPoint }))
   const totalForestPercentArea = Numbers.format(ODPs.calcTotalFieldArea({ originalDataPoint, field: 'forestPercent' }))
-  const totalOtherWoodedLandPercentArea = Numbers.format(
-    ODPs.calcTotalFieldArea({ originalDataPoint, field: 'otherWoodedLandPercent' })
-  )
+  const totalOtherWoodedLandPercentArea = Numbers.format(ODPs.calcTotalFieldArea({ originalDataPoint, field: 'otherWoodedLandPercent' }))
   const totalLandArea = Numbers.format(ODPs.calcTotalLandArea({ originalDataPoint }))
 
   const displayHistory = useODPDisplayHistory()
@@ -44,17 +42,13 @@ const ExtentOfForest: React.FC<Props> = (props) => {
 
   const tableRef = useRef(null)
 
-  const fileName = `odp-${t(`nationalDataPoint.forestCategoriesLabel${cycleName !== '2020' ? '2025' : ''}`)} ${
-    year ?? ''
-  }`
+  const fileName = `odp-${t(`nationalDataPoint.forestCategoriesLabel${cycleName !== '2020' ? '2025' : ''}`)} ${year ?? ''}`
   return (
     <div className="odp__section">
       {!print && (
         <div className="odp__section-header">
           <ButtonTableExport disabled={year === -1 || year === undefined} filename={fileName} tableRef={tableRef} />
-          <h3 className="subhead">
-            {t(`nationalDataPoint.forestCategoriesLabel${cycleName !== '2020' ? '2025' : ''}`)}
-          </h3>
+          <h3 className="subhead">{t(`nationalDataPoint.forestCategoriesLabel${cycleName !== '2020' ? '2025' : ''}`)}</h3>
           <DefinitionLink anchor="1a" document="tad" title={t('definition.definitionLabel')} />
         </div>
       )}
@@ -86,12 +80,7 @@ const ExtentOfForest: React.FC<Props> = (props) => {
               </tr>
 
               {nationalClasses.map((nationalClass, index) => (
-                <ExtentOfForestRow
-                  key={nationalClass.name}
-                  canEditData={canEditData}
-                  index={index}
-                  originalDataPoint={originalDataPoint}
-                />
+                <ExtentOfForestRow key={nationalClass.name} canEditData={canEditData} index={index} originalDataPoint={originalDataPoint} />
               ))}
 
               <tr>
@@ -100,18 +89,10 @@ const ExtentOfForest: React.FC<Props> = (props) => {
                   {displayHistory ? <DiffText changes={totalsChange?.totalArea} /> : totalArea}
                 </td>
                 <td className="fra-table__calculated-cell">
-                  {displayHistory ? (
-                    <DiffText changes={totalsChange?.totalForestPercentArea} />
-                  ) : (
-                    totalForestPercentArea
-                  )}
+                  {displayHistory ? <DiffText changes={totalsChange?.totalForestPercentArea} /> : totalForestPercentArea}
                 </td>
                 <td className="fra-table__calculated-cell">
-                  {displayHistory ? (
-                    <DiffText changes={totalsChange?.totalOtherWoodedLandPercentArea} />
-                  ) : (
-                    totalOtherWoodedLandPercentArea
-                  )}
+                  {displayHistory ? <DiffText changes={totalsChange?.totalOtherWoodedLandPercentArea} /> : totalOtherWoodedLandPercentArea}
                 </td>
                 <td className="fra-table__calculated-cell">
                   {displayHistory ? <DiffText changes={totalsChange?.totalLandArea} /> : totalLandArea}

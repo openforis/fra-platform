@@ -1,12 +1,11 @@
 import { useMemo } from 'react'
-
 import BigNumber from 'bignumber.js'
 import * as Diff from 'diff'
 import { Change } from 'diff'
-import { Numbers } from 'utils/numbers'
-import { Objects } from 'utils/objects'
 
 import { ODPs } from 'meta/assessment/odps'
+import { Numbers } from 'utils/numbers'
+import { Objects } from 'utils/objects'
 
 import { useLastApprovedOriginalDataPoint } from 'client/store/data/history/hooks/lastApprovedOriginalDataPoint'
 import { useODPDisplayHistory } from 'client/pages/OriginalDataPoint/components/hooks/useODPDisplayHistory'
@@ -38,9 +37,7 @@ export const useNaturalForestPercentAndAreaChange = (props: Props): Returned => 
 
     const canCalculate = !Objects.isEmpty(nationalClass)
 
-    const naturalForestPercentAreaPrev = canCalculate
-      ? ODPs.calculateNationalClassNaturalForestPercentArea(nationalClass)
-      : null
+    const naturalForestPercentAreaPrev = canCalculate ? ODPs.calculateNationalClassNaturalForestPercentArea(nationalClass) : null
 
     const formattedAreaPrev = Numbers.format(naturalForestPercentAreaPrev ?? '')
     const formattedAreaCurrent = Numbers.format(naturalForestPercentAreaCurrent ?? '')
@@ -48,36 +45,22 @@ export const useNaturalForestPercentAndAreaChange = (props: Props): Returned => 
     const naturalForestPercentArea = Diff.diffLines(formattedAreaPrev ?? '', formattedAreaCurrent ?? '')
 
     // forestNaturalForestOfWhichPrimaryForestPercent change
-    const isZeroOrNullPrimaryForestPrev =
-      naturalForestPercentAreaPrev === null || Numbers.eq(naturalForestPercentAreaPrev, 0)
+    const isZeroOrNullPrimaryForestPrev = naturalForestPercentAreaPrev === null || Numbers.eq(naturalForestPercentAreaPrev, 0)
 
-    let naturalForestPercentPrev = isZeroOrNullPrimaryForestPrev
-      ? 0
-      : nationalClass?.forestNaturalForestOfWhichPrimaryForestPercent
+    let naturalForestPercentPrev = isZeroOrNullPrimaryForestPrev ? 0 : nationalClass?.forestNaturalForestOfWhichPrimaryForestPercent
     naturalForestPercentPrev = !canCalculate ? '' : naturalForestPercentPrev // Default to empty string if prev is not present
     const formattedNaturalForestPercentPrev = Numbers.format(naturalForestPercentPrev ?? '', 3)
 
-    const isZeroOrNullPrimaryForestCurrent =
-      naturalForestPercentAreaCurrent === null || Numbers.eq(naturalForestPercentAreaCurrent, 0)
+    const isZeroOrNullPrimaryForestCurrent = naturalForestPercentAreaCurrent === null || Numbers.eq(naturalForestPercentAreaCurrent, 0)
 
-    const naturalForestPercentCurrent = isZeroOrNullPrimaryForestCurrent
-      ? 0
-      : forestNaturalForestOfWhichPrimaryForestPercentCurrent
+    const naturalForestPercentCurrent = isZeroOrNullPrimaryForestCurrent ? 0 : forestNaturalForestOfWhichPrimaryForestPercentCurrent
     const formattedNaturalForestPercentCurrent = Numbers.format(naturalForestPercentCurrent ?? '', 3)
 
-    const naturalForestPercent = Diff.diffLines(
-      formattedNaturalForestPercentPrev ?? '',
-      formattedNaturalForestPercentCurrent ?? ''
-    )
+    const naturalForestPercent = Diff.diffLines(formattedNaturalForestPercentPrev ?? '', formattedNaturalForestPercentCurrent ?? '')
 
     return {
       naturalForestPercent,
       naturalForestPercentArea,
     }
-  }, [
-    displayHistory,
-    forestNaturalForestOfWhichPrimaryForestPercentCurrent,
-    nationalClass,
-    naturalForestPercentAreaCurrent,
-  ])
+  }, [displayHistory, forestNaturalForestOfWhichPrimaryForestPercentCurrent, nationalClass, naturalForestPercentAreaCurrent])
 }

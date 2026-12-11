@@ -5,19 +5,14 @@ import { RecordAssessmentDatas } from 'meta/data/recordDatas'
 import { Objects } from 'utils/objects'
 
 import { parseDescription } from 'server/controller/cycleData/bulkDownload/csvContent/_parsers'
-import {
-  BulkDownloadColType,
-  BulkDownloadGetDatum,
-  BulkDownloadODPCountryData,
-} from 'server/controller/cycleData/bulkDownload/types'
+import { BulkDownloadColType, BulkDownloadGetDatum, BulkDownloadODPCountryData } from 'server/controller/cycleData/bulkDownload/types'
 
 export const getDatumDescription: BulkDownloadGetDatum = (props) => {
   const { countryIso, data, tableName, variableName } = props
 
   const { descriptions } = data
 
-  const value =
-    descriptions?.[countryIso]?.[tableName as SectionName]?.[variableName as CommentableDescriptionName]?.text
+  const value = descriptions?.[countryIso]?.[tableName as SectionName]?.[variableName as CommentableDescriptionName]?.text
 
   return value ? parseDescription(value) : ''
 }

@@ -53,12 +53,7 @@ const Group: React.FC<Props> = (props) => {
 
           {headers.map((header) =>
             sortable ? (
-              <SortableHeader
-                key={header.sortBy}
-                label={header.label}
-                roleName={data.roleName}
-                sortByProperty={header.sortBy}
-              />
+              <SortableHeader key={header.sortBy} label={header.label} roleName={data.roleName} sortByProperty={header.sortBy} />
             ) : (
               <div key={header.sortBy}>{header.label}</div>
             )

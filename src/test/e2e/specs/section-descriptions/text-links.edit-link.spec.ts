@@ -23,8 +23,7 @@ const commentsToggleEditButton = (page: Page, label: string): Locator =>
 const waitForSavedUrl = (page: Page, url: string): Promise<Response> =>
   page.waitForResponse((response) => {
     const request = response.request()
-    const descriptionSaved =
-      response.url().includes(ApiEndPoint.CycleData.Descriptions.many()) && request.method() === 'PUT'
+    const descriptionSaved = response.url().includes(ApiEndPoint.CycleData.Descriptions.many()) && request.method() === 'PUT'
     const savedUrl = request.postData()?.includes(url) === true
 
     return descriptionSaved && savedUrl
@@ -45,9 +44,7 @@ test.describe('Section descriptions: text links - edit link', () => {
     await DescriptionsApi.clear(browser, x12HolderOfManagementRights)
   })
 
-  test('NC changes the URL of a link and sees one link with the new URL, also after reloading the page', async ({
-    authenticatedPage,
-  }) => {
+  test('NC changes the URL of a link and sees one link with the new URL, also after reloading the page', async ({ authenticatedPage }) => {
     const page = authenticatedPage
 
     await page.goto(x12HolderOfManagementRightsPath)

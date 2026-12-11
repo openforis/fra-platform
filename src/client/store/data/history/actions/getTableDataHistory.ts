@@ -7,14 +7,11 @@ import { RecordAssessmentData } from 'meta/data/recordData'
 
 type Props = CycleDataParams & { tableNames: Array<string> }
 
-export const getTableDataHistory = createAsyncThunk<RecordAssessmentData, Props>(
-  'data/history/tableData/get',
-  async (props) => {
-    const { assessmentName, countryIso, cycleName, sectionName, tableNames } = props
+export const getTableDataHistory = createAsyncThunk<RecordAssessmentData, Props>('data/history/tableData/get', async (props) => {
+  const { assessmentName, countryIso, cycleName, sectionName, tableNames } = props
 
-    const params = { assessmentName, countryIso, cycleName, tableNames, sectionName }
-    const { data } = await axios.get(ApiEndPoint.CycleData.Table.tableDataHistory(), { params })
+  const params = { assessmentName, countryIso, cycleName, tableNames, sectionName }
+  const { data } = await axios.get(ApiEndPoint.CycleData.Table.tableDataHistory(), { params })
 
-    return data
-  }
-)
+  return data
+})

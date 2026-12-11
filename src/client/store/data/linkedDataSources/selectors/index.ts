@@ -15,16 +15,9 @@ const getLinkedDataSources = createSelector(
     (_state, assessmentName: AssessmentName) => assessmentName,
     (_state, _assessmentName: AssessmentName, cycleName: CycleName) => cycleName,
     (_state, _assessmentName: AssessmentName, _cycleName: CycleName, countryIso: CountryIso) => countryIso,
-    (
-      _state,
-      _assessmentName: AssessmentName,
-      _cycleName: CycleName,
-      _countryIso: CountryIso,
-      sectionName: SectionName
-    ) => sectionName,
+    (_state, _assessmentName: AssessmentName, _cycleName: CycleName, _countryIso: CountryIso, sectionName: SectionName) => sectionName,
   ],
-  (state, assessmentName, cycleName, countryIso, sectionName) =>
-    state?.[assessmentName]?.[cycleName]?.[countryIso]?.[sectionName]
+  (state, assessmentName, cycleName, countryIso, sectionName) => state?.[assessmentName]?.[cycleName]?.[countryIso]?.[sectionName]
 )
 
 export const LinkedDataSourcesSelectors = {

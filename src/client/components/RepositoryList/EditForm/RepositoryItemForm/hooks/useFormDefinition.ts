@@ -39,10 +39,7 @@ export const useFormDefinition = (
     const initialFile = fileSummary ? [fileSummary] : undefined
     // omit self to avoid inserting folder inside itself when editing folders
     const excludeUuid = formType === FormType.folder ? repositoryItem?.uuid : undefined
-    const folderOptions: Array<Option> = [
-      { label: t('landing.home'), value: '' },
-      ...flattenFolders(items, excludeUuid),
-    ]
+    const folderOptions: Array<Option> = [{ label: t('landing.home'), value: '' }, ...flattenFolders(items, excludeUuid)]
     const isUsed = !Objects.isEmpty(repositoryItem?.usages)
     const disabledWatch: Pick<FieldDefinition, 'watches'> = { watches: { isDisabled: () => isLoadingFileMeta } }
     const disabledWhenUsed: Pick<FieldDefinition, 'watches'> = {

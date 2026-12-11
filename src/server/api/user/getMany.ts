@@ -10,14 +10,7 @@ import Requests from 'server/utils/requests'
 
 export const getMany = async (req: TablePaginatedDataRequest, res: Response): Promise<void> => {
   try {
-    const {
-      countryIso: areaCode,
-      filters: filtersReq,
-      limit: limitReq,
-      offset: offsetReq,
-      orderBy,
-      orderByDirection,
-    } = req.query
+    const { countryIso: areaCode, filters: filtersReq, limit: limitReq, offset: offsetReq, orderBy, orderByDirection } = req.query
     const { assessment, cycle } = req.context
     const countryIso = areaCode as CountryIso
     const filters = TablePaginateds.decodeFilters<UserFilters>(filtersReq)

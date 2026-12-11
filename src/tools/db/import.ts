@@ -62,9 +62,7 @@ const exec = async (): Promise<void> => {
 
           const countries = await CountryRepository.getMany({ assessment, cycle }, t)
           await Promise.all(
-            countries.map(({ countryIso }) =>
-              CountryActivityLogRepository.createMaterializedView({ assessment, cycle, countryIso }, t)
-            )
+            countries.map(({ countryIso }) => CountryActivityLogRepository.createMaterializedView({ assessment, cycle, countryIso }, t))
           )
         })
       )

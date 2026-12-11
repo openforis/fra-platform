@@ -29,8 +29,7 @@ const RepositoryListItem: React.FC<Props> = (props) => {
   return (
     <>
       <Component depth={depth} isCollapsed={isCollapsed} item={item} />
-      {!isCollapsed &&
-        item.children.map((child) => <RepositoryListItem key={child.uuid} depth={depth + 1} item={child} />)}
+      {!isCollapsed && item.children.map((child) => <RepositoryListItem key={child.uuid} depth={depth + 1} item={child} />)}
     </>
   )
 }

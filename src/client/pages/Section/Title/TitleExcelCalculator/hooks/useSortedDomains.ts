@@ -45,8 +45,7 @@ export const useSortedDomains = (): Returned => {
     )
     if (allRawValuesEmpty) overrideColumnAvailable = false
 
-    if (!overrideColumnAvailable && Objects.isEmpty(climaticDomainTableData?.percentOfForestArea2015Default))
-      return defaultDomains
+    if (!overrideColumnAvailable && Objects.isEmpty(climaticDomainTableData?.percentOfForestArea2015Default)) return defaultDomains
 
     const customSort = (domainA: string, domainB: string): number => {
       const getRawValue = (domain: string): number => {

@@ -17,9 +17,7 @@ export const calculateSummary = (props: Props): Returned => {
 
   const summary: Returned = {}
   sectionNames.forEach((sectionName) => {
-    const valid = !ndpValidations.some((nationalDataPointValidation) =>
-      hasSectionError({ nationalDataPointValidation, sectionName })
-    )
+    const valid = !ndpValidations.some((nationalDataPointValidation) => hasSectionError({ nationalDataPointValidation, sectionName }))
     summary[sectionName] = { valid }
   })
 

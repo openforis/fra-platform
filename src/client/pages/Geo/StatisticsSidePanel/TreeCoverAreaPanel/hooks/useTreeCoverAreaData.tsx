@@ -65,8 +65,7 @@ export const useTreeCoverAreaData = (): Returned => {
       const sourceName = t(sourceLabelKey, { hansenPercent })
 
       let sourceBackgroundColor =
-        forestLayersMetadata[sourceKey as ForestKey]?.palette?.[0] ??
-        extraEstimationsMetadata[sourceKey as ExtraEstimation]?.palette?.[0]
+        forestLayersMetadata[sourceKey as ForestKey]?.palette?.[0] ?? extraEstimationsMetadata[sourceKey as ExtraEstimation]?.palette?.[0]
 
       if (sourceKey === ExtraEstimation.CustomRecipe) sourceBackgroundColor = agreementColor
 

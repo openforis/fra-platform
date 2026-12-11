@@ -6,11 +6,7 @@ import { CycleNames } from 'meta/assessment/cycle/names'
 import { TableNames } from 'meta/assessment/table'
 
 import { Timeouts } from 'test/e2e/config/timeouts'
-import {
-  x01ContactPersonsLatest,
-  x01ContactPersonsLatestPath,
-  x01PrintTablesLatestPath,
-} from 'test/e2e/data/sectionTables'
+import { x01ContactPersonsLatest, x01ContactPersonsLatestPath, x01PrintTablesLatestPath } from 'test/e2e/data/sectionTables'
 import { test as countryTest } from 'test/e2e/fixtures/country'
 import { expect, test as tableTest } from 'test/e2e/fixtures/table'
 import { DOMUtils } from 'test/e2e/utils/dom'
@@ -63,9 +59,7 @@ test.describe('Section tables: introduction latest - logged out', () => {
 test.describe('Section tables: introduction latest - print view', () => {
   // The expected year has a value, has to be in the print view
   test.use({
-    tableSeeds: [
-      { ...x01ContactPersonsLatest, values: [{ colName: expectedYear, value: nextYear, variableName: expectedYear }] },
-    ],
+    tableSeeds: [{ ...x01ContactPersonsLatest, values: [{ colName: expectedYear, value: nextYear, variableName: expectedYear }] }],
   })
 
   test('Print view shows no expected year', async ({ authenticatedPage }) => {
@@ -85,10 +79,7 @@ test.describe('Section tables: introduction latest - print view', () => {
 test.describe('Section tables: introduction latest - unpublished', () => {
   test.use({ countrySeed: { countryIso: 'X01', cycleName: CycleNames.latest, status: CountryStatus.editing } })
 
-  test('Logged out user opens the unpublished latest cycle and lands on its last published cycle', async ({
-    country,
-    publicPage,
-  }) => {
+  test('Logged out user opens the unpublished latest cycle and lands on its last published cycle', async ({ country, publicPage }) => {
     const page = publicPage
     expect(country.props.status).toBe(CountryStatus.editing)
 

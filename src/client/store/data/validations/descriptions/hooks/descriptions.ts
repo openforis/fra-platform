@@ -33,12 +33,6 @@ export const useDataSourceValidations = (props: DataSourceValidationsProps): Dat
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
 
   return useAppSelector((state) => {
-    return DescriptionValidationSelectors.getDataSourceValidations(
-      state,
-      assessmentName,
-      cycleName,
-      countryIso,
-      sectionName
-    )
+    return DescriptionValidationSelectors.getDataSourceValidations(state, assessmentName, cycleName, countryIso, sectionName)
   })
 }

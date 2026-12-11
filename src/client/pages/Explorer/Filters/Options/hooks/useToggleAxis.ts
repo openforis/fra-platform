@@ -23,9 +23,7 @@ const _toggleAxis = (props: Props): AxisSelection => {
   // If selecting overflows the axis (max. 2), keep the type that would be removed
   const toSwitch = !alreadySelected && currentSelection[axis].length === 2 ? currentSelection[axis].slice(1) : []
 
-  const newAxis = alreadySelected
-    ? currentSelection[axis].filter((v) => v !== axisType)
-    : [...currentSelection[axis].slice(0, 1), axisType]
+  const newAxis = alreadySelected ? currentSelection[axis].filter((v) => v !== axisType) : [...currentSelection[axis].slice(0, 1), axisType]
 
   // Deselect the type from the other axis to avoid X and Y selected at the same time
   const cleanedOther = currentSelection[otherAxis].filter((v) => v !== axisType)

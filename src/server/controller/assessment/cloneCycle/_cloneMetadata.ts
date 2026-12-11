@@ -18,10 +18,7 @@ export const cloneMetadata = async (props: CloneProps, client: BaseProtocol): Pr
   // clone metadata
   const sections = await SectionRedisRepository.getMany({ assessment, cycle: cycleSource }, client)
   const sectionNames = sections.flatMap((section) => section.subSections.map((subSection) => subSection.props.name))
-  const metadata = await SectionRedisRepository.getManyMetadata(
-    { assessment, cycle: cycleSource, sectionNames },
-    client
-  )
+  const metadata = await SectionRedisRepository.getManyMetadata({ assessment, cycle: cycleSource, sectionNames }, client)
 
   const tableSections: Array<TableSection> = []
   const tables: Array<Table> = []

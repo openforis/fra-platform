@@ -27,9 +27,7 @@ export const useFetchNewLayerOption = (
       if (layerOptionValue === undefined) {
         if (layerOptionKey === 'gteTreeCoverPercent') {
           const gteTreeCoverPercent = layer.options.gteTreeCoverPercent.at(0)
-          dispatch(
-            LayersActions.setOptionsProperty({ layerKey, key: 'gteTreeCoverPercent', value: gteTreeCoverPercent })
-          )
+          dispatch(LayersActions.setOptionsProperty({ layerKey, key: 'gteTreeCoverPercent', value: gteTreeCoverPercent }))
         }
         return
       }
@@ -46,16 +44,6 @@ export const useFetchNewLayerOption = (
     },
     // Ignore opacity changes:
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      countryIso,
-      dispatch,
-      layer,
-      layerKey,
-      layerOptionKey,
-      layerOptionValue,
-      layerState?.cache,
-      layerState?.selected,
-      sectionKey,
-    ]
+    [countryIso, dispatch, layer, layerKey, layerOptionKey, layerOptionValue, layerState?.cache, layerState?.selected, sectionKey]
   )
 }

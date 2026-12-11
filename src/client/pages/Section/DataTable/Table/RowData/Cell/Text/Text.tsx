@@ -19,14 +19,7 @@ const Text: React.FC<PropsCell> = (props) => {
   const { inputPlaceholder } = col.props
 
   return (
-    <Component
-      disabled={disabled}
-      onChange={onChange}
-      onPaste={onPaste}
-      placeholder={t(inputPlaceholder)}
-      resize={resize}
-      value={value}
-    />
+    <Component disabled={disabled} onChange={onChange} onPaste={onPaste} placeholder={t(inputPlaceholder)} resize={resize} value={value} />
   )
 }
 

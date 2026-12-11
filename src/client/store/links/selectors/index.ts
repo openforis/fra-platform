@@ -14,8 +14,7 @@ const _getVerificationData = createSelector(
     _getState,
     (_state: RootState, assessmentName: AssessmentName) => assessmentName,
     (_state: RootState, _assessmentName: AssessmentName, cycleName: CycleName) => cycleName,
-    (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, countryKey: LinksCountryKey) =>
-      countryKey,
+    (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, countryKey: LinksCountryKey) => countryKey,
   ],
   (state, assessmentName, cycleName, countryKey) => state?.[assessmentName]?.[cycleName]?.[countryKey]
 )

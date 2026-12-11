@@ -1,10 +1,9 @@
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { AssessmentName } from 'meta/assessment/assessment'
 import { CycleName } from 'meta/assessment/cycle'
 import { TableName } from 'meta/assessment/table'
 import { RecordAssessmentData } from 'meta/data/recordData'
+import { Objects } from 'utils/objects'
 
 import { getTableData } from './getTableData'
 

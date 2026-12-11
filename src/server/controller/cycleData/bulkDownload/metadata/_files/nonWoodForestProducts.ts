@@ -2,11 +2,7 @@ import { CycleNames } from 'meta/assessment/cycle/names'
 import { TableNames } from 'meta/assessment/table'
 
 import { BulkDownloadFileFactory } from 'server/controller/cycleData/bulkDownload/metadata/_types'
-import {
-  BulkDownloadColNode,
-  BulkDownloadDatumType,
-  BulkDownloadRow,
-} from 'server/controller/cycleData/bulkDownload/types'
+import { BulkDownloadColNode, BulkDownloadDatumType, BulkDownloadRow } from 'server/controller/cycleData/bulkDownload/types'
 
 const toTitleCase = (str: string): string => {
   return str

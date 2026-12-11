@@ -1,5 +1,4 @@
 import { RefObject, useCallback } from 'react'
-
 import * as d3 from 'd3'
 
 import { Charts } from 'client/pages/Section/DataTable/Chart/charts'

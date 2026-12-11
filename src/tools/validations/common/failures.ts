@@ -9,9 +9,7 @@ const throwIfFailed = (toolName: string, failures: Array<Failure>): void => {
 
   const summary = failures
     .map<string>(({ assessmentName, countryIso, cycleName, error }) => {
-      const scope = Objects.isEmpty(countryIso)
-        ? `${assessmentName}/${cycleName}`
-        : `${assessmentName}/${cycleName}/${countryIso}`
+      const scope = Objects.isEmpty(countryIso) ? `${assessmentName}/${cycleName}` : `${assessmentName}/${cycleName}/${countryIso}`
 
       return `- ${scope}: ${_getErrorMessage(error)}`
     })

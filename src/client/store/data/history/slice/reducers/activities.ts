@@ -1,11 +1,8 @@
 import { ActionReducerMapBuilder } from '@reduxjs/toolkit'
+
 import { Objects } from 'utils/objects'
 
-import {
-  resetActivities,
-  toggleActivities,
-  toggleActivitiesCompareItem,
-} from 'client/store/data/history/actions/activities'
+import { resetActivities, toggleActivities, toggleActivitiesCompareItem } from 'client/store/data/history/actions/activities'
 import { HistoryState } from 'client/store/data/history/state'
 
 export const activitiesReducer = (builder: ActionReducerMapBuilder<HistoryState>) => {

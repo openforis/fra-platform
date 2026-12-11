@@ -34,8 +34,7 @@ export const useRedirect = (props: Props): Returned => {
   const isDifferentUser = Boolean(invitationData && user && user.uuid !== invitationData.user.uuid)
   const noInvitation = hasInvitationUuid && ((loaded && Objects.isEmpty(invitationData)) || Boolean(error))
   const alreadyAccepted = loaded && Boolean(invitationData?.userInvitation.acceptedAt)
-  const invitationExpired =
-    loaded && Boolean(invitationData && UserInvitations.isExpired(invitationData.userInvitation))
+  const invitationExpired = loaded && Boolean(invitationData && UserInvitations.isExpired(invitationData.userInvitation))
 
   // Main redirect logic for edge cases (e.g. wrong user, already accepted, etc)
   useEffect(() => {

@@ -34,10 +34,7 @@ export const updateDataSources = async (props: Props, client: BaseProtocol = DB)
   const { countryIso, dataSources, uuid } = nationalDataPoint
 
   await client.tx(async (t) => {
-    await DescriptionRepository.upsert(
-      { assessment, countryIso, cycle, name, sectionName, sectionUuid: uuid, value: dataSources },
-      t
-    )
+    await DescriptionRepository.upsert({ assessment, countryIso, cycle, name, sectionName, sectionUuid: uuid, value: dataSources }, t)
 
     const activityLog: ActivityLogNDPUpdate = {
       target: nationalDataPoint,
@@ -46,10 +43,7 @@ export const updateDataSources = async (props: Props, client: BaseProtocol = DB)
       countryIso,
       user,
     }
-    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog(
-      { activityLog, assessment, cycle },
-      t
-    )
+    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
 
     await CountryService.updateLastEdit({ assessment, cycle, country, user, lastEditOdp: true, lastUpdateTimestamp }, t)
   })

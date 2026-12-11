@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { NodeValue } from 'meta/assessment/node'
+import { Objects } from 'utils/objects'
 
 import { GenerateValuesField } from 'client/pages/Section/DataTable/GenerateValues/field'
 
@@ -12,11 +11,7 @@ export enum Method {
 }
 
 export const Methods = {
-  isValid: (props: {
-    data?: Record<string, Record<string, NodeValue>>
-    method: Method
-    fields: Array<GenerateValuesField>
-  }): boolean => {
+  isValid: (props: { data?: Record<string, Record<string, NodeValue>>; method: Method; fields: Array<GenerateValuesField> }): boolean => {
     const { data, fields, method } = props
     const fieldsSelected = fields.filter((field) => field.selected === true)
 

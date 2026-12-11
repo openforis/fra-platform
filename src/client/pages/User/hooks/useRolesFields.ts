@@ -38,10 +38,7 @@ export const useRolesFields = (props: PropsFormDefinition): Returned => {
   const isTargetUserAdmin = Users.isAdministrator(targetUser)
   const isAdmin = Users.isAdministrator(user)
   const isRfp = Users.isRegionalFocalPoint(user, countryIso, cycle)
-  const userRoles = useMemo<Array<UserRole>>(
-    () => Users.getCycleRoles({ cycle, user: targetUser }),
-    [cycle, targetUser]
-  )
+  const userRoles = useMemo<Array<UserRole>>(() => Users.getCycleRoles({ cycle, user: targetUser }), [cycle, targetUser])
 
   return useMemo<Returned>(() => {
     if (Objects.isNil(targetUser)) return []
@@ -59,8 +56,7 @@ export const useRolesFields = (props: PropsFormDefinition): Returned => {
       return isAdminPage && isAdmin
     }
 
-    const rfpCanDisableTarget =
-      isRfp && rfpDisableableRoles.includes(Users.getRole(targetUser, countryIso, cycle)?.role)
+    const rfpCanDisableTarget = isRfp && rfpDisableableRoles.includes(Users.getRole(targetUser, countryIso, cycle)?.role)
     const shouldShowDisabledCheckbox = (): boolean => (isAdminPage && isAdmin) || rfpCanDisableTarget
     const isSelfWatch: WatchCallback<UserEditCountryForm, boolean> = (_props) => {
       return String(targetUser.id) === String(user.id)

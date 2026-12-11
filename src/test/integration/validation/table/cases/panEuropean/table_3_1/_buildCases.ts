@@ -12,9 +12,7 @@ const tableName = 'table_3_1'
 const colName = '_of_which_of_natural_losses'
 
 const exceedsFellingsTotal = (maxValue: string): TableValidationTestCase['expected'] => ({
-  messages: [
-    { key: 'generalValidation.valueNotGreaterThan', name: ValidatorName.notGreaterThan, params: { maxValue } },
-  ],
+  messages: [{ key: 'generalValidation.valueNotGreaterThan', name: ValidatorName.notGreaterThan, params: { maxValue } }],
   valid: false,
 })
 

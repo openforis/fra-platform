@@ -5,10 +5,9 @@ import { useIsPrintRoute } from 'client/hooks/routes'
 
 import useResize from './hooks/useResize'
 
-type Props = Pick<
-  TextareaHTMLAttributes<HTMLTextAreaElement>,
-  'disabled' | 'onChange' | 'onPaste' | 'placeholder' | 'rows' | 'value'
-> & { maxHeight?: number }
+type Props = Pick<TextareaHTMLAttributes<HTMLTextAreaElement>, 'disabled' | 'onChange' | 'onPaste' | 'placeholder' | 'rows' | 'value'> & {
+  maxHeight?: number
+}
 
 const TextArea = forwardRef<HTMLTextAreaElement, Props>((props, outerRef) => {
   const { disabled, maxHeight, onChange, onPaste, placeholder, rows = 1, value } = props

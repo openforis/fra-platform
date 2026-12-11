@@ -14,8 +14,7 @@ export const getSectionMetadata = createSelector(
     _getState,
     (_state: RootState, assessmentName: AssessmentName): string => assessmentName,
     (_state: RootState, _assessmentName: AssessmentName, cycleName: CycleName): string => cycleName,
-    (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, sectionName: string): string =>
-      sectionName,
+    (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, sectionName: string): string => sectionName,
   ],
   (metadata, assessmentName, cycleName, sectionName) => metadata?.[assessmentName]?.[cycleName]?.[sectionName]
 )

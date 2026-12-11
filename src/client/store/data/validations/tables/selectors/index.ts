@@ -25,13 +25,7 @@ const _getCountryTableValidations = createSelector(
 const getValidations = createSelector(
   [
     _getCountryTableValidations,
-    (
-      _state: RootState,
-      _assessmentName: AssessmentName,
-      _cycleName: CycleName,
-      _countryIso: CountryIso,
-      tableName: TableName
-    ) => tableName,
+    (_state: RootState, _assessmentName: AssessmentName, _cycleName: CycleName, _countryIso: CountryIso, tableName: TableName) => tableName,
   ],
   (countryTableValidations, tableName) => countryTableValidations?.[tableName] ?? {}
 )

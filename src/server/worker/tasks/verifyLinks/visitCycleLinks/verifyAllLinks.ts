@@ -90,9 +90,8 @@ export const verifyAllLinks = async (props: Props, client: BaseProtocol = DB): P
       })
     )
 
-    const linksToVisit = countryLinks.flatMap<LinkToVisit>(
-      ({ descriptionLinksToVisit, nationalDataPointLinksToVisit }) =>
-        descriptionLinksToVisit.concat(nationalDataPointLinksToVisit)
+    const linksToVisit = countryLinks.flatMap<LinkToVisit>(({ descriptionLinksToVisit, nationalDataPointLinksToVisit }) =>
+      descriptionLinksToVisit.concat(nationalDataPointLinksToVisit)
     )
     const mergedLinks = mergeLinks({ linksToVisit })
     const linkVisits = await visitLinks(filterLinks({ approvedLinks, linksToVisit: mergedLinks }))

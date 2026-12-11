@@ -22,8 +22,7 @@ const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   variableName,
 })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(category, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(category, raws[index]))
 
 const exceedsForest = (parentValue: number, categoriesSum: number): NodeValueValidationMessage => ({
   key: 'generalValidation.sumSubCategoriesExceedParent',
@@ -61,20 +60,14 @@ export const buildForestCategoryCases = (props: Props): Array<TableValidationTes
     // Only the cell under test being empty skips the validation, the other category is summed as it is
     {
       cell,
-      data: [
-        datum('forest', '1000'),
-        ...categories.map((category) => datum(category, category === variableName ? '' : '2000')),
-      ],
+      data: [datum('forest', '1000'), ...categories.map((category) => datum(category, category === variableName ? '' : '2000'))],
       expected: undefined,
       name: `${sumNotGreaterThanForest}: empty ${variableName} is valid`,
     },
     // A cell of 0 counts as reported, so the sum is checked instead of skipped
     {
       cell,
-      data: [
-        datum('forest', '1000'),
-        ...categories.map((category) => datum(category, category === variableName ? '0' : '1002')),
-      ],
+      data: [datum('forest', '1000'), ...categories.map((category) => datum(category, category === variableName ? '0' : '1002'))],
       expected: { messages: [exceedsForest(1000, 1002)], valid: false },
       name: `${sumNotGreaterThanForest}: ${variableName} of 0 with the other category over the forest is invalid`,
     },

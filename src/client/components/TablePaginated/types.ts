@@ -68,8 +68,9 @@ type MultiSelectFilter = BaseTablePaginatedFilter<TablePaginatedFilterType.MULTI
   options: Array<MultiSelectItem>
 }
 
-export type TablePaginatedFilter<FilterType extends TablePaginatedFilterType> =
-  FilterType extends TablePaginatedFilterType.MULTI_SELECT ? MultiSelectFilter : BaseTablePaginatedFilter<FilterType>
+export type TablePaginatedFilter<FilterType extends TablePaginatedFilterType> = FilterType extends TablePaginatedFilterType.MULTI_SELECT
+  ? MultiSelectFilter
+  : BaseTablePaginatedFilter<FilterType>
 
 export type TablePaginatedSkeleton = {
   baseColor: string

@@ -11,13 +11,9 @@ export const useGeoBurnedAreaMODIS = (): BurnedAreaModis => useAppSelector(GeoSt
 
 export const useGeoStatistics = (): GeoStatisticsState => useAppSelector(GeoStatisticsSelectors.getStatistics)
 
-export const useGeoExtraEstimation = (
-  sectionKey: LayerSectionKey,
-  extraEstimation: ExtraEstimation
-): ExtraEstimationState | undefined =>
+export const useGeoExtraEstimation = (sectionKey: LayerSectionKey, extraEstimation: ExtraEstimation): ExtraEstimationState | undefined =>
   useAppSelector((state) => GeoStatisticsSelectors.getExtraEstimation(state, sectionKey, extraEstimation))
 
 export const useGeoFra1aLandArea = (): number | undefined => useAppSelector(GeoStatisticsSelectors.getFra1aLandArea)
 
-export const useGeoProtectedAreas = (): Partial<ProtectedAreaEstimations> =>
-  useAppSelector(GeoStatisticsSelectors.getProtectedAreas)
+export const useGeoProtectedAreas = (): Partial<ProtectedAreaEstimations> => useAppSelector(GeoStatisticsSelectors.getProtectedAreas)

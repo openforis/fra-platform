@@ -9,8 +9,7 @@ import { User } from 'meta/user/user'
 const countryIso = 'ATL' as CountryIso
 const cycleUuid = '123-XXX-123'
 
-const getUserInfo = (countryIso: CountryIso, role: RoleName): User =>
-  ({ id: 1, roles: [{ countryIso, role, cycleUuid }] }) as User
+const getUserInfo = (countryIso: CountryIso, role: RoleName): User => ({ id: 1, roles: [{ countryIso, role, cycleUuid }] }) as User
 
 const getCountry = (countryIso: CountryIso, status: CountryStatus): Country =>
   ({ countryIso, props: { status }, lastEdit: new Date().toString() }) as Country

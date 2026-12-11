@@ -19,8 +19,6 @@ test.describe('Explorer: row labels', () => {
     await ExplorerUtils.selectFilters(page, countryName)
 
     const grid = ExplorerUtils.grid(page)
-    await expect(grid.getByTestId(DataTestId.explorerPrimaryYHeader).filter({ hasText: countryName })).toHaveCount(
-      variableCount
-    )
+    await expect(grid.getByTestId(DataTestId.explorerPrimaryYHeader).filter({ hasText: countryName })).toHaveCount(variableCount)
   })
 })

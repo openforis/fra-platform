@@ -9,18 +9,7 @@ const tableName = 'table_3_4'
 const colName = 'name_of_service_product'
 const variableName = 'total'
 const cell = { colName, tableName, variableName }
-const services: Array<VariableName> = [
-  '_10th',
-  '_09th',
-  '_08th',
-  '_07th',
-  '_06th',
-  '_05th',
-  '_04th',
-  '_03rd',
-  '_02nd',
-  '_01st',
-]
+const services: Array<VariableName> = ['_10th', '_09th', '_08th', '_07th', '_06th', '_05th', '_04th', '_03rd', '_02nd', '_01st']
 
 const datum = (name: VariableName, raw: string, col = colName): NodeUpdate => ({
   colName: col,

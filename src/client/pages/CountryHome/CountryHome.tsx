@@ -22,9 +22,7 @@ const CountryHome: React.FC = () => {
             return <Route key={path} element={React.createElement(component, {})} path={`${path}/*`} />
           })}
 
-          {sections.length > 0 && (
-            <Route element={<Navigate replace to={sections.at(0).route.path.relative} />} index />
-          )}
+          {sections.length > 0 && <Route element={<Navigate replace to={sections.at(0).route.path.relative} />} index />}
         </Routes>
       </div>
     </>

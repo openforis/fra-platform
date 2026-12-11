@@ -45,14 +45,7 @@ const ButtonGridExport: React.FC<Props> = (props) => {
   return (
     <Flex gap="4">
       <Button disabled={isDisabled} iconName={IconName.hitDown} label="XLSX" onClick={onExcelClick} size={size} />
-      <CSVLink
-        asyncOnClick
-        className={csvClassName}
-        data={data}
-        filename={csvFilename}
-        onClick={onCsvClick}
-        target="_blank"
-      >
+      <CSVLink asyncOnClick className={csvClassName} data={data} filename={csvFilename} onClick={onCsvClick} target="_blank">
         <Icon name={IconName.hitDown} />
         CSV
       </CSVLink>

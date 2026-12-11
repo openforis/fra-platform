@@ -67,8 +67,7 @@ export const useDependencies = (props: Props): Returned => {
       tableSection.tables.forEach((table) => {
         const { name: tableName } = table.props
         const withOdp =
-          tableName === TableNames.extentOfForest ||
-          (tableName === TableNames.forestCharacteristics && forestCharacteristicsUseOdp)
+          tableName === TableNames.extentOfForest || (tableName === TableNames.forestCharacteristics && forestCharacteristicsUseOdp)
 
         internal.tableNames.add(tableName)
         if (withOdp) {

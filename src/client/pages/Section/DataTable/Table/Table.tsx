@@ -1,6 +1,5 @@
 import './Table.scss'
 import React, { useRef } from 'react'
-
 import classNames from 'classnames'
 
 import { AssessmentName } from 'meta/assessment/assessment'
@@ -59,19 +58,11 @@ const Table: React.FC<Props> = (props) => {
   return (
     <div className={classNames('table-grid-container', { 'secondary-table': secondary })}>
       <div className="table-grid-actions">
-        {!print && (
-          <ButtonGridExport filename={`${sectionAnchor ? `${sectionAnchor} ` : ''}${name}`} gridRef={gridRef} />
-        )}
+        {!print && <ButtonGridExport filename={`${sectionAnchor ? `${sectionAnchor} ` : ''}${name}`} gridRef={gridRef} />}
         <ButtonCopyValues gridRef={gridRef} table={table} />
         {canClearData && <ButtonTableClear disabled={disabled} sectionName={sectionName} table={table} />}
       </div>
-      <DataGrid
-        ref={gridRef}
-        className="table-grid"
-        gridTemplateColumns={gridTemplateColumns}
-        id={tableId}
-        withActions={withActions}
-      >
+      <DataGrid ref={gridRef} className="table-grid" gridTemplateColumns={gridTemplateColumns} id={tableId} withActions={withActions}>
         {rowsHeader.map((row, rowIndex) => (
           <React.Fragment key={row.uuid}>
             {row.cols.map((col, colIndex) => {

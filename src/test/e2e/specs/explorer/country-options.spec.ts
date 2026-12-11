@@ -34,11 +34,7 @@ test.describe('Explorer: country options', () => {
     await _showIso3(page)
 
     const grid = ExplorerUtils.grid(page)
-    await expect(grid.getByTestId(DataTestId.explorerYTitleHeader)).toHaveText([
-      'Countries / Areas',
-      'ISO3 Code',
-      'FRA Variable',
-    ])
+    await expect(grid.getByTestId(DataTestId.explorerYTitleHeader)).toHaveText(['Countries / Areas', 'ISO3 Code', 'FRA Variable'])
     const countryOptions = grid.getByTestId(DataTestId.explorerCountryOption)
     await expect(countryOptions).toHaveCount(variableCount)
     await expect(countryOptions.first()).toHaveText(countryIso)

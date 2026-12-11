@@ -25,8 +25,7 @@ const extentOfForestPath = SectionUtils.path({ countryIso, sectionName: SectionN
 
 const seededYear = 2015
 const otherYear = 2016
-const ndpPath = (year: number): string =>
-  SectionUtils.ndpPath({ countryIso, sectionName: SectionNames.extentOfForest, year })
+const ndpPath = (year: number): string => SectionUtils.ndpPath({ countryIso, sectionName: SectionNames.extentOfForest, year })
 const className = 'Forest land'
 
 const areaCell = 'td.fra-table__cell.fra-table__divider.validation-error'
@@ -57,10 +56,7 @@ test.describe('National data point: year', () => {
       await NdpApi.removeIfExists(authenticatedPage, movedSeed)
     })
 
-    test('NC changes the year of an invalid national data point and the error stays', async ({
-      authenticatedPage,
-      ndp,
-    }) => {
+    test('NC changes the year of an invalid national data point and the error stays', async ({ authenticatedPage, ndp }) => {
       const page = authenticatedPage
       expect(ndp.id).toBeTruthy()
 

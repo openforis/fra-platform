@@ -1,13 +1,12 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { AssessmentName } from 'meta/assessment/assessment'
 import { Cols } from 'meta/assessment/cols'
 import { Row, RowType } from 'meta/assessment/row'
 import { Table, TableNames } from 'meta/assessment/table'
+import { Objects } from 'utils/objects'
 
 import { useCountry } from 'client/store/area/hooks/country'
 import { useCycle } from 'client/store/meta/hooks/cycles'
@@ -46,9 +45,7 @@ export const useParsedTable = (props: Props): Returned => {
   const odpYears = useOriginalDataPointYearsWithHistory({ assessmentName, table: _table })
   const showOriginalDatapoints = useShowOriginalDatapoints()
   const showODP1a = _table.props.name === TableNames.extentOfForest && showOriginalDatapoints
-  const showODP1b =
-    _table.props.name === TableNames.forestCharacteristics &&
-    country?.props?.forestCharacteristics?.useOriginalDataPoint
+  const showODP1b = _table.props.name === TableNames.forestCharacteristics && country?.props?.forestCharacteristics?.useOriginalDataPoint
   const showODP = showODP1a || showODP1b
 
   return useMemo<Returned>(() => {

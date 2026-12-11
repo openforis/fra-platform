@@ -1,5 +1,4 @@
 import { RefObject, useLayoutEffect } from 'react'
-
 import * as d3 from 'd3'
 
 import { useIsPrintRoute } from 'client/hooks/routes'

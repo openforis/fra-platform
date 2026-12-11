@@ -31,9 +31,7 @@ const VariablesSelect: React.FC<PropsDataSourceComponent> = (props) => {
     onChange(dataSource, 'variables', value)
   }
 
-  return (
-    <Select disabled={disabled} isMulti onChange={_onChange} options={options} toggleAll value={dataSource.variables} />
-  )
+  return <Select disabled={disabled} isMulti onChange={_onChange} options={options} toggleAll value={dataSource.variables} />
 }
 
 const Variables: React.FC<PropsDataSourceComponent> = (props) => {

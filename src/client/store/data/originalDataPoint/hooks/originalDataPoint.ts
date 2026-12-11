@@ -28,8 +28,7 @@ export const useOriginalDataPoint = (): OriginalDataPoint => {
   return originalDataPoint ?? originalDataPointTemplate
 }
 
-export const useIsOriginalDataPointUpdating = (): boolean =>
-  useAppSelector(OriginalDataPointSelectors.isOriginalDataPointUpdating)
+export const useIsOriginalDataPointUpdating = (): boolean => useAppSelector(OriginalDataPointSelectors.isOriginalDataPointUpdating)
 
 export const useOriginalDataPointReservedYears = (): Array<ODPReservedYear> =>
   useAppSelector(OriginalDataPointSelectors.getOriginalDataPointReservedYears)

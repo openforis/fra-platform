@@ -15,16 +15,13 @@ type Props = CountryParams & {
   tableNames: Array<TableName>
 }
 
-export const getValidations = createAsyncThunk<void, Props, ThunkApiConfig>(
-  'validations/tables/get',
-  async (props, { dispatch }) => {
-    const { assessmentName, countryIso, cycleName, sectionName, tableNames } = props
-    const params = { assessmentName, countryIso, cycleName, sectionName, tableNames }
+export const getValidations = createAsyncThunk<void, Props, ThunkApiConfig>('validations/tables/get', async (props, { dispatch }) => {
+  const { assessmentName, countryIso, cycleName, sectionName, tableNames } = props
+  const params = { assessmentName, countryIso, cycleName, sectionName, tableNames }
 
-    const { data } = await axios.get<RecordTableValidationsState>(ApiEndPoint.CycleData.Validations.tableData(), {
-      params,
-    })
+  const { data } = await axios.get<RecordTableValidationsState>(ApiEndPoint.CycleData.Validations.tableData(), {
+    params,
+  })
 
-    dispatch(setNodeValueValidations({ assessmentName, cycleName, countryIso, tableValidations: data }))
-  }
-)
+  dispatch(setNodeValueValidations({ assessmentName, cycleName, countryIso, tableValidations: data }))
+})

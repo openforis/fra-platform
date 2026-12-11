@@ -1,8 +1,7 @@
 import { CSSProperties, useMemo } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { Table } from 'meta/assessment/table'
+import { Objects } from 'utils/objects'
 
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { ColHeader } from 'client/pages/Section/DataTable/Table/types'

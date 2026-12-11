@@ -26,9 +26,7 @@ test.describe('Section descriptions: data sources - failure', () => {
     await DescriptionsApi.clear(browser, x13GrowingStock)
   })
 
-  test('NC creates a data source with invalid links, fixes the reference and removes the data source', async ({
-    authenticatedPage,
-  }) => {
+  test('NC creates a data source with invalid links, fixes the reference and removes the data source', async ({ authenticatedPage }) => {
     // Each step opens its own page, like each test did, so its waits only see its own requests
     const context = authenticatedPage.context()
 

@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { Table, TableProps } from 'meta/assessment/table'
 import { UUID } from 'meta/uuid/uuid'
+import { Objects } from 'utils/objects'
 
 import { RowAdapter, RowDB } from 'server/db/repository/adapter/row'
 

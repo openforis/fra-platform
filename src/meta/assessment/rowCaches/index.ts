@@ -3,6 +3,5 @@ import { TableName } from 'meta/assessment/table'
 import { VariableName } from 'meta/assessment/variable'
 
 export const RowCaches = {
-  getKey: (props: { tableName: TableName; variableName: VariableName }): RowCacheKey =>
-    `${props.tableName}_${props.variableName}`,
+  getKey: (props: { tableName: TableName; variableName: VariableName }): RowCacheKey => `${props.tableName}_${props.variableName}`,
 }

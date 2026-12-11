@@ -14,7 +14,5 @@ export const refreshViews = async (props: Props, client: BaseProtocol = DB): Pro
   const { assessment, cycle } = props
   const tables = await TableRepository.getMany({ assessment, cycle }, client)
 
-  await Promise.all(
-    tables.map(async (table) => DataRepository.createOrReplaceTableDataView({ assessment, cycle, table }))
-  )
+  await Promise.all(tables.map(async (table) => DataRepository.createOrReplaceTableDataView({ assessment, cycle, table })))
 }

@@ -1,12 +1,6 @@
 import { ODPNationalClass } from 'meta/assessment/originalDataPoint'
 
-import {
-  calcTotalArea,
-  calcTotalFieldArea,
-  calcTotalLandArea,
-  calcTotalSubFieldArea,
-  calcTotalSubSubFieldArea,
-} from '../calc'
+import { calcTotalArea, calcTotalFieldArea, calcTotalLandArea, calcTotalSubFieldArea, calcTotalSubSubFieldArea } from '../calc'
 import { testsCalcTotalArea } from './testCalcTotalArea'
 import { testsCalcTotalSubSubFieldArea } from './testCalcTotalSubSubFieldArea'
 import { testsCalcTotalFieldArea } from './testsCalcTotalFieldArea'

@@ -6,12 +6,8 @@ import { acceptableAsDecimal, acceptNextDecimal } from './decimal'
 import { acceptableAsInteger, acceptNextInteger } from './integer'
 import { acceptNextSelectOption } from './select'
 
-const sanitizerFnByType: Record<
-  string,
-  (value: Value, valuePrev: Value, options?: Array<ColSelectOption>, precision?: number) => Value
-> = {
-  [ColType.decimal]: (value, valuePrev, _options, precision) =>
-    acceptNextDecimal(value as string, valuePrev as string, precision),
+const sanitizerFnByType: Record<string, (value: Value, valuePrev: Value, options?: Array<ColSelectOption>, precision?: number) => Value> = {
+  [ColType.decimal]: (value, valuePrev, _options, precision) => acceptNextDecimal(value as string, valuePrev as string, precision),
   [ColType.integer]: acceptNextInteger,
   [ColType.select]: acceptNextSelectOption,
 }

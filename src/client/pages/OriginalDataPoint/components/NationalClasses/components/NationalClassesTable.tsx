@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 
 import { OriginalDataPoint } from 'meta/assessment/originalDataPoint'
 
-import { useIsPrintRoute } from 'client/hooks/routes'
 import { useCycleRouteParams } from 'client/hooks/routeParams'
+import { useIsPrintRoute } from 'client/hooks/routes'
 import { DataCell, DataGrid } from 'client/components/DataGrid'
 import NationalClass from 'client/pages/OriginalDataPoint/components/NationalClasses/components/NationalClass'
 import { useIsEditODPEnabled } from 'client/pages/OriginalDataPoint/hooks/useIsEditODPEnabled'
@@ -34,9 +34,7 @@ export const NationalClassesTable = (props: Props) => {
         </DataCell>
       )}
 
-      <DataCell header>
-        {t(`nationalDataPoint.${cycleName !== '2020' ? 'nationalClassifications' : 'nationalClass'}`)}
-      </DataCell>
+      <DataCell header>{t(`nationalDataPoint.${cycleName !== '2020' ? 'nationalClassifications' : 'nationalClass'}`)}</DataCell>
       <DataCell header lastCol>
         {t('nationalDataPoint.definition')}
       </DataCell>

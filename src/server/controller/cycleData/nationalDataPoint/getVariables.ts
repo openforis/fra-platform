@@ -74,8 +74,6 @@ export const getVariables = (props: { cycle: Cycle; sectionName?: string }): Arr
 // Find given variable from ODPVariables
 export const isODPVariable = (cycle: Cycle, variable: VariableCache): boolean => {
   return getVariables({ cycle }).some((odpVariable) => {
-    return ['tableName', 'variableName'].every(
-      (key) => variable[key as keyof VariableCache] === odpVariable[key as keyof Variable]
-    )
+    return ['tableName', 'variableName'].every((key) => variable[key as keyof VariableCache] === odpVariable[key as keyof Variable])
   })
 }

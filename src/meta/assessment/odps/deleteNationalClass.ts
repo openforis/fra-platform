@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { OriginalDataPoint } from 'meta/assessment/originalDataPoint'
+import { Objects } from 'utils/objects'
 
 import { calculateValues } from './calc'
 

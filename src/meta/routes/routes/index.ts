@@ -1,10 +1,4 @@
-import {
-  Admin,
-  AdminCollaborators,
-  AdminCountries,
-  AdminInvitations,
-  AdminLinks,
-} from 'meta/routes/routes/_routes/admin'
+import { Admin, AdminCollaborators, AdminCountries, AdminInvitations, AdminLinks } from 'meta/routes/routes/_routes/admin'
 import { Assessment } from 'meta/routes/routes/_routes/assessment'
 import {
   Country,

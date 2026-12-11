@@ -24,10 +24,7 @@ const comment = 'Please check the area of this class'
 test.describe('Message center: review comments - NDP national class', () => {
   test.use({ ndpSeeds: [{ countryIso, nationalClasses: [nationalClass], year: seededYear }] })
 
-  test('Admin adds a comment to a national class and still sees it after reloading the page', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('Admin adds a comment to a national class and still sees it after reloading the page', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
     expect(ndp.id).toBeTruthy()
 
@@ -66,10 +63,7 @@ test.describe('Message center: review comments - NDP national class', () => {
     })
   })
 
-  test('Admin deletes their comment and still sees it marked as deleted after reloading the page', async ({
-    authenticatedPage,
-    ndp,
-  }) => {
+  test('Admin deletes their comment and still sees it marked as deleted after reloading the page', async ({ authenticatedPage, ndp }) => {
     const page = authenticatedPage
 
     const reviewButton = NDPDomUtils.getNationalClassReviewButton(page)

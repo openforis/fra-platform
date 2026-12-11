@@ -35,10 +35,7 @@ type Props = {
 const name = CommentableDescriptionName.dataSources
 const sectionName = SectionNames.nationalDataPoint
 
-export const remove = async (
-  props: Props,
-  client: BaseProtocol = DB
-): Promise<Pick<OriginalDataPoint, 'uuid' | 'year'>> => {
+export const remove = async (props: Props, client: BaseProtocol = DB): Promise<Pick<OriginalDataPoint, 'uuid' | 'year'>> => {
   const { assessment, country, cycle, originalDataPoint, socketId, user } = props
   const assessmentName = assessment.props.name
   const cycleName = cycle.name
@@ -47,10 +44,7 @@ export const remove = async (
   const deletedNationalDataPoint = await client.tx(async (t) => {
     const [deletedNationalDataPoint] = await Promise.all([
       OriginalDataPointRepository.remove({ assessment, cycle, originalDataPoint }, t),
-      DescriptionRepository.remove(
-        { assessment, countryIso, cycle, name, sectionName, sectionUuid: originalDataPoint.uuid },
-        t
-      ),
+      DescriptionRepository.remove({ assessment, countryIso, cycle, name, sectionName, sectionUuid: originalDataPoint.uuid }, t),
     ])
 
     const keyPrefix = Topics.getOdpReviewTopicKeyPrefix(originalDataPoint.id)
@@ -64,10 +58,7 @@ export const remove = async (
       countryIso,
       user,
     }
-    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog(
-      { assessment, cycle, activityLog },
-      t
-    )
+    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog({ assessment, cycle, activityLog }, t)
 
     const socketProps = { assessmentName, cycleName, countryIso }
     SocketServer.emitToCountryRooms(

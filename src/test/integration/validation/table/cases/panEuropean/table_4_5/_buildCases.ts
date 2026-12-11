@@ -38,8 +38,7 @@ export const buildCases = (props: Props): Array<TableValidationTestCase> => {
   const cell = { colName, tableName, variableName }
   const equalToSum = `${ValidatorName.equalToSum} (${variableName})`
   const datum = (raw: string, col = colName): NodeUpdate => ({ ...cell, colName: col, value: { raw } })
-  const data = (raws: Array<string>): Array<NodeUpdate> =>
-    categories.map((category, index) => datum(raws[index], category))
+  const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(raws[index], category))
 
   return [
     // Nothing reported yet is valid

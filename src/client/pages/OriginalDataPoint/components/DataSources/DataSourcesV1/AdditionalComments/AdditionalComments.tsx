@@ -34,11 +34,7 @@ const AdditionalComments: React.FC<Props> = (props: Props) => {
       </DataCell>
       <DataCell dataTestId={DataTestId.ndpDataSourcesV1AdditionalComments} lastCol lastRow>
         {displayHistory ? (
-          <ODPDiffText
-            className="input-text disabled"
-            originalDataPoint={originalDataPoint}
-            path={['dataSources', '0', 'comments']}
-          />
+          <ODPDiffText className="input-text disabled" originalDataPoint={originalDataPoint} path={['dataSources', '0', 'comments']} />
         ) : (
           <TextArea disabled={disabled} onChange={onChange} value={dataSource?.comments ?? ''} />
         )}

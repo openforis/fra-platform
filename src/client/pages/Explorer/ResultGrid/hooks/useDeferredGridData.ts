@@ -29,11 +29,7 @@ type Returned = {
 }
 
 export const useDeferredGridData = (): Returned => {
-  const {
-    cellsExportAlways: rawCellsExportAlways,
-    cellsExportAlwaysAxis: rawCellsExportAlwaysAxis,
-    extraCols,
-  } = useCellsExportAlways()
+  const { cellsExportAlways: rawCellsExportAlways, cellsExportAlwaysAxis: rawCellsExportAlwaysAxis, extraCols } = useCellsExportAlways()
 
   const cellsExportAlways = useDeferredValue(rawCellsExportAlways)
   const cellsExportAlwaysAxis = useDeferredValue(rawCellsExportAlwaysAxis)

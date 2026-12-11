@@ -1,9 +1,6 @@
 import { TableNames } from 'meta/assessment/table'
 
-export const CustomDataView: Record<
-  string,
-  (schemaCycle: string, schemaAssessment: string, tableName: string) => string
-> = {
+export const CustomDataView: Record<string, (schemaCycle: string, schemaAssessment: string, tableName: string) => string> = {
   [TableNames.extentOfForest]: (schemaCycle: string, schemaAssessment: string, tableName: string) => `
       create or replace view ${schemaCycle}.${tableName} as
         with eof as (select n.country_iso,

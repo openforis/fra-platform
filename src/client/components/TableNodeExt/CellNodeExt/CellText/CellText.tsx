@@ -10,13 +10,7 @@ import { CellProps } from '../CellProps'
 const CellText: React.FC<CellProps<NodeExtCell<NodeExtCellType.text>>> = (props) => {
   const { disabled, nodeExt, onChange } = props
 
-  return (
-    <TextInput
-      disabled={disabled}
-      onChange={(event): void => onChange(event.target.value)}
-      value={nodeExt?.value?.raw ?? null}
-    />
-  )
+  return <TextInput disabled={disabled} onChange={(event): void => onChange(event.target.value)} value={nodeExt?.value?.raw ?? null} />
 }
 
 export default CellText

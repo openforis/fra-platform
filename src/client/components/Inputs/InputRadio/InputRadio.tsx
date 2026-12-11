@@ -5,17 +5,7 @@ type Props = Pick<InputHTMLAttributes<HTMLInputElement>, 'checked' | 'disabled' 
 const InputRadio = forwardRef<HTMLInputElement, Props>((props, outerRef) => {
   const { checked, disabled, id, onChange, value } = props
 
-  return (
-    <input
-      ref={outerRef}
-      checked={checked}
-      disabled={disabled}
-      id={id}
-      onChange={onChange}
-      type="radio"
-      value={value}
-    />
-  )
+  return <input ref={outerRef} checked={checked} disabled={disabled} id={id} onChange={onChange} type="radio" value={value} />
 })
 
 export default InputRadio

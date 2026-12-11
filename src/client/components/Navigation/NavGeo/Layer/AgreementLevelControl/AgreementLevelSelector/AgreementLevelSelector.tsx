@@ -1,6 +1,5 @@
 import './AgreementLevelSelector.scss'
 import React from 'react'
-
 import classNames from 'classnames'
 
 import { Layer } from 'meta/geo/layer/layer'

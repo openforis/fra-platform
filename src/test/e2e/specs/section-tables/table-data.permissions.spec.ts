@@ -32,9 +32,7 @@ const _getTableData = async (page: Page, countryISOs: Array<CountryIso>): Promis
 test.describe('Section tables: table data - permissions', () => {
   test.use({ userSeed: { assessmentName, countryIso, cycleName, role: RoleName.NATIONAL_CORRESPONDENT } })
 
-  test('NC gets the table data of their country and is rejected when another country is added', async ({
-    userPage,
-  }) => {
+  test('NC gets the table data of their country and is rejected when another country is added', async ({ userPage }) => {
     const page = userPage
 
     // Passes on the NC role, or on X01 being published while introduction.latest.spec.ts runs

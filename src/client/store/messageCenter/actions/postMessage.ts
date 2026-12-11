@@ -11,9 +11,6 @@ type Params = CycleDataParams & {
   type: MessageTopicType
 }
 
-export const postMessage = createAsyncThunk<void, Params>(
-  'messageCenter/topicMessage/post',
-  async ({ message, ...params }) => {
-    await axios.post(ApiEndPoint.MessageCenter.topicMessage(), { message }, { params })
-  }
-)
+export const postMessage = createAsyncThunk<void, Params>('messageCenter/topicMessage/post', async ({ message, ...params }) => {
+  await axios.post(ApiEndPoint.MessageCenter.topicMessage(), { message }, { params })
+})

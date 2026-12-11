@@ -20,8 +20,7 @@ const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   variableName,
 })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  categories.map((category, index) => datum(category, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => categories.map((category, index) => datum(category, raws[index]))
 
 const otherLand = (raw: string): NodeUpdate => ({
   colName,
@@ -59,10 +58,7 @@ export const buildCases = (props: Props): Array<TableValidationTestCase> => {
     // An empty cell is still invalid when the other categories already exceed the other land
     {
       cell,
-      data: [
-        otherLand('5000'),
-        ...categories.map((category) => datum(category, category === variableName ? '' : '2000')),
-      ],
+      data: [otherLand('5000'), ...categories.map((category) => datum(category, category === variableName ? '' : '2000'))],
       expected: exceedsOtherLand,
       name: `${subCategory}: empty ${variableName} with the other categories over the other land is invalid`,
     },
@@ -89,19 +85,13 @@ export const buildCases = (props: Props): Array<TableValidationTestCase> => {
     // The check allows one unit of tolerance
     {
       cell,
-      data: [
-        otherLand('5000'),
-        ...categories.map((category) => datum(category, category === variableName ? '1001' : '1000')),
-      ],
+      data: [otherLand('5000'), ...categories.map((category) => datum(category, category === variableName ? '1001' : '1000'))],
       expected: undefined,
       name: `${subCategory}: sum one unit over the other land is valid`,
     },
     {
       cell,
-      data: [
-        otherLand('5000'),
-        ...categories.map((category) => datum(category, category === variableName ? '1002' : '1000')),
-      ],
+      data: [otherLand('5000'), ...categories.map((category) => datum(category, category === variableName ? '1002' : '1000'))],
       expected: exceedsOtherLand,
       name: `${subCategory}: sum over the other land is invalid`,
     },

@@ -13,11 +13,9 @@ const getDescriptionBlock = (page: Page, title: string): Locator =>
     .first()
     .locator('xpath=ancestor::*[contains(@class, "data-grid") and contains(@class, "description")][1]')
 
-const getDescriptionEditor = (page: Page, title: string): Locator =>
-  getDescriptionBlock(page, title).locator('.jodit-wysiwyg')
+const getDescriptionEditor = (page: Page, title: string): Locator => getDescriptionBlock(page, title).locator('.jodit-wysiwyg')
 
-const getDescriptionValidationError = (page: Page, title: string): Locator =>
-  getDescriptionBlock(page, title).locator('.validation-error')
+const getDescriptionValidationError = (page: Page, title: string): Locator => getDescriptionBlock(page, title).locator('.validation-error')
 
 const getDescriptionToggleEditButton = (page: Page, title: string, name: string): Locator =>
   getDescriptionBlock(page, title).locator('button:visible', { hasText: name })

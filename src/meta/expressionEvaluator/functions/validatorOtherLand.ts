@@ -12,8 +12,7 @@ export const validatorOtherLand: ExpressionFunction<Context> = {
   minArity: 2,
   executor: () => {
     return (otherLand?: string, totalLandArea?: string): NodeValueValidation => {
-      const valid =
-        Objects.isEmpty(otherLand) || Objects.isEmpty(totalLandArea) || Numbers.greaterThanOrEqualTo(otherLand, 0)
+      const valid = Objects.isEmpty(otherLand) || Objects.isEmpty(totalLandArea) || Numbers.greaterThanOrEqualTo(otherLand, 0)
       const messages: Array<NodeValueValidationMessage> = valid
         ? undefined
         : [{ name: ValidatorName.otherLand, key: 'extentOfForest.fedAreasExceedTotalLandArea' }]

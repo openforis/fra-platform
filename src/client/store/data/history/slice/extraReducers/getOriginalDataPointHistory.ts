@@ -1,4 +1,5 @@
 import { ActionReducerMapBuilder } from '@reduxjs/toolkit'
+
 import { Objects } from 'utils/objects'
 
 import { getOriginalDataPointHistory } from 'client/store/data/history/actions/getOriginalDataPointHistory'

@@ -50,13 +50,11 @@ export const CycleData = {
     dataSources: (): string => apiPath('cycle-data', 'national-data-points', 'national-data-point', 'data-sources'),
     description: (): string => apiPath('cycle-data', 'national-data-points', 'national-data-point', 'description'),
     originalData: (): string => apiPath('cycle-data', 'national-data-points', 'national-data-point', 'original-data'),
-    nationalClasses: (): string =>
-      apiPath('cycle-data', 'national-data-points', 'national-data-point', 'national-classes'),
+    nationalClasses: (): string => apiPath('cycle-data', 'national-data-points', 'national-data-point', 'national-classes'),
     nationalClass: (): string => apiPath('cycle-data', 'national-data-points', 'national-data-point', 'national-class'),
     year: (): string => apiPath('cycle-data', 'national-data-points', 'national-data-point', 'year'),
 
-    copyNationalClasses: (): string =>
-      apiPath('cycle-data', 'national-data-points', 'national-data-point', 'copy-national-classes'),
+    copyNationalClasses: (): string => apiPath('cycle-data', 'national-data-points', 'national-data-point', 'copy-national-classes'),
 
     // Table Data (1a, 1b)
     reservedYears: (): string => apiPath('cycle-data', 'national-data-points', 'reserved-years'),

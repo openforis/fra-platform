@@ -38,20 +38,14 @@ export type ActivityLogInvitationAccept = ActivityLog<
   ActivityLogMessage.invitationAccept
 >
 
-export type ActivityLogInvitationAdd = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.invitationAdd>,
-  ActivityLogMessage.invitationAdd
->
+export type ActivityLogInvitationAdd = ActivityLog<ActivityLogTarget<ActivityLogMessage.invitationAdd>, ActivityLogMessage.invitationAdd>
 
 export type ActivityLogInvitationRemove = ActivityLog<
   ActivityLogTarget<ActivityLogMessage.invitationRemove>,
   ActivityLogMessage.invitationRemove
 >
 
-export type ActivityLogUserUpdate = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.userUpdate>,
-  ActivityLogMessage.userUpdate
->
+export type ActivityLogUserUpdate = ActivityLog<ActivityLogTarget<ActivityLogMessage.userUpdate>, ActivityLogMessage.userUpdate>
 
 export type ActivityLogUserRoleDeleteRole = ActivityLog<
   ActivityLogTarget<ActivityLogMessage.userRoleDeleteRole>,
@@ -83,12 +77,6 @@ export type ActivityLogUserPasswordChange = ActivityLog<
   ActivityLogMessage.userPasswordChange
 >
 
-export type ActivityLogUserRemove = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.userRemove>,
-  ActivityLogMessage.userRemove
->
+export type ActivityLogUserRemove = ActivityLog<ActivityLogTarget<ActivityLogMessage.userRemove>, ActivityLogMessage.userRemove>
 
-export type ActivityLogUsersMerge = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.usersMerge>,
-  ActivityLogMessage.usersMerge
->
+export type ActivityLogUsersMerge = ActivityLog<ActivityLogTarget<ActivityLogMessage.usersMerge>, ActivityLogMessage.usersMerge>

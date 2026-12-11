@@ -78,11 +78,7 @@ const ForestCharacteristicsPlantation: React.FC<Props> = (props) => {
             <tr>
               <th className="fra-table__header-cell-left">{t('nationalDataPoint.total')}</th>
               <th className="fra-table__calculated-cell fra-table__divider">
-                {displayHistory ? (
-                  <DiffText changes={totalsChange?.totalForestPlantationPercentArea} />
-                ) : (
-                  totalForestPlantationPercentArea
-                )}
+                {displayHistory ? <DiffText changes={totalsChange?.totalForestPlantationPercentArea} /> : totalForestPlantationPercentArea}
               </th>
               <td className="fra-table__calculated-cell">
                 {displayHistory ? (

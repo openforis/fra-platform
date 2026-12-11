@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { User } from 'meta/user/user'
+import { Objects } from 'utils/objects'
 
 import { UserRoleAdapter, UserRoleDB } from 'server/db/repository/adapter/userRole'
 

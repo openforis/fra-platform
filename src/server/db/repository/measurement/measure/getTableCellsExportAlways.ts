@@ -42,10 +42,7 @@ export const getTableCellsExportAlways = async (
 
   return cellsExportAlways.map(({ columnName, variableName }) => {
     return {
-      [Measures.variableNameToMeasureName(tableName, variableName)]: Dimensions.columnNameToDimensionName(
-        tableName,
-        columnName
-      ),
+      [Measures.variableNameToMeasureName(tableName, variableName)]: Dimensions.columnNameToDimensionName(tableName, columnName),
     }
   })
 }

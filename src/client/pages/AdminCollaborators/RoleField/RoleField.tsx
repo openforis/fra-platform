@@ -1,7 +1,6 @@
 import './RoleField.scss'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-
 import { TFunction } from 'i18next'
 
 import { Areas } from 'meta/area/areas'
@@ -24,9 +23,7 @@ const _getAllRoles = (props: Props): Array<{ countryIso: CountryIso }> => {
 }
 
 const _getRoleLabel = (countryIso: CountryIso, roleName: RoleName, t: TFunction): string => {
-  return roleName === RoleName.ADMINISTRATOR
-    ? t(Users.getI18nRoleLabelKey(RoleName.ADMINISTRATOR))
-    : t(Areas.getTranslationKey(countryIso))
+  return roleName === RoleName.ADMINISTRATOR ? t(Users.getI18nRoleLabelKey(RoleName.ADMINISTRATOR)) : t(Areas.getTranslationKey(countryIso))
 }
 
 const RoleField: React.FC<Props> = (props: Props) => {
@@ -41,11 +38,7 @@ const RoleField: React.FC<Props> = (props: Props) => {
   const tooltipContent = allItems.map(({ countryIso }) => _getRoleLabel(countryIso, roleName, t)).join(', ')
 
   return (
-    <div
-      className="admin-user-management__role-field"
-      data-tooltip-content={tooltipContent}
-      data-tooltip-id={TooltipId.info}
-    >
+    <div className="admin-user-management__role-field" data-tooltip-content={tooltipContent} data-tooltip-id={TooltipId.info}>
       {firstThreeItems.map(({ countryIso }) => (
         <span key={`${userSummary.uuid}-${countryIso}`}>{_getRoleLabel(countryIso, roleName, t)}</span>
       ))}

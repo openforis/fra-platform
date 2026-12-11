@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { Country } from 'meta/area/country'
+import { Objects } from 'utils/objects'
 
 import { useCountries } from 'client/store/area/hooks/countries'
 
@@ -40,9 +39,7 @@ export const useHandleCountryChange = (props: Props): Returned => {
   const findMatchingCountry = useCallback(
     (callingCode: string): Country | undefined => {
       // In case of duplicate codes
-      const priorityMatch = countries.find(
-        (country) => country.callingCode === callingCode && priorityList.includes(country.countryIso)
-      )
+      const priorityMatch = countries.find((country) => country.callingCode === callingCode && priorityList.includes(country.countryIso))
 
       return priorityMatch ?? countries.find((country) => country.callingCode === callingCode)
     },

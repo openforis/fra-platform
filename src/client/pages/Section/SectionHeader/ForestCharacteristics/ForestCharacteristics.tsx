@@ -42,9 +42,7 @@ const ForestCharacteristics: React.FC = () => {
           disabled={!editEnabled || updatingCountry}
           inverse={useOriginalDataPoint}
           label={
-            useOriginalDataPoint
-              ? t('forestCharacteristics.dontUseOriginalDataPoints')
-              : t('forestCharacteristics.useOriginalDataPoints')
+            useOriginalDataPoint ? t('forestCharacteristics.dontUseOriginalDataPoints') : t('forestCharacteristics.useOriginalDataPoints')
           }
           onClick={(): void => {
             dispatch(AreaActions.updateCountryProp({ assessmentName, cycleName, countryIso, sectionName, countryProp }))

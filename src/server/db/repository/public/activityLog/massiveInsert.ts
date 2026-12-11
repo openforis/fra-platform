@@ -11,15 +11,7 @@ export const massiveInsert = (props: Props, client: BaseProtocol = DB): Promise<
   const { activityLogs } = props
 
   const pgp = pgPromise()
-  const columns = [
-    'assessment_uuid',
-    'cycle_uuid',
-    'country_iso',
-    'section',
-    'message',
-    { name: 'target', cast: 'jsonb' },
-    'user_id',
-  ]
+  const columns = ['assessment_uuid', 'cycle_uuid', 'country_iso', 'section', 'message', { name: 'target', cast: 'jsonb' }, 'user_id']
   const table = { table: 'activity_log', schema: 'public' }
   const cs = new pgp.helpers.ColumnSet(columns, { table })
 

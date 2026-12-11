@@ -5,10 +5,7 @@ import { Cycle } from 'meta/assessment/cycle'
 
 import { BaseProtocol, DB } from 'server/db/db'
 import { excludeFoldersClause } from 'server/db/repository/assessmentCycle/countryActivityLog/_common/select'
-import {
-  activitiesLastEdit,
-  activitiesLastEditOdpData,
-} from 'server/db/repository/assessmentCycle/countrySummary/_lastEditActivities'
+import { activitiesLastEdit, activitiesLastEditOdpData } from 'server/db/repository/assessmentCycle/countrySummary/_lastEditActivities'
 import { Schemas } from 'server/db/schemas'
 
 type Props = {

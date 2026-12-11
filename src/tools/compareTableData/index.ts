@@ -164,13 +164,7 @@ const exec = async (): Promise<void> => {
   )
 
   await cluster.task(
-    async ({
-      data: { countryIso, sectionName },
-      page,
-    }: {
-      page: Page
-      data: { countryIso: CountryIso; sectionName: string }
-    }) => {
+    async ({ data: { countryIso, sectionName }, page }: { page: Page; data: { countryIso: CountryIso; sectionName: string } }) => {
       const processed = countryIsos.findIndex((c) => c === countryIso) + 1
       const count = countryIsos.length
       Logger.debug(`Processing ${countryIso} (${processed}/${count}) ${sectionName}`)

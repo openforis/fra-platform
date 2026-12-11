@@ -19,8 +19,7 @@ const subclasses: Array<ColName> = [
 
 const datum = (raw: string | null, col = colName): NodeUpdate => ({ ...cell, colName: col, value: { raw } })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  subclasses.map((subclass, index) => datum(raws[index], subclass))
+const data = (raws: Array<string>): Array<NodeUpdate> => subclasses.map((subclass, index) => datum(raws[index], subclass))
 
 const semiNatural = (raw: string): NodeUpdate => ({
   colName: 'semi_natural',
@@ -79,10 +78,7 @@ export const forest1990: Array<TableValidationTestCase> = [
   // One empty subclass skips the validation even when the other four add up to 600 instead of the 1000 semi natural forest
   ...subclasses.map<TableValidationTestCase>((emptySubclass) => ({
     cell,
-    data: [
-      semiNatural('1000'),
-      ...subclasses.map((subclass) => datum(subclass === emptySubclass ? null : '150', subclass)),
-    ],
+    data: [semiNatural('1000'), ...subclasses.map((subclass) => datum(subclass === emptySubclass ? null : '150', subclass))],
     expected: undefined,
     name: `${ValidatorName.sumSubCategoriesNotEqualToParent}: empty ${emptySubclass} is valid`,
   })),

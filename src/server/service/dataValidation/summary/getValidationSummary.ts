@@ -22,18 +22,15 @@ type Props = {
 export const getValidationSummary = async (props: Props): Promise<ValidationSummary> => {
   const { assessment, countryIso, cycle } = props
   const sections = await SectionRedisRepository.getMany({ assessment, cycle })
-  const sectionNames = sections.flatMap(
-    (section) => section.subSections?.map((subSection) => subSection.props.name) ?? []
-  )
-  const [country, descriptionValidations, nationalDataPointValidations, ndpYears, sectionsMetadata, tableValidations] =
-    await Promise.all([
-      AreaRedisRepository.getOneCountry({ assessment, countryIso, cycle }),
-      DescriptionValidationRedisRepository.getValidations({ assessment, countryIso, cycle, sectionNames }),
-      NationalDataPointValidationRedisRepository.getValidations({ assessment, countryIso, cycle }),
-      DataRedisRepository.getODPYears({ assessment, countryIso, cycle }),
-      SectionRedisRepository.getManyMetadata({ assessment, cycle }),
-      TableValidationRedisRepository.getValidations({ assessment, countryIso, cycle }),
-    ])
+  const sectionNames = sections.flatMap((section) => section.subSections?.map((subSection) => subSection.props.name) ?? [])
+  const [country, descriptionValidations, nationalDataPointValidations, ndpYears, sectionsMetadata, tableValidations] = await Promise.all([
+    AreaRedisRepository.getOneCountry({ assessment, countryIso, cycle }),
+    DescriptionValidationRedisRepository.getValidations({ assessment, countryIso, cycle, sectionNames }),
+    NationalDataPointValidationRedisRepository.getValidations({ assessment, countryIso, cycle }),
+    DataRedisRepository.getODPYears({ assessment, countryIso, cycle }),
+    SectionRedisRepository.getManyMetadata({ assessment, cycle }),
+    TableValidationRedisRepository.getValidations({ assessment, countryIso, cycle }),
+  ])
 
   const hasNationalDataPointData = ndpYears.length > 0
   const forestCharacteristicsUseOriginalDataPoint = Boolean(country?.props?.forestCharacteristics?.useOriginalDataPoint)

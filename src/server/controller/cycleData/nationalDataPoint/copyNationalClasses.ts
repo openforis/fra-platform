@@ -42,12 +42,10 @@ export const copyNationalClasses = async (props: Props, client: BaseProtocol = D
       cycle,
       originalDataPoint: {
         ...originalDataPoint,
-        nationalClasses: targetOriginalDataPoint.nationalClasses.map(
-          ({ area: _, uuid: __, ...nationalClass }: ODPNationalClass) => ({
-            ...nationalClass,
-            uuid: UUIDs.getUuid(),
-          })
-        ),
+        nationalClasses: targetOriginalDataPoint.nationalClasses.map(({ area: _, uuid: __, ...nationalClass }: ODPNationalClass) => ({
+          ...nationalClass,
+          uuid: UUIDs.getUuid(),
+        })),
       },
     }
 
@@ -60,20 +58,14 @@ export const copyNationalClasses = async (props: Props, client: BaseProtocol = D
       countryIso,
       user,
     }
-    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog(
-      { activityLog, assessment, cycle },
-      t
-    )
+    const { time: lastUpdateTimestamp } = await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
 
     await CountryService.updateLastEdit({ assessment, cycle, country, user, lastEditOdp: true, lastUpdateTimestamp }, t)
 
     // Note: When copying one or more national classes,
     // we must update the dependent nodes of the original data point.
     // The new value for copied original data for each national class is always null or undefined, as we don't copy values.
-    await updateOriginalDataPointDependentNodes(
-      { assessment, cycle, country, originalDataPoint: updatedOriginalDataPoint, user },
-      t
-    )
+    await updateOriginalDataPointDependentNodes({ assessment, cycle, country, originalDataPoint: updatedOriginalDataPoint, user }, t)
 
     return updatedOriginalDataPoint
   })

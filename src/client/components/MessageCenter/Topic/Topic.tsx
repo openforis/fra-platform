@@ -157,12 +157,7 @@ const Topic: React.FC<TopicProps> = (props) => {
         {!topic.loading &&
           !Objects.isEmpty(topic.messages) &&
           topic.messages.map((message) => (
-            <Message
-              key={message.id}
-              deleteFunc={deleteMessage}
-              isMine={Number(message.userId) === Number(user.id)}
-              message={message}
-            />
+            <Message key={message.id} deleteFunc={deleteMessage} isMine={Number(message.userId) === Number(user.id)} message={message} />
           ))}
         {!topic.loading && Objects.isEmpty(topic.messages) && (
           <div className="topic__no-comments">

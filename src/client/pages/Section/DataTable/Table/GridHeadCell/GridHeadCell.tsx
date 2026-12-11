@@ -34,15 +34,7 @@ const GridHeadCell: React.FC<GridHeadCellProps> = (props) => {
   }
 
   return (
-    <DataCell
-      key={col.uuid}
-      className={className}
-      firstCol={firstCol}
-      gridColumn={gridColumn}
-      gridRow={gridRow}
-      header
-      lastCol={lastCol}
-    >
+    <DataCell key={col.uuid} className={className} firstCol={firstCol} gridColumn={gridColumn} gridRow={gridRow} header lastCol={lastCol}>
       {Cols.getLabel({ cycle, col, t })}
       <ButtonSort col={col} onSort={onSort} sortState={sortState} />
     </DataCell>

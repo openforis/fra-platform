@@ -12,11 +12,7 @@ type Props = {
 
 const tableName = TableNames.forestOwnership
 const colName = '1990'
-const subCategories: Array<VariableName> = [
-  'of_which_by_individuals',
-  'of_which_by_private_businesses',
-  'of_which_by_communities',
-]
+const subCategories: Array<VariableName> = ['of_which_by_individuals', 'of_which_by_private_businesses', 'of_which_by_communities']
 
 const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   colName,
@@ -25,8 +21,7 @@ const datum = (variableName: VariableName, raw: string): NodeUpdate => ({
   variableName,
 })
 
-const data = (raws: Array<string>): Array<NodeUpdate> =>
-  subCategories.map((subCategory, index) => datum(subCategory, raws[index]))
+const data = (raws: Array<string>): Array<NodeUpdate> => subCategories.map((subCategory, index) => datum(subCategory, raws[index]))
 
 const mustBeLessThanPrivateOwnership: NodeValueValidationMessage = {
   key: 'generalValidation.mustBeLessThanPrivateOwnership',

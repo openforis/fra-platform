@@ -1,12 +1,11 @@
-import type { RowsMetadata } from 'tools/migrations/steps/steps/metadata/dashboard/utils'
-import { getTable } from 'tools/migrations/steps/steps/metadata/dashboard/utils'
-import { unit } from 'tools/migrations/steps/steps/metadata/dashboard/utils/unit'
-
 import { Cycle } from 'meta/assessment/cycle'
 import { TableNames } from 'meta/assessment/table'
 import { ChartColor } from 'meta/chart/color'
 import { DashboardBarChart } from 'meta/dashboard/barChart'
 import { DashboardItemType } from 'meta/dashboard/item'
+import type { RowsMetadata } from 'tools/migrations/steps/steps/metadata/dashboard/utils'
+import { getTable } from 'tools/migrations/steps/steps/metadata/dashboard/utils'
+import { unit } from 'tools/migrations/steps/steps/metadata/dashboard/utils/unit'
 
 const cols: Record<string, Array<string>> = {
   '2020': ['1990', '2000', '2010', '2020'],

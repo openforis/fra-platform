@@ -1,9 +1,8 @@
 import { useEffect } from 'react'
 
-import { Objects } from 'utils/objects'
-
 import { CountryIso } from 'meta/area/countryIso'
 import { SectionName } from 'meta/assessment/section'
+import { Objects } from 'utils/objects'
 
 import { HistoryActions } from 'client/store/data/history/actions'
 import { useHistoryLastApprovedIsActive } from 'client/store/data/history/hooks/lastApproved'

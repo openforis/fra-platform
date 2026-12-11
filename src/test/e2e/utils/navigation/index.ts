@@ -7,8 +7,7 @@ import { Timeouts } from 'test/e2e/config/timeouts'
 
 import { DOMUtils } from '../dom'
 
-const getNavigationSubSectionItem = (page: Page, path: string): Locator =>
-  page.locator(`.nav-section__item[href="${path}"]`)
+const getNavigationSubSectionItem = (page: Page, path: string): Locator => page.locator(`.nav-section__item[href="${path}"]`)
 
 const _expectErrorIndicator = async (locator: Locator, visible: boolean): Promise<void> => {
   const indicator = locator.locator('.validation-error-indicator')

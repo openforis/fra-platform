@@ -5,10 +5,7 @@ import { Objects } from 'utils/objects'
 
 import { BulkDownloadDatumType, CSVValue } from 'server/controller/cycleData/bulkDownload/types'
 
-export const parseValue = (
-  value: string | Array<string>,
-  datumType: BulkDownloadDatumType = BulkDownloadDatumType.number
-): CSVValue => {
+export const parseValue = (value: string | Array<string>, datumType: BulkDownloadDatumType = BulkDownloadDatumType.number): CSVValue => {
   let parsedValue = ''
   if (!Objects.isEmpty(value)) {
     parsedValue = datumType === 'strings' ? (value as Array<string>).join(', ') : (value as string)

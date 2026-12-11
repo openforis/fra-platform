@@ -1,7 +1,7 @@
 import { ActionReducerMapBuilder } from '@reduxjs/toolkit'
-import { Objects } from 'utils/objects'
 
 import { CommentableDescriptionName } from 'meta/assessment/descriptionValue'
+import { Objects } from 'utils/objects'
 
 import { deleteDataSource } from 'client/store/data/descriptions/actions/deleteDataSource'
 import { DescriptionsState } from 'client/store/data/descriptions/state'

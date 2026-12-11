@@ -3,10 +3,7 @@ import React from 'react'
 
 import { CommentableDescriptionName, CommentableDescriptionValue } from 'meta/assessment/descriptionValue'
 
-import {
-  useAreDescriptionsFetched,
-  useCommentableDescriptionValue,
-} from 'client/store/data/descriptions/hooks/descriptions'
+import { useAreDescriptionsFetched, useCommentableDescriptionValue } from 'client/store/data/descriptions/hooks/descriptions'
 import { useHistoryLastApprovedIsActive } from 'client/store/data/history/hooks/lastApproved'
 import { useHistoryLastApprovedDescriptionFetched } from 'client/store/data/history/hooks/lastApprovedDescriptions'
 import { useCanEditDescription, useIsDescriptionEditable } from 'client/store/user/hooks/auth'

@@ -22,13 +22,9 @@ export const updateRolePermissions = async (props: UpdateRoleProps, client: Base
   if (!role?.permissions) return
 
   const existingRole: UserRoleExtended<RoleName> = targetUser.roles.find((r) => role.uuid === r.uuid)
-  if (!Authorizer.canEditUserRolePermissions({ user, countryIso: existingRole.countryIso, cycle, target: targetUser }))
-    return
+  if (!Authorizer.canEditUserRolePermissions({ user, countryIso: existingRole.countryIso, cycle, target: targetUser })) return
 
-  const updatedRole = await UserRoleRepository.updateProps(
-    { id: existingRole.id, permissions: role.permissions },
-    client
-  )
+  const updatedRole = await UserRoleRepository.updateProps({ id: existingRole.id, permissions: role.permissions }, client)
 
   const target = { roles: [updatedRole], userUuid: targetUser.uuid }
   const message = ActivityLogMessage.userRoleUpdatePermissions

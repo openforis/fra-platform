@@ -7,9 +7,7 @@ import { SectionAdapter } from 'server/db/repository/adapter'
 import { Schemas } from 'server/db/schemas'
 
 export const getOne = async (
-  props:
-    | { assessment: Assessment; cycle: Cycle; sectionName: string }
-    | { assessment: Assessment; cycle: Cycle; id: number },
+  props: { assessment: Assessment; cycle: Cycle; sectionName: string } | { assessment: Assessment; cycle: Cycle; id: number },
   client: BaseProtocol = DB
 ): Promise<Section> => {
   const { name: assessmentName } = props.assessment.props

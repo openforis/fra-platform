@@ -55,13 +55,5 @@ export const useComponents = (props: SelectProps): Returned => {
     if (hideDropdownIndicator) components.DropdownIndicator = null
 
     return { ...components, ..._components }
-  }, [
-    _components,
-    collapsibleGroups,
-    hideDropdownIndicator,
-    inputHidden,
-    isMulti,
-    multiLabelSummaryKey,
-    selectableGroups,
-  ])
+  }, [_components, collapsibleGroups, hideDropdownIndicator, inputHidden, isMulti, multiLabelSummaryKey, selectableGroups])
 }

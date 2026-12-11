@@ -1,7 +1,6 @@
-import { Objects } from 'utils/objects'
-
 import { TableSection, TableSectionProps } from 'meta/assessment/tableSection'
 import { UUID } from 'meta/uuid/uuid'
+import { Objects } from 'utils/objects'
 
 import { TableAdapter, TableDB } from 'server/db/repository/adapter/table'
 

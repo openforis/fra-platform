@@ -14,8 +14,7 @@ export const validatorNotGreaterThanLandAreaOrMaxLandArea: ExpressionFunction<Co
   executor: (context) => {
     return (landArea?: string, value?: string, maxLandArea?: string): NodeValueValidation => {
       if (landArea) return validatorNotGreaterThanLandArea.executor(context)(landArea, value)
-      const valid =
-        Objects.isEmpty(maxLandArea) || Objects.isEmpty(value) || Numbers.greaterThanWithTolerance(maxLandArea, value)
+      const valid = Objects.isEmpty(maxLandArea) || Objects.isEmpty(value) || Numbers.greaterThanWithTolerance(maxLandArea, value)
 
       const messages: Array<NodeValueValidationMessage> = valid
         ? undefined

@@ -24,10 +24,7 @@ export const updateTopicStatus = async (props: Props, client: BaseProtocol = DB)
   const { assessment, countryIso, cycle, key, sectionName, status, user } = props
 
   return client.tx(async (t) => {
-    const target = await MessageTopicRepository.updateStatus(
-      { assessment, cycle, countryIso, key, status, includeMessages: true },
-      t
-    )
+    const target = await MessageTopicRepository.updateStatus({ assessment, cycle, countryIso, key, status, includeMessages: true }, t)
 
     const message = ActivityLogMessage.topicStatusChange
     const activityLog: ActivityLogTopicStatusChange = { target, section: sectionName, message, countryIso, user }

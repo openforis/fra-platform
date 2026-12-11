@@ -32,13 +32,10 @@ export const mergeValidations = (props: Props): SectionDescriptionValidations =>
   const currentDataSources = current.dataSources ?? {}
   const dataSourcesUpdate = update.dataSources ?? {}
 
-  value.dataSources = Object.entries(dataSourcesUpdate).reduce<DataSourceRowValidations>(
-    (acc, [uuid, dataSourceValidation]) => {
-      acc[uuid] = { ...currentDataSources[uuid], ...dataSourceValidation }
-      return acc
-    },
-    {}
-  )
+  value.dataSources = Object.entries(dataSourcesUpdate).reduce<DataSourceRowValidations>((acc, [uuid, dataSourceValidation]) => {
+    acc[uuid] = { ...currentDataSources[uuid], ...dataSourceValidation }
+    return acc
+  }, {})
 
   return value
 }

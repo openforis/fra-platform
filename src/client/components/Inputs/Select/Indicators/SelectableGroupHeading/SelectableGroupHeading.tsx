@@ -1,7 +1,6 @@
 import './SelectableGroupHeading.scss'
 import React, { useEffect, useRef } from 'react'
 import { GroupHeadingProps } from 'react-select'
-
 import classNames from 'classnames'
 
 import { Option, OptionsGroup } from 'client/components/Inputs/Select/types'

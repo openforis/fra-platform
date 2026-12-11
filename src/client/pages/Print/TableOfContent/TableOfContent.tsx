@@ -37,9 +37,7 @@ const TableOfContent: React.FC = () => {
             const sectionIndex = section.props.index
             return (
               <li key={sectionIndex} data-idx={sectionIndex}>
-                <a href={`#section${sectionIndex}`}>
-                  {Labels.getCycleLabel({ cycle, labels: section.props.labels, t })}
-                </a>
+                <a href={`#section${sectionIndex}`}>{Labels.getCycleLabel({ cycle, labels: section.props.labels, t })}</a>
               </li>
             )
           })}

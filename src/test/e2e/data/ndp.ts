@@ -13,8 +13,7 @@ const getDefaultClasses = (): Array<ODPNationalClass> => [
 const getDefaultDataSourcesV1Reference = (): string =>
   '<p>Lorem et al. 2023, consectetur adipisicing elit. Ducimus eaque 1921-2023 magni, maxime, natus necessitatibus, nihil perferendis praesentium quidem quisquam</p>'
 
-const getDefaultComments = (): string =>
-  '<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus (eaque eligendi) magni</p>'
+const getDefaultComments = (): string => '<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus (eaque eligendi) magni</p>'
 
 // Option label for ODPDataSourceMethod.nationalForestInventory
 const getDefaultDataSourcesV1Method = (): string => 'National Forest Inventory'

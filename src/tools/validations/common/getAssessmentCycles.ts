@@ -12,7 +12,5 @@ export type AssessmentCycle = {
 export const getAssessmentCycles = async (client: BaseProtocol = DB): Promise<Array<AssessmentCycle>> => {
   const assessments = await AssessmentController.getAll({ metaCache: true }, client)
 
-  return assessments.flatMap<AssessmentCycle>((assessment) =>
-    assessment.cycles.map<AssessmentCycle>((cycle) => ({ assessment, cycle }))
-  )
+  return assessments.flatMap<AssessmentCycle>((assessment) => assessment.cycles.map<AssessmentCycle>((cycle) => ({ assessment, cycle })))
 }

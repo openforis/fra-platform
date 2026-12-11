@@ -11,17 +11,8 @@ export type ContactTargets = {
   [ActivityLogMessage.contactUpdate]: ContactNode
 }
 
-export type ActivityLogContactCreate = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.contactCreate>,
-  ActivityLogMessage.contactCreate
->
+export type ActivityLogContactCreate = ActivityLog<ActivityLogTarget<ActivityLogMessage.contactCreate>, ActivityLogMessage.contactCreate>
 
-export type ActivityLogContactDelete = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.contactDelete>,
-  ActivityLogMessage.contactDelete
->
+export type ActivityLogContactDelete = ActivityLog<ActivityLogTarget<ActivityLogMessage.contactDelete>, ActivityLogMessage.contactDelete>
 
-export type ActivityLogContactUpdate = ActivityLog<
-  ActivityLogTarget<ActivityLogMessage.contactUpdate>,
-  ActivityLogMessage.contactUpdate
->
+export type ActivityLogContactUpdate = ActivityLog<ActivityLogTarget<ActivityLogMessage.contactUpdate>, ActivityLogMessage.contactUpdate>

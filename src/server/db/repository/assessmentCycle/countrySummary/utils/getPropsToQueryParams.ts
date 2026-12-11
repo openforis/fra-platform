@@ -1,6 +1,5 @@
-import { Objects } from 'utils/objects'
-
 import { Lang } from 'meta/lang'
+import { Objects } from 'utils/objects'
 
 import { CountrySummaryGetManyProps } from 'server/db/repository/assessmentCycle/countrySummary/countrySummaryGetManyProps'
 import { CountrySummaryQueryParams } from 'server/db/repository/assessmentCycle/countrySummary/CountrySummaryQueryParams'
@@ -23,10 +22,9 @@ export const getPropsToQueryParams = (props: CountrySummaryGetManyProps): Return
   if (!Objects.isNil(limit)) queryParams.limit = limit
   if (!Objects.isNil(offset)) queryParams.offset = offset
 
-  const whereConditions = [
-    hasCountries && `country_iso in ($(countries:list))`,
-    hasStatuses && `status in ($(statuses:list))`,
-  ].filter(Boolean)
+  const whereConditions = [hasCountries && `country_iso in ($(countries:list))`, hasStatuses && `status in ($(statuses:list))`].filter(
+    Boolean
+  )
 
   return { queryParams, whereConditions }
 }

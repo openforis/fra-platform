@@ -29,11 +29,7 @@ export const panEuropeanConfig: AssessmentConfig = {
   cycleName: CycleNames._2025,
 }
 
-const adminInvite = async (
-  page: Page,
-  testUser: TestUserData,
-  config: AssessmentConfig = fraConfig
-): Promise<string> => {
+const adminInvite = async (page: Page, testUser: TestUserData, config: AssessmentConfig = fraConfig): Promise<string> => {
   const { assessmentName, countryIso, cycleName } = config
   const { email, name, role, surname } = testUser
 
@@ -50,11 +46,7 @@ const adminInvite = async (
   return MailUtil.getInvitationLink(email)
 }
 
-const adminConfirmsNoPending = async (
-  page: Page,
-  fullName: string,
-  config: AssessmentConfig = fraConfig
-): Promise<void> => {
+const adminConfirmsNoPending = async (page: Page, fullName: string, config: AssessmentConfig = fraConfig): Promise<void> => {
   const { assessmentName, countryIso, cycleName } = config
 
   await page.goto(`/assessments/${assessmentName}/${cycleName}/${countryIso}/home/collaborators`)

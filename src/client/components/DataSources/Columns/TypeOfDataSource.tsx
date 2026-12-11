@@ -7,8 +7,7 @@ import TextArea from 'client/components/Inputs/TextArea'
 const TextInput: React.FC<PropsDataSourceComponent> = (props) => {
   const { dataSource, disabled, onChange } = props
 
-  const _onChange: React.ChangeEventHandler<HTMLTextAreaElement> = (event) =>
-    onChange(dataSource, 'type', event.target.value)
+  const _onChange: React.ChangeEventHandler<HTMLTextAreaElement> = (event) => onChange(dataSource, 'type', event.target.value)
 
   return <TextArea disabled={disabled} onChange={_onChange} value={dataSource.type} />
 }

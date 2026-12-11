@@ -7,7 +7,5 @@ import { useSectionRouteParams } from 'client/hooks/routeParams'
 export const useExplorerMeasures = (): Array<MeasureName> | undefined => {
   const { assessmentName, cycleName, sectionName } = useSectionRouteParams()
 
-  return useAppSelector((state) =>
-    ExplorerSelectionSelectors.getMeasures(state, assessmentName, cycleName, sectionName)
-  )
+  return useAppSelector((state) => ExplorerSelectionSelectors.getMeasures(state, assessmentName, cycleName, sectionName))
 }

@@ -132,9 +132,7 @@ type GetTableProps = {
   tableName: string
 }
 
-export const getCalculationDependencies = (
-  props: Pick<GetTableProps, 'rowMetadata'>
-): Record<string, Array<VariableCache>> => {
+export const getCalculationDependencies = (props: Pick<GetTableProps, 'rowMetadata'>): Record<string, Array<VariableCache>> => {
   const { rowMetadata } = props
   const r: Record<string, Array<VariableCache>> = {}
   rowMetadata.forEach((row) => {
