@@ -1,5 +1,8 @@
+import { Section } from 'meta/assessment/section'
+
 import { AreaController } from 'server/controller/area'
 import { AssessmentController } from 'server/controller/assessment'
+import { MetadataController } from 'server/controller/metadata'
 import { UserController } from 'server/controller/user'
 
 import { initialiseCycle } from 'test/integration/activityLog/initialiseCycle'
@@ -15,11 +18,13 @@ import { testContext } from 'test/integration/testContext'
 
 export default (): void => {
   describe('Table data', () => {
+    let section: Section
+
     beforeAll(async () => {
       const user = await UserController.getOne({ email: userMockTest.email })
       const assessmentProps = { assessmentName: assessmentParams.props.name, cycleName: assessmentCycleName }
       const { assessment: assessmentBase, cycle } = await AssessmentController.getOneWithCycle(assessmentProps)
-      await initialiseCycle({ assessment: assessmentBase, cycle, user })
+      section = await initialiseCycle({ assessment: assessmentBase, cycle, user })
       // refresh meta cache to include above created table
       const { assessment } = await AssessmentController.getOneWithCycle({
         ...assessmentProps,
@@ -29,6 +34,12 @@ export default (): void => {
       const country = await AreaController.getCountry({ assessment, countryIso: nationalDataPointCountryIso, cycle })
 
       testContext.activityLog = { assessment, country, cycle, user }
+    })
+
+    afterAll(async () => {
+      // remove traces
+      const { assessment, user } = testContext.activityLog
+      await MetadataController.removeSection({ assessment, section, user })
     })
 
     updateNode()

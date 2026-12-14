@@ -1,3 +1,4 @@
+import { CountryIso } from 'meta/area/countryIso'
 import { Assessment, AssessmentNames } from 'meta/assessment/assessment'
 import { Cycle } from 'meta/assessment/cycle'
 import { TableNames } from 'meta/assessment/table'
@@ -12,7 +13,15 @@ import { Logger } from 'server/utils/logger'
 
 type Props = {
   assessment: Assessment
+  countryISOs?: Array<CountryIso>
   cycle: Cycle
+}
+
+const _getCountryISOs = async (props: Props, client: BaseProtocol): Promise<Array<CountryIso>> => {
+  if (props.countryISOs) return props.countryISOs
+
+  const countries = await CountryRepository.getMany(props, client)
+  return countries.map((c) => c.countryIso)
 }
 
 export const generateData = async (props: Props, client: BaseProtocol = DB): Promise<RecordCountryData> => {
@@ -35,8 +44,7 @@ export const generateData = async (props: Props, client: BaseProtocol = DB): Pro
     tables[TableNames.originalDataPointValue] = {}
   }
 
-  const countries = await CountryRepository.getMany({ assessment, cycle }, client)
-  const countryISOs = countries.map((c) => c.countryIso)
+  const countryISOs = await _getCountryISOs(props, client)
 
   const data = await DataRedisRepository.getCountriesData({ assessment, cycle, countryISOs, tables, force: true }, client)
   Logger.info(`${assessmentName}-${cycleName}: "${Object.keys(data).length} data" generated`)

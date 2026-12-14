@@ -3,6 +3,7 @@ import { MetaCacheRedisRepository } from 'server/cache/repository/metaCache'
 import { CycleRepository } from 'server/db/repository/assessmentCycle/cycle'
 
 import { cloneCycle } from './cloneCycle'
+import { copyCountries } from './copyCountries'
 import { create } from './create'
 import { createCycle } from './createCycle'
 import { publishCycle } from './publishCycle'
@@ -20,6 +21,7 @@ export const AssessmentController = {
 
   // cycle
   cloneCycle,
+  copyCountries,
   createCycle,
   removeCycle,
   renameCycle,
