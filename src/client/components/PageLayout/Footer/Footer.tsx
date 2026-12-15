@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useLanguage } from 'client/hooks/language'
 
 import { useIsFooterVisible } from './hooks/useIsFooterVisible'
+import GitHubIssuesLink from './GitHubIssuesLink'
 import SendFeedback from './SendFeedback'
 import UserGuideLink from './UserGuideLink'
 
@@ -58,6 +59,8 @@ const Footer: React.FC = () => {
         <div className="separator" />
 
         <SendFeedback />
+
+        <GitHubIssuesLink />
 
         <div className="separator" />
 
