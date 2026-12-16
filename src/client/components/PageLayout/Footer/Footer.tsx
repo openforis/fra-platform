@@ -60,13 +60,13 @@ const Footer: React.FC = () => {
 
         <SendFeedback />
 
-        <GitHubIssuesLink />
-
         <div className="separator" />
 
         <a href={faoTermsHref} rel="noreferrer" target="_blank">
           {t('footer.licenses')}
         </a>
+
+        <GitHubIssuesLink />
       </div>
 
       <span className="copyright">&copy; FAO, {new Date().getFullYear()}</span>

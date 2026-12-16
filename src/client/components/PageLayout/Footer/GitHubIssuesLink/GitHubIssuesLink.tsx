@@ -5,6 +5,8 @@ import { Users } from 'meta/user/users'
 
 import { useCycle } from 'client/store/meta/hooks/cycles'
 import { useUser } from 'client/store/user/hooks/user'
+import Icon from 'client/components/Icon'
+import { IconName } from 'client/components/Icon/types'
 
 const GitHubIssuesLink: React.FC = () => {
   const { t } = useTranslation()
@@ -18,7 +20,8 @@ const GitHubIssuesLink: React.FC = () => {
   return (
     <>
       <div className="separator" />
-      <a href="https://github.com/openforis/fra-platform/issues" rel="noreferrer" target="_blank">
+      <a className="footer__github" href="https://github.com/openforis/fra-platform/issues" rel="noreferrer" target="_blank">
+        <Icon className="footer__github-icon" name={IconName.github} />
         {t('common.issues')}
       </a>
     </>
