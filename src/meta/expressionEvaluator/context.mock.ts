@@ -1,5 +1,6 @@
 import { Assessment, AssessmentNames, CycleIndexes, RecordAssessments } from 'meta/assessment/assessment'
 import { Cycle, CycleStatus } from 'meta/assessment/cycle'
+import { CycleType } from 'meta/assessment/cycle/cycle'
 
 import { Context } from './context'
 
@@ -11,6 +12,7 @@ const cycles: Array<Cycle> = [
     name: '2020',
     uuid: '66817a08-dc93-4151-b5ed-176d8f04e9b7',
     props: {
+      type: CycleType.base,
       status: CycleStatus.published,
       dateCreated: '2018-01-01T00:00:00.000Z',
       datePublished: '2020-07-21T00:00:00.000Z',
@@ -23,6 +25,7 @@ const cycles: Array<Cycle> = [
     name: '2025',
     uuid: '66da2217-da42-492f-9ff4-c99a59e6675c',
     props: {
+      type: CycleType.base,
       status: CycleStatus.editing,
       dateCreated: '2022-01-01T00:00:00.000Z',
     },
@@ -34,6 +37,7 @@ const cycles: Array<Cycle> = [
     name: 'latest',
     uuid: '9fa1fd86-b4e3-46e4-bf48-125f082ea501',
     props: {
+      type: CycleType.base,
       status: CycleStatus.draft,
       dateCreated: '2025-02-11T21:20:08.602Z',
     },
