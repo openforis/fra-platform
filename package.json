@@ -106,7 +106,7 @@
     "ts-node-dev": "^2.0.0",
     "tsc-alias": "^1.8.17",
     "typescript": "^6.0.2",
-    "vite": "^8.3.5",
+    "vite": "^8.3.7",
     "vite-plugin-svgr": "^5.2.0",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.0.5",
