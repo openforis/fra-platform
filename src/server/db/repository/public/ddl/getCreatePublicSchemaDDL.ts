@@ -55,6 +55,32 @@ export const getUsersInvitationDDL = (schemaName = 'public'): string => {
   `
 }
 
+export const getCountryUpdateRequestDDL = (schemaName = 'public'): string => {
+  return `
+    create table if not exists ${schemaName}.country_update_request (
+      id bigserial primary key,
+      uuid uuid not null default uuid_generate_v4(),
+      country_iso character varying(3) not null,
+      cycle_uuid uuid not null,
+      user_uuid_requester uuid not null,
+      user_uuid_handler uuid,
+      created_at timestamptz not null default now(),
+      handled_at timestamptz,
+      message_requester text,
+      message_handler text,
+      status varchar(16) not null default 'pending',
+
+      foreign key (country_iso) references ${schemaName}.country (country_iso) on update cascade on delete cascade,
+      foreign key (cycle_uuid) references ${schemaName}.assessment_cycle (uuid) on update cascade on delete cascade,
+      foreign key (user_uuid_requester) references ${schemaName}.users (uuid) on update cascade on delete cascade,
+      foreign key (user_uuid_handler) references ${schemaName}.users (uuid) on update cascade on delete set null
+    );
+
+    create unique index if not exists country_update_request_uuid_key on ${schemaName}.country_update_request using btree (uuid);
+    create index if not exists country_update_request_cycle_country_idx on ${schemaName}.country_update_request using btree (cycle_uuid, country_iso);
+  `
+}
+
 const _getExtensions = (): string => {
   return `
       -- Extensions
@@ -212,6 +238,7 @@ export const getCreatePublicSchemaDDL = (schemaName = 'public'): string => {
 
     ${getUsersInvitationDDL(schemaName)}
     ${getUsersRoleDDL(schemaName)}
+    ${getCountryUpdateRequestDDL(schemaName)}
 
   `
 
