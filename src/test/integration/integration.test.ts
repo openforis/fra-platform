@@ -7,6 +7,7 @@ import { RedisQueueClient } from 'server/service/redis/queueClient'
 import activityLog from 'test/integration/activityLog/activityLog'
 import countryIso from 'test/integration/area/countryIso'
 import assessmentCreate from 'test/integration/assessment/createAssessment'
+import assessmentPublishCycle from 'test/integration/assessment/publishCycle'
 import assessmentRemove from 'test/integration/assessment/removeAssessment'
 import sectionCreateChild from 'test/integration/section/createChildSection'
 import sectionCreate from 'test/integration/section/createSection'
@@ -48,7 +49,6 @@ describe('Metadata integration test', () => {
   sectionCreateChild()
   sectionUpdate()
   sectionUpdateChild()
-  sectionRemove()
 
   // tableSection
   tableSectionCreate()
@@ -60,6 +60,9 @@ describe('Metadata integration test', () => {
   tableUpdate()
   tableRemove()
 
+  // after the tableSection and table tests
+  sectionRemove()
+
   // validation
   tableValidations()
 
@@ -68,6 +71,9 @@ describe('Metadata integration test', () => {
 
   // activityLog
   activityLog()
+
+  // assessment cycle layers
+  assessmentPublishCycle()
 
   // remove from db
   assessmentRemove()
