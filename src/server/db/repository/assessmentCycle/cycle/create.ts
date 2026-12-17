@@ -1,5 +1,6 @@
 import { Assessment, AssessmentNames } from 'meta/assessment/assessment'
 import { Cycle, CycleName, CycleProps } from 'meta/assessment/cycle'
+import { CycleType } from 'meta/assessment/cycle/cycle'
 import { UUID } from 'meta/uuid/uuid'
 
 import { BaseProtocol, DB } from 'server/db/db'
@@ -21,6 +22,7 @@ type Props = {
 const getDefaultProps = (options: CreateCycleOptions): Partial<CycleProps> => {
   const dateCreated = new Date().toISOString()
   return {
+    type: CycleType.base,
     ...options.props,
     dateCreated,
     datePublished: undefined,

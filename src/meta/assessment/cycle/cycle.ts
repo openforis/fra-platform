@@ -9,6 +9,12 @@ export enum CycleStatus {
   published = 'published',
 }
 
+export enum CycleType {
+  base = 'base',
+  newUpdate = 'newUpdate',
+  update = 'update',
+}
+
 export type CycleNDPProps = {
   dataSources: {
     version: 1 | 2 // 1: vertical layout - 2: horizontal layout (same as table sections)
@@ -22,6 +28,7 @@ export type CycleProps = {
   disabledReviewerEmailReminders?: boolean
   status: CycleStatus
   ndp?: CycleNDPProps
+  type: CycleType
 }
 
 export interface Cycle {
