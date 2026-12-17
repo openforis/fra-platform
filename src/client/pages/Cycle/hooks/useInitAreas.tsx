@@ -10,5 +10,6 @@ export const useInitAreas = (): void => {
 
   useEffect(() => {
     dispatch(AreaActions.getAreas({ assessmentName, cycleName }))
+    dispatch(AreaActions.getCountriesUpdateRequest({ assessmentName, cycleName }))
   }, [assessmentName, cycleName, dispatch])
 }

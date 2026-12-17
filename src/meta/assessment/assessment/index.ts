@@ -32,3 +32,5 @@ export interface Assessment extends AssessmentBase {
 }
 
 export type RecordAssessments = Record<AssessmentName, Assessment>
+
+export type RecordAssessmentCycles<Value> = Record<AssessmentName, Record<CycleName, Value>>
