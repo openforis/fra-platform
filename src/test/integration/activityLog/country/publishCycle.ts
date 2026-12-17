@@ -1,5 +1,6 @@
 import { CountryStatus } from 'meta/area/countryStatus'
 import { ActivityLogMessage } from 'meta/assessment/activityLog'
+import { CycleStatus } from 'meta/assessment/cycle'
 
 import { AreaController } from 'server/controller/area'
 import { AssessmentController } from 'server/controller/assessment'
@@ -9,7 +10,10 @@ import { testContext } from 'test/integration/testContext'
 
 export default (): void => {
   test('Expect publish cycle to write activity logs', async () => {
-    const { assessment, country, cycle, user } = testContext.activityLog
+    const { assessment, country, user } = testContext.activityLog
+
+    const cycle = { ...testContext.activityLog.cycle, props: { ...testContext.activityLog.cycle.props, status: CycleStatus.draft } }
+    await AssessmentController.updateCycle({ cycle })
 
     // only accepted countries get published
     await AreaController.updateCountry({
