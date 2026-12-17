@@ -6,12 +6,17 @@ import { AssessmentNames } from 'meta/assessment/assessment'
 import { CycleNames } from 'meta/assessment/cycle/names'
 import { type SectionName } from 'meta/assessment/section'
 
+import { Timeouts } from 'test/e2e/config/timeouts'
+
 // e.g. /assessments/fra/latest/WO/sections/nonWoodForestProductsRemovals
-const path = (sectionName: SectionName): string =>
-  `/assessments/${AssessmentNames.fra}/${CycleNames.latest}/${Global.WO}/sections/${sectionName}`
+const path = (sectionName: SectionName, cycleName: CycleNames = CycleNames.latest): string =>
+  `/assessments/${AssessmentNames.fra}/${cycleName}/${Global.WO}/sections/${sectionName}`
 
 const _openMenu = async (page: Page, select: Locator): Promise<void> => {
-  await select.locator('input').focus()
+  const input = select.locator('input')
+  // The variable and column selects are disabled until the metadata is loaded
+  await expect(input).toBeEnabled({ timeout: Timeouts.medium })
+  await input.focus()
   await page.keyboard.press('ArrowDown')
 }
 
@@ -22,6 +27,9 @@ const _closeMenu = async (page: Page): Promise<void> => {
     await expect(page.getByRole('listbox')).toBeHidden({ timeout: 1_000 })
   }).toPass()
 }
+
+// measures first, then dimensions
+const _multiSelects = (page: Page): Locator => page.locator('.explorer-filters__multiselect')
 
 const _selectAll = async (page: Page, multiSelect: Locator): Promise<void> => {
   await _openMenu(page, multiSelect)
@@ -37,10 +45,13 @@ const selectFilters = async (page: Page, countryName: string): Promise<void> => 
   await page.getByRole('option', { name: countryName, exact: true }).click()
   await _closeMenu(page)
 
-  // measures first, then dimensions
-  const multiSelects = page.locator('.explorer-filters__multiselect')
+  const multiSelects = _multiSelects(page)
   await _selectAll(page, multiSelects.nth(0))
   await _selectAll(page, multiSelects.nth(1))
+}
+
+const openColumns = async (page: Page): Promise<void> => {
+  await _openMenu(page, _multiSelects(page).nth(1))
 }
 
 const grid = (page: Page): Locator => page.locator('.explorer-result-grid')
@@ -68,6 +79,7 @@ export const ExplorerUtils = {
   axisButton,
   downloadCsv,
   grid,
+  openColumns,
   openOptions,
   path,
   selectFilters,
