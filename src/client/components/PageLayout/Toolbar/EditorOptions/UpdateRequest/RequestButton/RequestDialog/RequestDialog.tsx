@@ -1,0 +1,60 @@
+import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { CountryIso } from 'meta/area/countryIso'
+
+import { AreaActions } from 'client/store/area/actions'
+import { useAppDispatch } from 'client/store/hooks'
+import { useCountryRouteParams } from 'client/hooks/routeParams'
+import Button, { ButtonSize, ButtonType } from 'client/components/Buttons/Button'
+import { DataCell, DataGrid } from 'client/components/DataGrid'
+import TextArea from 'client/components/Inputs/TextArea'
+import { Modal, ModalBody, ModalClose, ModalFooter, ModalHeader } from 'client/components/Modal'
+
+type Props = {
+  onClose: () => void
+}
+
+const RequestDialog: React.FC<Props> = (props) => {
+  const { onClose } = props
+
+  const { t } = useTranslation()
+  const dispatch = useAppDispatch()
+  const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
+  const [message, setMessage] = useState<string>('')
+
+  const onSubmit = (): void => {
+    dispatch(AreaActions.createCountryUpdateRequest({ assessmentName, countryIso, cycleName, message }))
+    onClose()
+  }
+
+  return (
+    <Modal isOpen>
+      <ModalHeader>
+        <div className="modal-header-center">{t('assessment.updateRequest.request')}</div>
+        <ModalClose onClose={onClose} />
+      </ModalHeader>
+
+      <ModalBody>
+        <DataGrid gridTemplateColumns="1fr">
+          <DataCell lastCol lastRow>
+            <TextArea
+              maxHeight={300}
+              onChange={({ target: { value } }): void => setMessage(value)}
+              placeholder={t('navigation.changeStatusTextPlaceholder')}
+              rows={6}
+              value={message}
+            />
+          </DataCell>
+        </DataGrid>
+      </ModalBody>
+
+      <ModalFooter>
+        <Button label={t('common.cancel')} onClick={onClose} size={ButtonSize.l} type={ButtonType.secondary} />
+        <Button label={t('common.submit')} onClick={onSubmit} size={ButtonSize.l} />
+      </ModalFooter>
+    </Modal>
+  )
+}
+
+export default RequestDialog

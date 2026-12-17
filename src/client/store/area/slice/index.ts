@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 
+import { createCountryUpdateRequestReducer } from 'client/store/area/slice/extraReducers/createCountryUpdateRequestReducer'
 import { getAreasReducer } from 'client/store/area/slice/extraReducers/getAreasReducer'
 import { getCountryUpdateRequestReducer } from 'client/store/area/slice/extraReducers/getCountryUpdateRequestReducer'
 import { setCountryReducer } from 'client/store/area/slice/extraReducers/setCountryReducer'
@@ -14,6 +15,7 @@ export const AreaSlice = createSlice({
   initialState,
   reducers: {},
   extraReducers: (builder) => {
+    createCountryUpdateRequestReducer(builder)
     getAreasReducer(builder)
     getCountryUpdateRequestReducer(builder)
     // updateCountryReducer(builder) // uncomment this if you need to edit other than status and handle the response
