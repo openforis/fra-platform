@@ -13,9 +13,6 @@ type Params = {
 }
 
 // TODO: replace the mock data with the API request
-export const createCountryUpdateRequest = createAsyncThunk<CountryUpdateRequestSummary, Params>(
-  'areas/countryUpdateRequest/create',
-  async () => {
-    return { status: CountryUpdateRequestStatus.pending }
-  }
-)
+export const requestCountryUpdate = createAsyncThunk<CountryUpdateRequestSummary, Params>('areas/countryUpdate/request', async () => {
+  return { status: CountryUpdateRequestStatus.pending }
+})

@@ -24,7 +24,7 @@ const RequestDialog: React.FC<Props> = (props) => {
   const [message, setMessage] = useState<string>('')
 
   const onSubmit = (): void => {
-    dispatch(AreaActions.createCountryUpdateRequest({ assessmentName, countryIso, cycleName, message }))
+    dispatch(AreaActions.requestCountryUpdate({ assessmentName, countryIso, cycleName, message }))
     onClose()
   }
 
