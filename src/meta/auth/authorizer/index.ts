@@ -7,6 +7,7 @@ import { canEditUser, canEditUserRoleName } from 'meta/auth/authorizer/canEditUs
 import { canEditUserRolePermissions } from 'meta/auth/authorizer/canEditUserRolePermissions'
 import { canEditUserRoleProps } from 'meta/auth/authorizer/canEditUserRoleProps'
 import { canExportUsers } from 'meta/auth/authorizer/canExportUsers'
+import { canRequestCountryUpdate } from 'meta/auth/authorizer/canRequestCountryUpdate'
 import { canVerifyLinks } from 'meta/auth/authorizer/canVerifyLinks'
 import { canViewCountry } from 'meta/auth/authorizer/canViewCountry'
 import { canViewCycle } from 'meta/auth/authorizer/canViewCycle'
@@ -22,6 +23,8 @@ export const Authorizer = {
   // ==== country
   // edit
   canEditCountryProps,
+  // request update
+  canRequestCountryUpdate,
 
   // ==== data
   // edit
