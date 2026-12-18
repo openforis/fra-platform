@@ -1,0 +1,39 @@
+import { CountryIso } from 'meta/area/countryIso'
+import { CountryUpdateRequest } from 'meta/area/countryUpdateRequest'
+import { ActivityLogMessage } from 'meta/assessment/activityLog'
+import { ActivityLogCountryUpdateRequestCreate } from 'meta/assessment/activityLog/assessment'
+import { Assessment } from 'meta/assessment/assessment'
+import { Cycle } from 'meta/assessment/cycle'
+import { User } from 'meta/user/user'
+
+import { BaseProtocol, DB } from 'server/db/db'
+import { ActivityLogRepository } from 'server/db/repository/public/activityLog'
+import { CountryUpdateRequestRepository } from 'server/db/repository/public/countryUpdateRequest'
+
+type Props = {
+  assessment: Assessment
+  countryIso: CountryIso
+  cycle: Cycle
+  message: string
+  user: User
+}
+
+export const requestCountryUpdate = async (props: Props, client: BaseProtocol = DB): Promise<CountryUpdateRequest> => {
+  const { assessment, countryIso, cycle, message, user } = props
+
+  return client.tx(async (t) => {
+    const countryUpdateRequest = await CountryUpdateRequestRepository.create({ countryIso, cycle, message, user }, t)
+
+    const activityLog: ActivityLogCountryUpdateRequestCreate = {
+      countryIso,
+      message: ActivityLogMessage.countryUpdateRequestCreate,
+      section: 'assessment',
+      target: countryUpdateRequest,
+      user,
+    }
+    await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
+
+    // TODO: Send email to Regional Focal Point and Administrator
+    return countryUpdateRequest
+  })
+}
