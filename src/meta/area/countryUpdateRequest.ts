@@ -22,4 +22,4 @@ export type CountryUpdateRequest = {
   uuid: UUID
 }
 
-export type CountryUpdateRequestSummary = Pick<CountryUpdateRequest, 'status'>
+export type CountryUpdateRequestSummary = Omit<CountryUpdateRequest, 'messageHandler' | 'messageRequester'>

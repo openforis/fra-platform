@@ -33,7 +33,7 @@ export const requestCountryUpdate = async (props: Props, client: BaseProtocol = 
     }
     await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
 
-    // TODO: Send email to Reviewer (RFC) and Administrator
+    // TODO: Send email to Regional Focal Point and Administrator
     return countryUpdateRequest
   })
 }
