@@ -4,6 +4,8 @@ import { _next } from 'server/middleware/auth/_next'
 import { _tryCatch } from 'server/middleware/auth/_tryCatch'
 import { requireAdmin } from 'server/middleware/auth/admin/admin'
 import { requireEditCountryProps } from 'server/middleware/auth/country/edit'
+import { requireRequestCountryUpdate } from 'server/middleware/auth/country/requestUpdate'
+import { requireViewCountryUpdateRequest } from 'server/middleware/auth/country/viewUpdateRequest'
 import { requireEditDescriptions, requireEditTableData, requireEditTableDataOrDescriptions } from 'server/middleware/auth/data/edit'
 import { requireVerifyLinks } from 'server/middleware/auth/data/verifyLinks'
 import { requireViewCountries } from 'server/middleware/auth/data/viewCountries'
@@ -46,11 +48,13 @@ export const AuthMiddleware = {
   requireEditUser: _tryCatch(requireEditUser),
   requireExportUsers: _tryCatch(requireExportUsers),
   requireInviteUser: _tryCatch(requireInviteUser),
+  requireRequestCountryUpdate: _tryCatch(requireRequestCountryUpdate),
   requireResolveTopic: _tryCatch(requireResolveTopic),
   requireUser: _tryCatch(requireUser),
   requireVerifyLinks: _tryCatch(requireVerifyLinks),
   requireViewCountries: _tryCatch(requireViewCountries),
   requireViewCountry: _tryCatch(requireViewCountry),
+  requireViewCountryUpdateRequest: _tryCatch(requireViewCountryUpdateRequest),
   requireViewCycle: _tryCatch(requireViewCycle),
   requireViewHistory: _tryCatch(requireViewHistory),
   requireViewRepositoryItem: _tryCatch(requireViewRepositoryItem),

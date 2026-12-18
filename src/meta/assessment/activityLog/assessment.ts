@@ -1,4 +1,5 @@
 import { CountryStatus } from 'meta/area/countryStatus'
+import { CountryUpdateRequest } from 'meta/area/countryUpdateRequest'
 import { ActivityLog, ActivityLogMessage } from 'meta/assessment/activityLog'
 import { ActivityLogTarget } from 'meta/assessment/activityLog/target'
 import { Assessment, AssessmentBase } from 'meta/assessment/assessment'
@@ -10,6 +11,7 @@ export type AssessmentTargets = {
   [ActivityLogMessage.assessmentCycleDelete]: Cycle
   [ActivityLogMessage.assessmentCycleRename]: Cycle
   [ActivityLogMessage.assessmentStatusUpdate]: { status: CountryStatus }
+  [ActivityLogMessage.countryUpdateRequestCreate]: CountryUpdateRequest
   [ActivityLogMessage.cyclePublish]: Cycle
 }
 
@@ -39,3 +41,8 @@ export type ActivityLogAssessmentStatusUpdate = ActivityLog<
 >
 
 export type ActivityLogCyclePublish = ActivityLog<ActivityLogTarget<ActivityLogMessage.cyclePublish>, ActivityLogMessage.cyclePublish>
+
+export type ActivityLogCountryUpdateRequestCreate = ActivityLog<
+  ActivityLogTarget<ActivityLogMessage.countryUpdateRequestCreate>,
+  ActivityLogMessage.countryUpdateRequestCreate
+>

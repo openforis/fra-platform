@@ -11,6 +11,7 @@ import Navigation from 'client/components/Navigation'
 
 import { useDescriptionUpdateListener } from './hooks/useDescriptionUpdateListener'
 import { useDescriptionValidationsListener } from './hooks/useDescriptionValidationsListener'
+import { useGetCountryUpdateRequest } from './hooks/useGetCountryUpdateRequest'
 import { useGetValidationsSummary } from './hooks/useGetValidationsSummary'
 import { useInitSections } from './hooks/useInitSections'
 import { useNationalDataPointValidationDeleteListener } from './hooks/useNationalDataPointValidationDeleteListener'
@@ -33,6 +34,7 @@ const Country: React.FC = () => {
   useNationalDataPointValidationsListener()
   useNationalDataPointValidationDeleteListener()
   useGetValidationsSummary()
+  useGetCountryUpdateRequest()
   useValidationSummaryListener()
   useReviewSummaryListener()
   useUserRedirect()

@@ -43,5 +43,7 @@ export default (): void => {
     expect(sectionUpdated).toHaveProperty('props')
     expect(sectionUpdated).toHaveProperty('props.index')
     expect(sectionUpdated.props.index).toBe(2222)
+
+    await MetadataController.removeSection({ assessment, section: sectionUpdated, user })
   })
 }

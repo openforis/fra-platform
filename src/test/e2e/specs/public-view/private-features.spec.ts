@@ -21,7 +21,7 @@ test.describe('Public view: private features are not available', () => {
     await expect(page.getByRole('link', { name: 'Reserved area' })).toBeVisible()
     // show last published date
     await expect(page.locator('.toolbar__published_date')).toBeVisible()
-    // dont show toolbar-editor options wrapper (wrapper for lock, country status change, github)
+    // dont show toolbar-editor options wrapper (wrapper for lock, country status change)
     await expect(page.locator('.toolbar-editor')).toHaveCount(0)
     // dont show lock
     await expect(page.locator('.btn-lock')).toHaveCount(0)

@@ -2,6 +2,7 @@ import { createSelector } from '@reduxjs/toolkit'
 
 import { Country } from 'meta/area/country'
 import { CountryIso } from 'meta/area/countryIso'
+import { CountryUpdateRequestSummary } from 'meta/area/countryUpdateRequest'
 import { AssessmentName } from 'meta/assessment/assessment'
 import { CycleName } from 'meta/assessment/cycle'
 
@@ -25,6 +26,13 @@ const getCountry = createSelector(
   }
 )
 
+const getCountryUpdateRequest = (
+  state: RootState,
+  assessmentName: AssessmentName,
+  cycleName: CycleName,
+  countryIso: CountryIso
+): CountryUpdateRequestSummary | undefined => state.area.countriesUpdateRequest[assessmentName]?.[cycleName]?.[countryIso]
+
 const getRegionGroups = createSelector(
   [
     (state: RootState) => state.area.regionGroups,
@@ -44,6 +52,7 @@ const isUpdatingCountry = createSelector(
 export const AreaSelectors = {
   getCountries,
   getCountry,
+  getCountryUpdateRequest,
   getRegionGroups,
   isUpdatingCountry,
 }

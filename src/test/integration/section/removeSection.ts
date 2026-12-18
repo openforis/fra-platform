@@ -3,8 +3,8 @@ import { MetadataController } from 'server/controller/metadata'
 import { UserController } from 'server/controller/user'
 
 import { assessmentParams } from 'test/integration/mock/assessment'
-import { sectionParams } from 'test/integration/mock/section'
 import { userMockTest } from 'test/integration/mock/user'
+import { testContext } from 'test/integration/testContext'
 
 export default (): void => {
   return test('Expect section to be removed', async () => {
@@ -17,11 +17,7 @@ export default (): void => {
       cycleName: '2020',
     })
 
-    const section = await MetadataController.createSection({
-      assessment,
-      user,
-      section: sectionParams(cycle.uuid),
-    })
+    const { section } = testContext
 
     await MetadataController.removeSection({
       assessment,

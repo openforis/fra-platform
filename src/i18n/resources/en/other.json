@@ -57,6 +57,10 @@
       "htmlMessage": "Dear {{recipientName}},\n<br/><br/>\n{{changer}} changed the status of {{assessment}} to \"{{status}}\" for {{country}} on FRA Platform.\n<br/><br/>\n{{message}}\n<br/><br/>\n<a href=\"{{- serverUrl}}\"><b>Visit the platform</b></a>\n<br/><br/>\nThe FRA team\n<br/>\n{{- serverUrl}}",
       "subject": "{{- country}} status changed to {{status}} on FRA Platform",
       "textMessage": "Dear {{recipientName}},\n\n{{changer}} changed the status of {{assessment}} to \"{{status}}\" for {{- country}} on FRA Platform.\n\n{{message}}\n\nVisit the platform at: {{- serverUrl}}\n\nThe FRA team\n{{- serverUrl}}"
+    },
+    "updateRequest": {
+      "request": "Request Update",
+      "underReview": "Update request under review"
     }
   },
   "audit": {

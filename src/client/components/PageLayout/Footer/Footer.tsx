@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useLanguage } from 'client/hooks/language'
 
 import { useIsFooterVisible } from './hooks/useIsFooterVisible'
+import GitHubIssuesLink from './GitHubIssuesLink'
 import SendFeedback from './SendFeedback'
 import UserGuideLink from './UserGuideLink'
 
@@ -64,6 +65,8 @@ const Footer: React.FC = () => {
         <a href={faoTermsHref} rel="noreferrer" target="_blank">
           {t('footer.licenses')}
         </a>
+
+        <GitHubIssuesLink />
       </div>
 
       <span className="copyright">&copy; FAO, {new Date().getFullYear()}</span>
