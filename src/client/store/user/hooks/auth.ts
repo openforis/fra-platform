@@ -98,6 +98,14 @@ export const useCanRequestCountryUpdate = (): boolean => {
 
   return Authorizer.canRequestCountryUpdate({ countryIso, cycle, user })
 }
+
+export const useCanViewCountryUpdateRequest = (): boolean => {
+  const { countryIso } = useCountryRouteParams<CountryIso>()
+  const cycle = useCycle()
+  const user = useUser()
+
+  return Authorizer.canViewCountryUpdateRequest({ countryIso, cycle, user })
+}
 export const useCanViewCycleData = (): boolean => {
   const cycle = useCycle()
   const user = useUser()

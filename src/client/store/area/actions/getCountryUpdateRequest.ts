@@ -1,7 +1,9 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
+import axios from 'axios'
 
+import { ApiEndPoint } from 'meta/api/endpoint'
 import { CountryIso } from 'meta/area/countryIso'
-import { CountryUpdateRequestStatus, CountryUpdateRequestSummary } from 'meta/area/countryUpdateRequest'
+import { CountryUpdateRequest } from 'meta/area/countryUpdateRequest'
 import { AssessmentName } from 'meta/assessment/assessment'
 import { CycleName } from 'meta/assessment/cycle'
 
@@ -11,18 +13,14 @@ type Params = {
   cycleName: CycleName
 }
 
-type Returned = CountryUpdateRequestSummary | undefined
-// Example API response:
-// { "status": "pending" }
+export const getCountryUpdateRequest = createAsyncThunk<CountryUpdateRequest | undefined, Params>(
+  'areas/countryUpdateRequest/get',
+  async (props) => {
+    const { assessmentName, countryIso, cycleName } = props
 
-const mockCountryISOs: Array<CountryIso> = ['ITA', 'CHN', 'X01', 'X02']
+    const params = { assessmentName, countryIso, cycleName }
+    const { data } = await axios.get<CountryUpdateRequest | null>(ApiEndPoint.Area.countryUpdateRequest(), { params })
 
-const _mockData = (countryIso: CountryIso): Returned => {
-  if (!mockCountryISOs.includes(countryIso)) return undefined
-  return { status: CountryUpdateRequestStatus.pending }
-}
-
-// TODO: replace the mock data with the API request
-export const getCountryUpdateRequest = createAsyncThunk<Returned, Params>('areas/countryUpdateRequest/get', async (props) => {
-  return _mockData(props.countryIso)
-})
+    return data ?? undefined
+  }
+)

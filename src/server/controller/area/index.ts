@@ -1,5 +1,6 @@
 import { AreaRedisRepository } from 'server/cache/repository/area'
 import { CountrySummaryRepository } from 'server/db/repository/assessmentCycle/countrySummary'
+import { CountryUpdateRequestRepository } from 'server/db/repository/public/countryUpdateRequest'
 
 import { requestCountryUpdate } from './requestCountryUpdate'
 import { updateCountry } from './updateCountry'
@@ -10,6 +11,7 @@ export const AreaController = {
   getCountry: AreaRedisRepository.getOneCountry,
   getCountrySummaries: CountrySummaryRepository.getMany,
   getCountrySummariesCount: CountrySummaryRepository.getCount,
+  getCountryUpdateRequest: CountryUpdateRequestRepository.getLast,
   getRegionGroups: AreaRedisRepository.getManyRegionGroups,
   requestCountryUpdate,
   updateCountry,
