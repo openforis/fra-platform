@@ -4,6 +4,7 @@ import React from 'react'
 import { useCanViewHistoryLastApproved } from 'client/store/user/hooks/auth'
 import { useUserHasRoleInCountry } from 'client/store/user/hooks/roles'
 import ButtonHistory from 'client/components/PageLayout/Toolbar/ButtonHistory'
+import UpdateRequest from 'client/components/PageLayout/Toolbar/EditorOptions/UpdateRequest'
 import Lock from 'client/components/PageLayout/Toolbar/Lock'
 import Status from 'client/components/PageLayout/Toolbar/Status'
 
@@ -23,6 +24,7 @@ const EditorOptions: React.FC = () => {
           <ButtonHistory />
         </>
       )}
+      <UpdateRequest />
     </div>
   )
 }
