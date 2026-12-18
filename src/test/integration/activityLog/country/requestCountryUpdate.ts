@@ -24,5 +24,7 @@ export default (): void => {
       section: 'assessment',
       target: countryUpdateRequest,
     })
+
+    expect(await AreaController.getCountryUpdateRequest({ countryIso, cycle })).toEqual(countryUpdateRequest)
   })
 }
