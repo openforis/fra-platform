@@ -9,6 +9,7 @@ import { User } from 'meta/user/user'
 import { BaseProtocol, DB } from 'server/db/db'
 import { ActivityLogRepository } from 'server/db/repository/public/activityLog'
 import { CountryUpdateRequestRepository } from 'server/db/repository/public/countryUpdateRequest'
+import { MailService } from 'server/service'
 
 type Props = {
   assessment: Assessment
@@ -33,7 +34,8 @@ export const requestCountryUpdate = async (props: Props, client: BaseProtocol = 
     }
     await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
 
-    // TODO: Send email to Regional Focal Point and Administrator
+    await MailService.countryUpdateRequestNotify({ assessmentName: assessment.props.name, countryIso, cycle, message, user })
+
     return countryUpdateRequest
   })
 }
