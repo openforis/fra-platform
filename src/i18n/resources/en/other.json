@@ -59,6 +59,7 @@
       "textMessage": "Dear {{recipientName}},\n\n{{changer}} changed the status of {{assessment}} to \"{{status}}\" for {{- country}} on FRA Platform.\n\n{{message}}\n\nVisit the platform at: {{- serverUrl}}\n\nThe FRA team\n{{- serverUrl}}"
     },
     "updateRequest": {
+      "request": "Request Update",
       "underReview": "Update request under review"
     }
   },
