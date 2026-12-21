@@ -64,6 +64,8 @@
         "subject": "{{- country}} requested an update on FRA Platform",
         "textMessage": "Dear {{recipientName}},\n\n{{requester}} requested an update of {{assessment}} for {{- country}} on FRA Platform.\n\n{{message}}\n\nVisit the platform at: {{- serverUrl}}\n\nThe FRA team\n{{- serverUrl}}"
       },
+      "countryUpdateRequest": "Country Update Request",
+      "reject": "Reject",
       "request": "Request Update",
       "underReview": "Update request under review"
     }

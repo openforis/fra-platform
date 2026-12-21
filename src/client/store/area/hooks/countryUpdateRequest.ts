@@ -1,5 +1,5 @@
 import { CountryIso } from 'meta/area/countryIso'
-import { CountryUpdateRequestSummary } from 'meta/area/countryUpdateRequest'
+import { CountryUpdateRequestStatus, CountryUpdateRequestSummary } from 'meta/area/countryUpdateRequest'
 
 import { AreaSelectors } from 'client/store/area/selectors'
 import { useAppSelector } from 'client/store/hooks'
@@ -9,4 +9,10 @@ export const useCountryUpdateRequest = (): CountryUpdateRequestSummary | undefin
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
 
   return useAppSelector((state) => AreaSelectors.getCountryUpdateRequest(state, assessmentName, cycleName, countryIso))
+}
+
+export const useIsCountryUpdateRequestPending = (): boolean => {
+  const updateRequest = useCountryUpdateRequest()
+
+  return updateRequest?.status === CountryUpdateRequestStatus.pending
 }
