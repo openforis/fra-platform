@@ -6,6 +6,7 @@ import { AuthMiddleware } from 'server/middleware/auth'
 
 import { getAreas } from './getAreas'
 import { getCountryUpdateRequest } from './getCountryUpdateRequest'
+import { rejectCountryUpdateRequest } from './rejectCountryUpdateRequest'
 import { requestCountryUpdate } from './requestCountryUpdate'
 import { updateCountry } from './updateCountry'
 import { updateCountryProp } from './updateCountryProp'
@@ -17,6 +18,11 @@ export const AreaApi = {
     express.patch(ApiEndPoint.Area.countryProp(), AuthMiddleware.requireEditTableData, updateCountryProp)
     express.get(ApiEndPoint.Area.countryUpdateRequest(), AuthMiddleware.requireViewCountryUpdateRequest, getCountryUpdateRequest)
     express.post(ApiEndPoint.Area.countryUpdateRequest(), AuthMiddleware.requireRequestCountryUpdate, requestCountryUpdate)
+    express.post(
+      ApiEndPoint.Area.countryUpdateRequestReject(),
+      AuthMiddleware.requireHandleCountryUpdateRequest,
+      rejectCountryUpdateRequest
+    )
     express.get(ApiEndPoint.Area.areas(), getAreas)
   },
 }

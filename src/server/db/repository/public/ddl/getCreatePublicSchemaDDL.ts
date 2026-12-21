@@ -78,6 +78,8 @@ export const getCountryUpdateRequestDDL = (schemaName = 'public'): string => {
 
     create unique index if not exists country_update_request_uuid_key on ${schemaName}.country_update_request using btree (uuid);
     create index if not exists country_update_request_cycle_country_idx on ${schemaName}.country_update_request using btree (cycle_uuid, country_iso);
+    -- only one pending request per country and cycle
+    create unique index if not exists country_update_request_pending_key on ${schemaName}.country_update_request using btree (cycle_uuid, country_iso) where status = 'pending';
   `
 }
 
