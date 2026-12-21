@@ -12,6 +12,7 @@ export type AssessmentTargets = {
   [ActivityLogMessage.assessmentCycleRename]: Cycle
   [ActivityLogMessage.assessmentStatusUpdate]: { status: CountryStatus }
   [ActivityLogMessage.countryUpdateRequestCreate]: CountryUpdateRequest
+  [ActivityLogMessage.countryUpdateRequestReject]: CountryUpdateRequest
   [ActivityLogMessage.cyclePublish]: Cycle
 }
 
@@ -45,4 +46,9 @@ export type ActivityLogCyclePublish = ActivityLog<ActivityLogTarget<ActivityLogM
 export type ActivityLogCountryUpdateRequestCreate = ActivityLog<
   ActivityLogTarget<ActivityLogMessage.countryUpdateRequestCreate>,
   ActivityLogMessage.countryUpdateRequestCreate
+>
+
+export type ActivityLogCountryUpdateRequestReject = ActivityLog<
+  ActivityLogTarget<ActivityLogMessage.countryUpdateRequestReject>,
+  ActivityLogMessage.countryUpdateRequestReject
 >

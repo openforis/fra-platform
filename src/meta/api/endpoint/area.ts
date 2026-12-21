@@ -4,5 +4,6 @@ export const Area = {
   country: (): string => apiPath('area', 'country'),
   countryProp: (): string => apiPath('area', 'country', 'prop'),
   countryUpdateRequest: (): string => apiPath('area', 'country', 'update-request'),
+  countryUpdateRequestReject: (): string => apiPath('area', 'country', 'update-request', 'reject'),
   areas: (): string => apiPath('area', 'areas'),
 }

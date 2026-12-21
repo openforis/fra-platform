@@ -10,6 +10,7 @@ export enum ActivityLogMessage {
   contactDelete = 'contactDelete',
   contactUpdate = 'contactUpdate',
   countryUpdateRequestCreate = 'countryUpdateRequestCreate',
+  countryUpdateRequestReject = 'countryUpdateRequestReject',
   cyclePublish = 'cyclePublish',
   descriptionUpdate = 'descriptionUpdate',
   fileCreate = 'fileCreate',

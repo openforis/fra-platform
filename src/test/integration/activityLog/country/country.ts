@@ -3,6 +3,7 @@ import { AssessmentController } from 'server/controller/assessment'
 import { UserController } from 'server/controller/user'
 
 import publishCycle from 'test/integration/activityLog/country/publishCycle'
+import rejectCountryUpdateRequest from 'test/integration/activityLog/country/rejectCountryUpdateRequest'
 import requestCountryUpdate from 'test/integration/activityLog/country/requestCountryUpdate'
 import updateStatus from 'test/integration/activityLog/country/updateStatus'
 import { assessmentCycleName, assessmentParams } from 'test/integration/mock/assessment'
@@ -26,5 +27,6 @@ export default (): void => {
     updateStatus()
     publishCycle()
     requestCountryUpdate()
+    rejectCountryUpdateRequest()
   })
 }
