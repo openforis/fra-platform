@@ -7,6 +7,7 @@ import { Logger } from 'server/utils/logger'
 
 import { assessmentNotifyUsers } from './assessmentNotifyUsers'
 import { countryUpdateRequestNotify } from './countryUpdateRequestNotify'
+import { countryUpdateRequestRejectNotify } from './countryUpdateRequestRejectNotify'
 import { oneToOneMessage } from './oneToOneMessage'
 import { resetPassword } from './resetPassword'
 import { userInvite } from './userInvite'
@@ -66,6 +67,7 @@ export const sendMail = async (email: MailServiceEmail): Promise<void> => {
 export const MailService = {
   assessmentNotifyUsers,
   countryUpdateRequestNotify,
+  countryUpdateRequestRejectNotify,
   notifyLinksInvalid,
   oneToOneMessage,
   remindReviewers,

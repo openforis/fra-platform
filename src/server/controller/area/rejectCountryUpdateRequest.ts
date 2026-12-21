@@ -9,6 +9,7 @@ import { User } from 'meta/user/user'
 import { BaseProtocol, DB } from 'server/db/db'
 import { ActivityLogRepository } from 'server/db/repository/public/activityLog'
 import { CountryUpdateRequestRepository } from 'server/db/repository/public/countryUpdateRequest'
+import { MailService } from 'server/service'
 
 type Props = {
   assessment: Assessment
@@ -34,7 +35,14 @@ export const rejectCountryUpdateRequest = async (props: Props, client: BaseProto
     }
     await ActivityLogRepository.insertActivityLog({ activityLog, assessment, cycle }, t)
 
-    // TODO: Send email to the requester
+    await MailService.countryUpdateRequestRejectNotify({
+      assessmentName: assessment.props.name,
+      countryIso,
+      countryUpdateRequest,
+      cycleName: cycle.name,
+      user,
+    })
+
     return countryUpdateRequest
   })
 }
