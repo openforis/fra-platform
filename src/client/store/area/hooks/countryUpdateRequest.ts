@@ -16,3 +16,9 @@ export const useIsCountryUpdateRequestPending = (): boolean => {
 
   return updateRequest?.status === CountryUpdateRequestStatus.pending
 }
+
+export const useIsCountryUpdateRequestApproved = (): boolean => {
+  const updateRequest = useCountryUpdateRequest()
+
+  return updateRequest?.status === CountryUpdateRequestStatus.approved
+}
