@@ -23,6 +23,11 @@ const HandleDialog: React.FC<Props> = (props) => {
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
   const [message, setMessage] = useState<string>('')
 
+  const onApprove = (): void => {
+    dispatch(AreaActions.approveCountryUpdateRequest({ assessmentName, countryIso, cycleName, message }))
+    onClose()
+  }
+
   const onReject = (): void => {
     dispatch(AreaActions.rejectCountryUpdateRequest({ assessmentName, countryIso, cycleName, message }))
     onClose()
@@ -52,6 +57,7 @@ const HandleDialog: React.FC<Props> = (props) => {
       <ModalFooter>
         <Button label={t('common.cancel')} onClick={onClose} size={ButtonSize.l} type={ButtonType.secondary} />
         <Button label={t('assessment.updateRequest.reject')} onClick={onReject} size={ButtonSize.l} type={ButtonType.danger} />
+        <Button label={t('assessment.updateRequest.approve')} onClick={onApprove} size={ButtonSize.l} />
       </ModalFooter>
     </Modal>
   )
