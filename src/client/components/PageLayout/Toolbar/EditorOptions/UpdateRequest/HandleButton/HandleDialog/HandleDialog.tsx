@@ -7,6 +7,7 @@ import { AreaActions } from 'client/store/area/actions'
 import { useAppDispatch } from 'client/store/hooks'
 import { useCountryRouteParams } from 'client/hooks/routeParams'
 import Button, { ButtonSize, ButtonType } from 'client/components/Buttons/Button'
+import { useConfirmDialog } from 'client/components/ConfirmDialog/hooks/useConfirmDialog'
 import { DataCell, DataGrid } from 'client/components/DataGrid'
 import TextArea from 'client/components/Inputs/TextArea'
 import { Modal, ModalBody, ModalClose, ModalFooter, ModalHeader } from 'client/components/Modal'
@@ -20,15 +21,32 @@ const HandleDialog: React.FC<Props> = (props) => {
 
   const { t } = useTranslation()
   const dispatch = useAppDispatch()
+  const openConfirmDialog = useConfirmDialog()
   const { assessmentName, countryIso, cycleName } = useCountryRouteParams<CountryIso>()
   const [message, setMessage] = useState<string>('')
 
-  const onApprove = (): void => {
+  const onApprove = async (): Promise<void> => {
+    const confirmLabel = t('assessment.updateRequest.approve')
+    const confirmed = await openConfirmDialog({
+      confirmButtonType: ButtonType.primary,
+      confirmLabel,
+      message: t('assessment.updateRequest.confirm', { action: confirmLabel.toLowerCase() }),
+    })
+    if (!confirmed) return
+
     dispatch(AreaActions.approveCountryUpdateRequest({ assessmentName, countryIso, cycleName, message }))
     onClose()
   }
 
-  const onReject = (): void => {
+  const onReject = async (): Promise<void> => {
+    const confirmLabel = t('assessment.updateRequest.reject')
+    const confirmed = await openConfirmDialog({
+      confirmButtonType: ButtonType.danger,
+      confirmLabel,
+      message: t('assessment.updateRequest.confirm', { action: confirmLabel.toLowerCase() }),
+    })
+    if (!confirmed) return
+
     dispatch(AreaActions.rejectCountryUpdateRequest({ assessmentName, countryIso, cycleName, message }))
     onClose()
   }
@@ -55,7 +73,6 @@ const HandleDialog: React.FC<Props> = (props) => {
       </ModalBody>
 
       <ModalFooter>
-        <Button label={t('common.cancel')} onClick={onClose} size={ButtonSize.l} type={ButtonType.secondary} />
         <Button label={t('assessment.updateRequest.reject')} onClick={onReject} size={ButtonSize.l} type={ButtonType.danger} />
         <Button label={t('assessment.updateRequest.approve')} onClick={onApprove} size={ButtonSize.l} />
       </ModalFooter>
