@@ -60,6 +60,7 @@
     },
     "updateRequest": {
       "approve": "Approve",
+      "confirm": "Are you sure you want to {{action}} the country update request? This operation cannot be undone.",
       "approveNotification": {
         "htmlMessage": "Dear {{recipientName}},\n<br/><br/>\n{{handler}} approved the update request of {{assessment}} for {{country}} on FRA Platform. The country is open for the update.\n<br/><br/>\n{{message}}\n<br/><br/>\n<a href=\"{{- serverUrl}}\"><b>Visit the platform</b></a>\n<br/><br/>\nThe FRA team\n<br/>\n{{- serverUrl}}",
         "subject": "The update request for {{- country}} was approved on FRA Platform",
