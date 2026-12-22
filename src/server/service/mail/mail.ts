@@ -6,6 +6,7 @@ import { ProcessEnv } from 'server/utils'
 import { Logger } from 'server/utils/logger'
 
 import { assessmentNotifyUsers } from './assessmentNotifyUsers'
+import { countryUpdateRequestApproveNotify } from './countryUpdateRequestApproveNotify'
 import { countryUpdateRequestNotify } from './countryUpdateRequestNotify'
 import { countryUpdateRequestRejectNotify } from './countryUpdateRequestRejectNotify'
 import { oneToOneMessage } from './oneToOneMessage'
@@ -66,6 +67,7 @@ export const sendMail = async (email: MailServiceEmail): Promise<void> => {
 
 export const MailService = {
   assessmentNotifyUsers,
+  countryUpdateRequestApproveNotify,
   countryUpdateRequestNotify,
   countryUpdateRequestRejectNotify,
   notifyLinksInvalid,
