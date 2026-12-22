@@ -2,6 +2,7 @@ import { AreaController } from 'server/controller/area'
 import { AssessmentController } from 'server/controller/assessment'
 import { UserController } from 'server/controller/user'
 
+import approveCountryUpdateRequest from 'test/integration/activityLog/country/approveCountryUpdateRequest'
 import publishCycle from 'test/integration/activityLog/country/publishCycle'
 import rejectCountryUpdateRequest from 'test/integration/activityLog/country/rejectCountryUpdateRequest'
 import requestCountryUpdate from 'test/integration/activityLog/country/requestCountryUpdate'
@@ -28,5 +29,6 @@ export default (): void => {
     publishCycle()
     requestCountryUpdate()
     rejectCountryUpdateRequest()
+    approveCountryUpdateRequest()
   })
 }
